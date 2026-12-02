@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+< <!DOCTYPE html>
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
@@ -6,28 +6,37 @@
 <meta name="theme-color" content="#101827">
 <title>AI Ұстаздар офисі</title>
 <style>
-:root{--bg:#0b1120;--panel:#111a2b;--panel2:#162237;--line:#27364f;--text:#eaf0fa;--muted:#91a2bd;--accent:#7c9cff;--accent2:#b4c4ff;--green:#49d5a2}
+:root{--bg:#0b1120;--panel:#111a2b;--panel2:#162237;--line:#27364f;--text:#eaf0fa;--muted:#91a2bd;--accent:#7c9cff;--green:#49d5a2}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#1a2844 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit}
-.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);background:#0e1726;padding:20px 16px;display:flex;flex-direction:column;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px;letter-spacing:-.3px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8ca7ff,#5b6fdf);display:grid;place-items:center;color:#081326;font-weight:900}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.4px}.newchat{background:linear-gradient(120deg,#6e8bff,#8a9dff);border:0;color:#0b1424;padding:12px;border-radius:12px;font-weight:750}.navtitle{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:7px 4px 0}.agentlist{display:grid;gap:8px}.agent{background:transparent;border:1px solid transparent;border-radius:12px;text-align:left;padding:10px;display:flex;gap:10px;align-items:center;color:var(--muted);transition:.2s}.agent.active,.agent:hover{background:#18253a;border-color:#2b3c59;color:var(--text)}.avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#0b1220;flex-shrink:0;overflow:hidden;position:relative}.a1{background:linear-gradient(135deg,#9db4ff,#6d8cff)}.a2{background:linear-gradient(135deg,#8de2be,#4ec896)}.a3{background:linear-gradient(135deg,#e7b9ff,#c583f2)}.agent strong{display:block;font-size:13px;color:var(--text)}.agent span{font-size:11px}.history{display:grid;gap:5px;overflow:auto;max-height:40vh}.history button{border:0;background:transparent;color:var(--muted);text-align:left;padding:8px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history button:hover{background:var(--panel2);color:var(--text)}.sidebottom{margin-top:auto;color:var(--muted);font-size:12px;padding:12px;border:1px solid var(--line);border-radius:12px}
-main{display:flex;flex-direction:column;min-width:0}.topbar{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(12,19,32,.7)}.topbar h1{font-size:16px;margin:0}.topright{display:flex;align-items:center;gap:10px}.iconbtn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted)}.profile{width:34px;height:34px;border-radius:50%;background:#253754;display:grid;place-items:center;font-weight:700}.status{font-size:12px;color:var(--green);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
-.content{width:min(920px,calc(100% - 36px));margin:0 auto;display:flex;flex-direction:column;flex:1;padding:24px 0 16px}.welcome{text-align:center;padding:16px 0 24px}.welcome-hero{width:84px;height:84px;margin:0 auto 10px;border-radius:24px;display:grid;place-items:center;box-shadow:0 12px 30px #0005;position:relative}.welcome h2{font-size:28px;letter-spacing:-.7px;margin:8px 0}.welcome p{color:var(--muted);margin:0 auto;max-width:550px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.card{background:linear-gradient(180deg,#17243a,#121c2d);border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;transition:.15s}.card:hover{transform:translateY(-2px);border-color:#506a9a}.card h3{margin:8px 0 3px;font-size:14px}.card p{color:var(--muted);font-size:12px;margin:0}.card .avatar{width:30px;height:30px}.messages{display:flex;flex-direction:column;gap:14px;flex:1;min-height:100px;padding-bottom:20px}.msg{max-width:84%;display:flex;gap:10px;align-items:flex-start}.msg.user{align-self:flex-end;flex-direction:row-reverse}.msg .bubble{background:#17243a;border:1px solid #2b3b57;border-radius:15px;padding:13px 15px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user .bubble{background:#263957}.msg .smallavatar{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;overflow:hidden}
-.composerwrap{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,var(--bg) 25%);padding:12px 0 8px}.composer{border:1px solid #354864;background:#121c2d;border-radius:17px;padding:12px;box-shadow:0 14px 40px #0003}.composer textarea{width:100%;resize:none;min-height:60px;max-height:180px;border:0;outline:0;background:transparent;color:var(--text);padding:5px}.composer textarea::placeholder{color:#6e809b}.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.toolleft,.toolright{display:flex;gap:7px;align-items:center}.tool{background:#1a2940;border:1px solid #2c3e5b;color:#b5c4db;border-radius:9px;padding:8px 10px;font-size:12px}.tool:hover{color:white;border-color:#6884ba}.send{border:0;background:#829aff;color:#0b1526;border-radius:10px;padding:9px 15px;font-weight:800}.disclaimer{text-align:center;color:#687b97;font-size:11px;margin:9px 0 0}.exportbar{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.exportbar button{font-size:11px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:#101a2a;color:#aebdd3}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);background:#0e1726;padding:20px 16px;display:flex;flex-direction:column;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:18px}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8ca7ff,#5b6fdf);display:grid;place-items:center;color:#081326;font-weight:900}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}.newchat{background:linear-gradient(120deg,#6e8bff,#8a9dff);border:0;color:#0b1424;padding:12px;border-radius:12px;font-weight:750}.navtitle{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:7px 4px 0}.agentlist{display:grid;gap:8px}.agent{background:transparent;border:1px solid transparent;border-radius:12px;text-align:left;padding:10px;display:flex;gap:10px;align-items:center;color:var(--muted);transition:.2s}.agent.active,.agent:hover{background:#18253a;border-color:#2b3c59;color:var(--text)}.avatar{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;overflow:hidden;background:#1e2d4a;border:1px solid #33476b}.agent strong{display:block;font-size:13px;color:var(--text)}.agent span{font-size:11px}.history{display:grid;gap:5px;overflow:auto;max-height:38vh}.history button{border:0;background:transparent;color:var(--muted);text-align:left;padding:8px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history button:hover{background:var(--panel2);color:var(--text)}.sidebottom{margin-top:auto;color:var(--muted);font-size:12px;padding:12px;border:1px solid var(--line);border-radius:12px}
+main{display:flex;flex-direction:column;min-width:0}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(12,19,32,.7)}.topbar h1{font-size:16px;margin:0}.topright{display:flex;align-items:center;gap:10px}.iconbtn{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--muted)}.profile{width:34px;height:34px;border-radius:50%;background:#253754;display:grid;place-items:center;font-weight:700}.status{font-size:12px;color:var(--green);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.content{width:min(920px,calc(100% - 36px));margin:0 auto;display:flex;flex-direction:column;flex:1;padding:18px 0 16px}
+
+/* 2D Офис сахнасы */
+.office-stage{width:100%;height:190px;border-radius:18px;border:1px solid #2e4163;overflow:hidden;position:relative;margin-bottom:18px;box-shadow:0 14px 35px #0005;background:#152238}
+.office-badge{position:absolute;bottom:12px;left:16px;background:rgba(11,17,32,.82);backdrop-filter:blur(6px);border:1px solid #354b70;padding:6px 12px;border-radius:10px;font-size:12px;display:flex;align-items:center;gap:8px}
+.office-badge b{color:#fff}.office-badge span{color:var(--green)}
+.svg-full{width:100%;height:100%;display:block}
+.char-body{transform-origin:50% 80%;animation:idleBreath 3.5s ease-in-out infinite}
+.char-eyes{transform-origin:50% 42%;animation:eyeBlink 4.2s infinite}
+.char-mouth{transform-origin:50% 53%}
+.char-hand{transform-origin:50% 75%}
+.speaking .char-body{animation:talkNod .5s ease-in-out infinite alternate}
+.speaking .char-mouth{animation:talkMouth .2s ease-in-out infinite alternate}
+.speaking .char-hand{animation:typeHand .25s ease-in-out infinite alternate}
+.speaking .laptop-glow{animation:screenPulse .8s ease-in-out infinite alternate}
+@keyframes idleBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes eyeBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(0.1)}}
+@keyframes talkNod{0%{transform:translateY(0) rotate(-1deg)}100%{transform:translateY(-2px) rotate(1deg)}}
+@keyframes talkMouth{0%{transform:scaleY(0.3)}100%{transform:scaleY(1.4)}}
+@keyframes typeHand{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
+@keyframes screenPulse{0%{opacity:.5}100%{opacity:1}}
+
+.welcome{text-align:center;padding:4px 0 18px}.welcome h2{font-size:24px;letter-spacing:-.5px;margin:4px 0}.welcome p{color:var(--muted);margin:0 auto;max-width:550px;font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.card{background:linear-gradient(180deg,#17243a,#121c2d);border:1px solid var(--line);border-radius:15px;padding:14px;text-align:left;transition:.15s}.card:hover{transform:translateY(-2px);border-color:#506a9a}.card h3{margin:8px 0 3px;font-size:14px}.card p{color:var(--muted);font-size:12px;margin:0}.card .mini{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#0b1220}.a1{background:#9db4ff}.a2{background:#8de2be}.a3{background:#e7b9ff}.messages{display:flex;flex-direction:column;gap:14px;flex:1;min-height:80px;padding-bottom:20px}.msg{max-width:84%;display:flex;gap:10px;align-items:flex-start}.msg.user{align-self:flex-end;flex-direction:row-reverse}.msg .bubble{background:#17243a;border:1px solid #2b3b57;border-radius:15px;padding:13px 15px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user .bubble{background:#263957}.msg .smallavatar{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0;overflow:hidden;background:#1e2d4a}
+.composerwrap{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,var(--bg) 25%);padding:12px 0 8px}.composer{border:1px solid #354864;background:#121c2d;border-radius:17px;padding:12px;box-shadow:0 14px 40px #0003}.composer textarea{width:100%;resize:none;min-height:56px;max-height:180px;border:0;outline:0;background:transparent;color:var(--text);padding:5px}.composer textarea::placeholder{color:#6e809b}.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.toolleft,.toolright{display:flex;gap:7px;align-items:center}.tool{background:#1a2940;border:1px solid #2c3e5b;color:#b5c4db;border-radius:9px;padding:8px 10px;font-size:12px}.tool:hover{color:white;border-color:#6884ba}.send{border:0;background:#829aff;color:#0b1526;border-radius:10px;padding:9px 15px;font-weight:800}.disclaimer{text-align:center;color:#687b97;font-size:11px;margin:9px 0 0}.exportbar{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.exportbar button{font-size:11px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:#101a2a;color:#aebdd3}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1b2b43;border:1px solid #435a7e;padding:11px 16px;border-radius:12px;display:none;z-index:9}.toast.show{display:block}.mobilemenu{display:none}
-.bot-svg{width:100%;height:100%;display:block}
-.bot-head{transform-origin:50% 60%;animation:botFloat 3.2s ease-in-out infinite}
-.bot-eyes{transform-origin:50% 48%;animation:botBlink 4.5s infinite}
-.bot-mouth{transform-origin:50% 66%}
-.top-avatar{width:44px;height:44px;border-radius:13px;position:relative;flex-shrink:0;transition:.3s}
-.speaking .top-avatar{box-shadow:0 0 0 0 rgba(124,156,255,.7);animation:pulseRing 1.2s infinite}
-.speaking .bot-head{animation:botTalkHead .45s ease-in-out infinite alternate}
-.speaking .bot-mouth{animation:botTalkMouth .22s ease-in-out infinite alternate}
-@keyframes botFloat{0%,100%{transform:translateY(0px) rotate(0deg)}50%{transform:translateY(-2.5px) rotate(1.5deg)}}
-@keyframes botBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(0.1)}}
-@keyframes botTalkHead{0%{transform:translateY(0) rotate(-2deg)}100%{transform:translateY(-2px) rotate(2deg)}}
-@keyframes botTalkMouth{0%{transform:scaleY(0.4)}100%{transform:scaleY(1.35)}}
-@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(124,156,255,.65)}70%{box-shadow:0 0 0 10px rgba(124,156,255,0)}100%{box-shadow:0 0 0 0 rgba(124,156,255,0)}}
-@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 15px}.mobilemenu{display:block}.content{width:calc(100% - 24px);padding-top:14px}.cards{grid-template-columns:1fr}.welcome h2{font-size:23px}.msg{max-width:96%}.tool{padding:7px 8px}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 15px}.mobilemenu{display:block}.content{width:calc(100% - 24px);padding-top:12px}.office-stage{height:155px}.cards{grid-template-columns:1fr}.msg{max-width:96%}}
 </style>
 </head>
 <body>
@@ -37,31 +46,31 @@ main{display:flex;flex-direction:column;min-width:0}.topbar{height:74px;border-b
 <button class="newchat" id="newChat">＋ Жаңа чат</button>
 <div class="navtitle">Сенің AI командаң</div>
 <div class="agentlist">
-<button class="agent active" data-agent="diar"><div class="avatar a1" id="sideAvDiar"></div><div><strong>Диар</strong><span>Оқу ассистенті</span></div></button>
-<button class="agent" data-agent="akylbek"><div class="avatar a2" id="sideAvAkylbek"></div><div><strong>Ақылбек</strong><span>Әдіскер · жоспарлау</span></div></button>
-<button class="agent" data-agent="elizar"><div class="avatar a3" id="sideAvElizar"></div><div><strong>Элизар</strong><span>Құжат · презентация</span></div></button>
+<button class="agent active" data-agent="diar"><div class="avatar" id="sideAvDiar"></div><div><strong>Диар</strong><span>Оқу ассистенті</span></div></button>
+<button class="agent" data-agent="akylbek"><div class="avatar" id="sideAvAkylbek"></div><div><strong>Ақылбек</strong><span>Әдіскер · жоспарлау</span></div></button>
+<button class="agent" data-agent="elizar"><div class="avatar" id="sideAvElizar"></div><div><strong>Элизар</strong><span>Құжат · презентация</span></div></button>
 </div>
 <div class="navtitle">Чат тарихы</div><div class="history" id="history"></div>
-<div class="sidebottom">✦ Бір кеңістік — ұстаздың күнделікті жұмысына арналған AI көмекшілер.</div>
+<div class="sidebottom">✦ 2D Ұстаздар кабинеті — күнделікті сабақ пен құжаттарға арналған көмекшілер.</div>
 </aside>
 <main>
-<header class="topbar" id="topbar">
+<header class="topbar">
   <div style="display:flex;align-items:center;gap:12px">
     <button class="iconbtn mobilemenu" title="Мәзір">☰</button>
-    <div class="avatar a1 top-avatar" id="topAvatar"></div>
-    <div>
-      <h1 id="agentTitle">Диар · Оқу ассистенті</h1>
-      <span id="agentState" style="font-size:11px;color:var(--muted)">Көмек көрсетуге дайын</span>
-    </div>
+    <h1 id="agentTitle">Диар · Оқу ассистенті</h1>
   </div>
   <div class="topright"><div class="status"><i class="dot"></i> Онлайн</div><button class="iconbtn" id="sound" title="Дыбыс">🔊</button><div class="profile" title="Профиль">D</div></div>
 </header>
 <section class="content">
-<div class="welcome" id="welcome"><div class="welcome-hero a1" id="heroAvatar"></div><h2>Қайырлы күн! Қандай көмегім керек?</h2><p>Оқу, сабақ жоспары, құжаттар мен презентация дайындауда сенің AI командаң көмектеседі.</p></div>
+<div class="office-stage" id="officeStage">
+  <div id="officeScene" style="width:100%;height:100%"></div>
+  <div class="office-badge"><b id="badgeName">Диар</b> · <span id="agentState">Кабинетте, сұрағыңызды күтуде</span></div>
+</div>
+<div class="welcome" id="welcome"><h2>Қайырлы күн! Кабинетке қош келдіңіз</h2><p>Үстел басындағы AI ұстаздар командасы сабақ жоспары, презентация және конспект дайындауға дайын.</p></div>
 <div class="cards" id="quickCards">
-<button class="card" data-prompt="Маған осы тақырып бойынша сабақ жоспарын құрастырып бер: "><div class="avatar a2">✎</div><h3>Сабақ жоспары</h3><p>Сабақтың мақсаты, кезеңдері, тапсырмалары</p></button>
-<button class="card" data-prompt="Осы тақырыпқа PowerPoint презентация мәтінін слайдтарға бөліп дайында: "><div class="avatar a3">▣</div><h3>Презентация</h3><p>Слайдтарға дайын құрылымды мәтін</p></button>
-<button class="card" data-prompt="Мына материал бойынша қысқаша конспект дайында: "><div class="avatar a1">≡</div><h3>Конспект</h3><p>Негізгі ойлар мен түсінікті қысқаша жазба</p></button>
+<button class="card" data-prompt="Маған осы тақырып бойынша сабақ жоспарын құрастырып бер: "><div class="mini a2">✎</div><h3>Сабақ жоспары</h3><p>Сабақтың мақсаты, кезеңдері, тапсырмалары</p></button>
+<button class="card" data-prompt="Осы тақырыпқа PowerPoint презентация мәтінін слайдтарға бөліп дайында: "><div class="mini a3">▣</div><h3>Презентация</h3><p>Слайдтарға дайын құрылымды мәтін</p></button>
+<button class="card" data-prompt="Мына материал бойынша қысқаша конспект дайында: "><div class="mini a1">≡</div><h3>Конспект</h3><p>Негізгі ойлар мен түсінікті қысқаша жазба</p></button>
 </div>
 <div class="messages" id="messages" aria-live="polite"></div>
 <div class="composerwrap"><div class="composer"><textarea id="prompt" placeholder="Сұрағыңды жаз... (Shift + Enter — жаңа жол)" rows="2"></textarea><div class="tools"><div class="toolleft"><button class="tool" id="voice">🎙 Дауыс</button><button class="tool" id="clear">⌫ Тазалау</button></div><div class="toolright"><button class="send" id="send">Жіберу ↑</button></div></div></div>
@@ -73,24 +82,173 @@ main{display:flex;flex-direction:column;min-width:0}.topbar{height:74px;border-b
 <script>
 (() => {
   const $ = (s)=>document.querySelector(s);
-  const svgBots = {
-    diar: `<svg class="bot-svg" viewBox="0 0 100 100"><g class="bot-head"><path d="M22 88 C22 72, 78 72, 78 88 Z" fill="#1e2d4a"/><rect x="26" y="24" width="48" height="44" rx="18" fill="#ffffff"/><path d="M26 40 C26 22, 74 22, 74 40 C74 30, 56 28, 45 32 C35 35, 26 34, 26 40 Z" fill="#1b2842"/><g class="bot-eyes"><rect x="33" y="42" width="14" height="10" rx="3" fill="none" stroke="#1b2842" stroke-width="2.5"/><rect x="53" y="42" width="14" height="10" rx="3" fill="none" stroke="#1b2842" stroke-width="2.5"/><line x1="47" y1="47" x2="53" y2="47" stroke="#1b2842" stroke-width="2.5"/><circle cx="40" cy="47" r="2.2" fill="#1b2842"/><circle cx="60" cy="47" r="2.2" fill="#1b2842"/></g><ellipse class="bot-mouth" cx="50" cy="59" rx="5" ry="2.5" fill="#4f6ef7"/></g></svg>`,
-    akylbek: `<svg class="bot-svg" viewBox="0 0 100 100"><g class="bot-head"><path d="M20 88 C20 71, 80 71, 80 88 Z" fill="#153b2e"/><polygon points="50,74 45,86 55,86" fill="#2cb67d"/><rect x="27" y="24" width="46" height="44" rx="16" fill="#ffffff"/><path d="M27 38 C27 20, 73 20, 73 38 C66 28, 34 28, 27 38 Z" fill="#183329"/><g class="bot-eyes"><circle cx="40" cy="46" r="3" fill="#183329"/><circle cx="60" cy="46" r="3" fill="#183329"/><path d="M35 41 Q40 39 45 41" stroke="#183329" stroke-width="2" fill="none"/><path d="M55 41 Q60 39 65 41" stroke="#183329" stroke-width="2" fill="none"/></g><ellipse class="bot-mouth" cx="50" cy="58" rx="5.5" ry="2.5" fill="#2cb67d"/></g></svg>`,
-    elizar: `<svg class="bot-svg" viewBox="0 0 100 100"><g class="bot-head"><line x1="50" y1="12" x2="50" y2="23" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="11" r="4" fill="#fff"/><path d="M24 88 C24 72, 76 72, 76 88 Z" fill="#321d47"/><rect x="25" y="23" width="50" height="44" rx="20" fill="#ffffff"/><rect x="31" y="34" width="38" height="20" rx="10" fill="#231433"/><g class="bot-eyes"><circle cx="42" cy="44" r="3.5" fill="#d896ff"/><circle cx="58" cy="44" r="3.5" fill="#d896ff"/></g><ellipse class="bot-mouth" cx="50" cy="60" rx="5" ry="2.2" fill="#a855f7"/></g></svg>`
+
+  const humanFaces = {
+    diar: `<svg class="svg-full" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#233659"/>
+      <path d="M18 100 C18 76, 82 76, 82 100 Z" fill="#3b66d4"/>
+      <polygon points="50,78 42,92 58,92" fill="#ffffff"/>
+      <rect x="44" y="62" width="12" height="16" rx="5" fill="#f3c69f"/>
+      <path d="M31 44 C31 24, 69 24, 69 44 C69 60, 59 68, 50 68 C41 68, 31 60, 31 44 Z" fill="#fad2ae"/>
+      <path d="M29 42 C28 20, 72 18, 71 42 C68 30, 56 27, 45 30 C35 32, 31 35, 29 42 Z" fill="#1e2433"/>
+      <g class="char-eyes">
+        <rect x="35" y="42" width="12" height="8" rx="2" fill="none" stroke="#1e2433" stroke-width="2"/>
+        <rect x="53" y="42" width="12" height="8" rx="2" fill="none" stroke="#1e2433" stroke-width="2"/>
+        <line x1="47" y1="46" x2="53" y2="46" stroke="#1e2433" stroke-width="2"/>
+        <circle cx="41" cy="46" r="2" fill="#1e2433"/><circle cx="59" cy="46" r="2" fill="#1e2433"/>
+      </g>
+      <path class="char-mouth" d="M44 57 Q50 61 56 57" stroke="#b85d52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>`,
+    akylbek: `<svg class="svg-full" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#1b3d33"/>
+      <path d="M16 100 C16 75, 84 75, 84 100 Z" fill="#1f2937"/>
+      <polygon points="50,76 41,94 59,94" fill="#ffffff"/>
+      <polygon points="50,78 47,96 53,96" fill="#2cb67d"/>
+      <rect x="44" y="62" width="12" height="16" rx="5" fill="#eab991"/>
+      <path d="M31 44 C31 24, 69 24, 69 44 C69 60, 59 68, 50 68 C41 68, 31 60, 31 44 Z" fill="#f3c59e"/>
+      <path d="M30 40 C30 20, 70 20, 70 40 C65 28, 35 28, 30 40 Z" fill="#374151"/>
+      <g class="char-eyes">
+        <circle cx="41" cy="45" r="2.3" fill="#1f2937"/><circle cx="59" cy="45" r="2.3" fill="#1f2937"/>
+        <path d="M36 40 Q41 38 46 40" stroke="#374151" stroke-width="2" fill="none"/>
+        <path d="M54 40 Q59 38 64 40" stroke="#374151" stroke-width="2" fill="none"/>
+      </g>
+      <path class="char-mouth" d="M44 57 Q50 61 56 57" stroke="#a85248" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>`,
+    elizar: `<svg class="svg-full" viewBox="0 0 100 100">
+      <rect width="100" height="100" fill="#32204a"/>
+      <path d="M18 100 C18 76, 82 76, 82 100 Z" fill="#6d3bb8"/>
+      <rect x="44" y="62" width="12" height="16" rx="5" fill="#f5cca8"/>
+      <path d="M27 42 C25 22, 75 22, 73 42 L76 74 L24 74 Z" fill="#23192d"/>
+      <path d="M32 44 C32 25, 68 25, 68 44 C68 59, 59 67, 50 67 C41 67, 32 59, 32 44 Z" fill="#fbd7b7"/>
+      <path d="M31 41 C32 24, 68 24, 69 41 C60 31, 42 31, 31 41 Z" fill="#23192d"/>
+      <g class="char-eyes">
+        <circle cx="41" cy="45" r="2.4" fill="#23192d"/><circle cx="59" cy="45" r="2.4" fill="#23192d"/>
+      </g>
+      <path class="char-mouth" d="M44 56 Q50 61 56 56" stroke="#c95b63" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>`
   };
-  $("#sideAvDiar").innerHTML = svgBots.diar;
-  $("#sideAvAkylbek").innerHTML = svgBots.akylbek;
-  $("#sideAvElizar").innerHTML = svgBots.elizar;
-  const agents={diar:{name:"Диар",title:"Диар · Оқу ассистенті",cls:"a1"},akylbek:{name:"Ақылбек",title:"Ақылбек · Әдіскер",cls:"a2"},elizar:{name:"Элизар",title:"Элизар · Құжат және презентация",cls:"a3"}};
+
+  function buildOfficeScene(id){
+    const accent = id==="diar" ? "#6088ff" : id==="akylbek" ? "#34c78b" : "#b57aff";
+    const shirt = id==="diar" ? "#3b66d4" : id==="akylbek" ? "#1f2937" : "#6d3bb8";
+    const hair = id==="diar" ? "#1e2433" : id==="akylbek" ? "#374151" : "#23192d";
+    const extraHair = id==="elizar" ? `<path d="M366 68 C364 46, 436 46, 434 68 L440 118 L360 118 Z" fill="${hair}"/>` : "";
+    const glasses = id==="diar" ? `<rect x="383" y="68" width="13" height="9" rx="2" fill="none" stroke="#1e2433" stroke-width="2"/><rect x="404" y="68" width="13" height="9" rx="2" fill="none" stroke="#1e2433" stroke-width="2"/><line x1="396" y1="72" x2="404" y2="72" stroke="#1e2433" stroke-width="2"/>` : "";
+    const tie = id==="akylbek" ? `<polygon points="400,104 396,126 404,126" fill="#2cb67d"/>` : "";
+
+    return `<svg class="svg-full" viewBox="0 0 800 190" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a2942"/><stop offset="100%" stop-color="#111b2e"/></linearGradient>
+        <linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e4c7d"/><stop offset="100%" stop-color="#1b2f52"/></linearGradient>
+      </defs>
+      <rect width="800" height="190" fill="url(#wall)"/>
+      <!-- Терезе -->
+      <rect x="60" y="20" width="160" height="105" rx="8" fill="url(#win)" stroke="#334a70" stroke-width="4"/>
+      <line x1="140" y1="20" x2="140" y2="125" stroke="#334a70" stroke-width="3"/>
+      <line x1="60" y1="72" x2="220" y2="72" stroke="#334a70" stroke-width="3"/>
+      <circle cx="185" cy="44" r="10" fill="#ffe699" opacity="0.7"/>
+      <!-- Кітап сөресі мен тақта -->
+      <rect x="560" y="24" width="180" height="85" rx="8" fill="#16243b" stroke="#2f4469" stroke-width="3"/>
+      <line x1="578" y1="46" x2="690" y2="46" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>
+      <line x1="578" y1="64" x2="715" y2="64" stroke="#47628f" stroke-width="3" stroke-linecap="round"/>
+      <line x1="578" y1="80" x2="660" y2="80" stroke="#47628f" stroke-width="3" stroke-linecap="round"/>
+      <!-- Офис өсімдігі -->
+      <rect x="255" y="114" width="24" height="22" rx="4" fill="#c97a57"/>
+      <path d="M267 114 C255 95, 245 100, 252 84 C262 94, 265 102, 267 114 Z" fill="#34a877"/>
+      <path d="M267 114 C279 92, 290 98, 282 80 C272 92, 269 102, 267 114 Z" fill="#49d5a2"/>
+      <!-- Адам кейіпкер -->
+      <g class="char-body">
+        ${extraHair}
+        <path d="M356 142 C356 106, 444 106, 444 142 Z" fill="${shirt}"/>
+        <polygon points="400,104 391,120 409,120" fill="#ffffff"/>
+        ${tie}
+        <rect x="393" y="88" width="14" height="18" rx="6" fill="#f3c69f"/>
+        <path d="M378 70 C378 46, 422 46, 422 70 C422 88, 410 96, 400 96 C390 96, 378 88, 378 70 Z" fill="#fad2ae"/>
+        <path d="M376 67 C376 43, 424 43, 424 67 C416 54, 386 54, 376 67 Z" fill="${hair}"/>
+        <g class="char-eyes">
+          <circle cx="390" cy="72" r="2.5" fill="#1e2433"/><circle cx="410" cy="72" r="2.5" fill="#1e2433"/>
+          ${glasses}
+        </g>
+        <ellipse class="char-mouth" cx="400" cy="84" rx="4.5" ry="2.2" fill="#c25951"/>
+      </g>
+      <!-- Жұмыс үстелі -->
+      <rect x="130" y="136" width="540" height="12" rx="5" fill="#2d4061"/>
+      <rect x="170" y="148" width="460" height="42" fill="#1b2840"/>
+      <!-- Ноутбук және шыныаяқ -->
+      <polygon points="355,136 445,136 438,104 362,104" fill="#cfd9eb"/>
+      <circle class="laptop-glow" cx="400" cy="120" r="5" fill="${accent}"/>
+      <rect x="495" y="118" width="16" height="18" rx="3" fill="#e2e8f0"/>
+```html
+  $("#sideAvDiar").innerHTML = humanFaces.diar;
+  $("#sideAvAkylbek").innerHTML = humanFaces.akylbek;
+  $("#sideAvElizar").innerHTML = humanFaces.elizar;
+
+  const agents={
+    diar:{name:"Диар",title:"Диар · Оқу ассистенті"},
+    akylbek:{name:"Ақылбек",title:"Ақылбек · Әдіскер"},
+    elizar:{name:"Элизар",title:"Элизар · Құжат және презентация"}
+  };
+
   let active="diar", history=JSON.parse(localStorage.getItem("teacherOfficeHistory")||"[]"), currentMessages=[];
   const toast=(t)=>{const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)};
-  function setSpeaking(isSpeaking){$("#topbar").classList.toggle("speaking", isSpeaking);$("#agentState").textContent = isSpeaking ? "Ойлануда және жауап жазуда..." : "Көмек көрсетуге дайын";}
-  function setAgent(id){active=id;document.querySelectorAll(".agent").forEach(b=>b.classList.toggle("active",b.dataset.agent===id));$("#agentTitle").textContent=agents[id].title;const topAv=$("#topAvatar");topAv.className="avatar top-avatar "+agents[id].cls;topAv.innerHTML=svgBots[id];const heroAv=$("#heroAvatar");heroAv.className="welcome-hero "+agents[id].cls;heroAv.innerHTML=svgBots[id];$("#welcome").style.display=currentMessages.length?"none":"block";}
+
+  function setSpeaking(isSpeaking){
+    $("#officeStage").classList.toggle("speaking", isSpeaking);
+    $("#agentState").textContent = isSpeaking ? "Жауап дайындап, түсіндіруде..." : "Кабинетте, сұрағыңызды күтуде";
+  }
+
+  function setAgent(id){
+    active=id;
+    document.querySelectorAll(".agent").forEach(b=>b.classList.toggle("active",b.dataset.agent===id));
+    $("#agentTitle").textContent=agents[id].title;
+    $("#badgeName").textContent=agents[id].name;
+    $("#officeScene").innerHTML=buildOfficeScene(id);
+    $("#welcome").style.display=currentMessages.length?"none":"block";
+  }
+
   function saveHistory(){const entry={agent:active,messages:currentMessages.slice(-30),time:Date.now()};history.unshift(entry);history=history.slice(0,25);localStorage.setItem("teacherOfficeHistory",JSON.stringify(history));renderHistory();}
   function renderHistory(){const h=$("#history");h.innerHTML="";history.forEach((item)=>{const b=document.createElement("button");const first=item.messages.find(m=>m.role==="user");b.textContent=(first?.text||"Жаңа чат").slice(0,48);b.onclick=()=>{active=item.agent||"diar";setAgent(active);currentMessages=item.messages||[];renderMessages();};h.appendChild(b);});}
-  function renderMessages(){const m=$("#messages");m.innerHTML="";currentMessages.forEach(msg=>{const row=document.createElement("div");row.className="msg "+(msg.role==="user"?"user":"assistant");const avatar=document.createElement("div");avatar.className="smallavatar "+(msg.role==="user"?"":agents[active].cls);if(msg.role==="user"){avatar.textContent="D";avatar.style.background="#263957";}else{avatar.innerHTML=svgBots[active];}const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=msg.text;row.append(avatar,bubble);m.appendChild(row);});$("#welcome").style.display=currentMessages.length?"none":"block";}
+
+  function renderMessages(){
+    const m=$("#messages");m.innerHTML="";
+    currentMessages.forEach(msg=>{
+      const row=document.createElement("div");
+      row.className="msg "+(msg.role==="user"?"user":"assistant");
+      const avatar=document.createElement("div");
+      avatar.className="smallavatar";
+      if(msg.role==="user"){avatar.textContent="D";avatar.style.background="#263957";}
+      else{avatar.innerHTML=humanFaces[active];}
+      const bubble=document.createElement("div");
+      bubble.className="bubble";
+      bubble.textContent=msg.text;
+      row.append(avatar,bubble);
+      m.appendChild(row);
+    });
+    $("#welcome").style.display=currentMessages.length?"none":"block";
+  }
+
   function newChat(){currentMessages=[];renderMessages();setAgent(active);$("#prompt").focus();}
-  async function send(){const text=$("#prompt").value.trim();if(!text)return;currentMessages.push({role:"user",text});$("#prompt").value="";renderMessages();const waiting={role:"assistant",text:"Жауап дайындалып жатыр…"};currentMessages.push(waiting);renderMessages();setSpeaking(true);try{const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agent:active,message:text,history:currentMessages.slice(0,-2).slice(-12)})});const data=await res.json();if(!res.ok)throw new Error(data.error||"API қатесі");waiting.text=data.reply||"Жауап бос келді.";}catch(err){waiting.text="Қате: "+err.message+"\n\nVercel Settings → Environment Variables ішінде GEMINI_API_KEY орнатылғанын және Deploy қайта жасалғанын тексер.";}finally{setSpeaking(false);}renderMessages();saveHistory();if($("#sound").dataset.off!=="1")beep();}
+
+  async function send(){
+    const text=$("#prompt").value.trim();if(!text)return;
+    currentMessages.push({role:"user",text});
+    $("#prompt").value="";
+    renderMessages();
+    const waiting={role:"assistant",text:"Жауап дайындалып жатыр…"};
+    currentMessages.push(waiting);
+    renderMessages();
+    setSpeaking(true);
+    try{
+      const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agent:active,message:text,history:currentMessages.slice(0,-2).slice(-12)})});
+      const data=await res.json();
+      if(!res.ok)throw new Error(data.error||"API қатесі");
+      waiting.text=data.reply||"Жауап бос келді.";
+    }catch(err){
+      waiting.text="Қате: "+err.message+"\n\nVercel Settings → Environment Variables ішінде GEMINI_API_KEY орнатылғанын және Deploy қайта жасалғанын тексер.";
+    }finally{setSpeaking(false);}
+    renderMessages();saveHistory();if($("#sound").dataset.off!=="1")beep();
+  }
+
   function beep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=660;gain.gain.setValueAtTime(.04,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);osc.start();osc.stop(ctx.currentTime+.13);}catch(e){}}
   document.querySelectorAll(".agent").forEach(b=>b.onclick=()=>{setAgent(b.dataset.agent);});
   $("#newChat").onclick=newChat;$("#send").onclick=send;$("#clear").onclick=()=>{$("#prompt").value="";$("#prompt").focus();};
@@ -108,12 +266,4 @@ main{display:flex;flex-direction:column;min-width:0}.topbar{height:74px;border-b
   function xml(s){return s.replace(/[<>&'"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"}[c]));}
   function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);}
   const docText=()=>currentMessages.map(m=>({who:m.role==="user"?"Сұрақ":"Жауап",text:m.text}));
-  $("#exportDoc").onclick=()=>{const paras=docText().map(x=>`<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>${xml(x.who)}</w:t></w:r><w:r><w:t xml:space="preserve">: ${xml(x.text)}</w:t></w:r></w:p>`).join("");const files={"[Content_Types].xml":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://openxmlformats.org"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`,"_rels/.rels":`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://openxmlformats.org"><Relationship Id="rId1" Type="http://openxmlformats.org" Target="word/document.xml"/></Relationships>`,"word/document.xml":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://openxmlformats.org"><w:body><w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/></w:rPr><w:t>AI Ұстаздар офисі — чат экспорты</w:t></w:r></w:p>${paras}<w:sectPr/></w:body></w:document>`};downloadBlob(zip(files),"ai-ustaz-chat.docx");};
-  $("#exportPpt").onclick=()=>{const slides=docText();const chunks=slides.length?slides:[{who:"Материал",text:"Чатта әзірге материал жоқ."}];const files={"[Content_Types].xml":`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://openxmlformats.org"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>${chunks.map((_,i)=>`<Override PartName="/ppt/slides/slide${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join("")}</Types>`,"_rels/.rels":`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://openxmlformats.org"><Relationship Id="rId1" Type="http://openxmlformats.org" Target="ppt/presentation.xml"/></Relationships>`,"ppt/presentation.xml":`<?xml version="1.0" encoding="UTF-8"?><p:presentation xmlns:p="http://openxmlformats.org" xmlns:r="http://openxmlformats.org"><p:sldIdLst>${chunks.map((_,i)=>`<p:sldId id="${256+i}" r:id="rId${i+1}"/>`).join("")}</p:sldIdLst><p:sldSz cx="9144000" cy="5143500" type="wide"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`,"ppt/_rels/presentation.xml.rels":`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://openxmlformats.org">${chunks.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://openxmlformats.org/slide" Target="slides/slide${i+1}.xml"/>`).join("")}</Relationships>`,"ppt/slideMasters/slideMaster1.xml":`<?xml version="1.0" encoding="UTF-8"?><p:sldMaster xmlns:p="http://openxmlformats.org" xmlns:a="http://openxmlformats.org" xmlns:r="http://openxmlformats.org"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvGrpSpPr/></p:nvGrpSpPr></p:spTree></p:cSld><p:clrMap accent1="4F81BD" accent2="C0504D" accent3="9BBB59" accent4="8064A2" accent5="4BACC6" accent6="F79646" bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" hlink="hlink" folHlink="folHlink"/></p:sldMaster>`,"ppt/slideMasters/_rels/slideMaster1.xml.rels":`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://openxmlformats.org"><Relationship Id="rId1" Type="http://openxmlformats.org/slideLayout" Target="../slideLayouts/slideLayout1.xml"/></Relationships>`,"ppt/slideLayouts/slideLayout1.xml":`<?xml version="1.0" encoding="UTF-8"?><p:sldLayout xmlns:p="http://openxmlformats.org" xmlns:a="http://openxmlformats.org" xmlns:r="http://openxmlformats.org" type="blank" preserve="1"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvGrpSpPr/></p:nvGrpSpPr></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`,"ppt/slideLayouts/_rels/slideLayout1.xml.rels":`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://openxmlformats.org"><Relationship Id="rId1" Type="http://openxmlformats.org/slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>`};
-  chunks.forEach((x,i)=>{const title=x.who==="Сұрақ"?"Пайдаланушы сұрағы":"AI жауабы";const body=x.text.slice(0,3800);files[`ppt/slides/slide${i+1}.xml`]=`<?xml version="1.0" encoding="UTF-8"?><p:sld xmlns:p="http://openxmlformats.org" xmlns:a="http://openxmlformats.org" xmlns:r="http://openxmlformats.org"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvGrpSpPr/></p:nvGrpSpPr><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="500000" y="300000"/><a:ext cx="8100000" cy="900000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="192A46"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="kk-KZ" sz="2800" b="1"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr><a:t>${xml(title)}</a:t></a:r><a:endParaRPr lang="kk-KZ"/></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="500000" y="1400000"/><a:ext cx="8100000" cy="3600000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="F2F5FB"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="180000" tIns="180000" rIns="180000" bIns="180000"/><a:lstStyle/><a:p><a:r><a:rPr lang="kk-KZ" sz="1800"><a:solidFill><a:srgbClr val="17243A"/></a:solidFill></a:rPr><a:t>${xml(body)}</a:t></a:r><a:endParaRPr lang="kk-KZ"/></a:p></p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;files[`ppt/slides/_rels/slide${i+1}.xml.rels`]=`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://openxmlformats.org"><Relationship Id="rId1" Type="http://openxmlformats.org/slideLayout" Target="../slideLayouts/slideLayout1.xml"/></Relationships>`;});
-  downloadBlob(zip(files),"ai-ustaz-chat.pptx");};
-  setAgent("diar");
-  renderHistory();
-})();
-</script>
-</body></html>
+  $("#exportDoc").onclick=()=>{const paras=docText().map(x=>`<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>${xml(x.who)}</w:t></w:r><w:r><w:t xml:space="preserve">: ${xml(x.text)}</w:t></w:r></w:p>`).join("");const files={"[Content_Types].xml":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`,"_rels/.rels":`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,"word/document.xml":`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/></w:rPr><w:t>AI Ұстаздар офисі — чат экспорты</w:t></w:r></w:p>${paras}<w:sectPr/></w:body></w:document>`};downloadBlob(zip(files),"ai-ustaz-chat.docx");};
