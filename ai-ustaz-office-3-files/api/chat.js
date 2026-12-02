@@ -1,5 +1,4 @@
-// Vercel Serverless Function — Gemini REST, no third-party packages.
-module.exports = async function handler(req, res) {
+ module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
@@ -9,7 +8,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Only POST requests are supported." });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
     return res.status(500).json({
       error: "Серверде GEMINI_API_KEY орнатылмаған. Vercel Settings → Environment Variables қосып, Redeploy жасаңыз."
@@ -43,9 +42,9 @@ module.exports = async function handler(req, res) {
 
     contents.push({ role: "user", parts: [{ text: message.slice(0, 20000) }] });
 
-    const endpoint = `https://googleapis.com{apiKey}`;
+    const url = "https://googleapis.com" + encodeURIComponent(apiKey);
 
-    const response = await fetch(endpoint, {
+    const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
