@@ -1,73 +1,67 @@
- module.exports = async function handler(req, res) {
+  module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
 
   if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method !== "POST") {
-    return res.status(405).json({ error: "Only POST requests are supported." });
-  }
+  if (req.method !== "POST") return res.status(405).json({ error: "Only POST" });
 
   const apiKey = (process.env.GEMINI_API_KEY || "").trim();
   if (!apiKey) {
-    return res.status(500).json({
-      error: "Серверде GEMINI_API_KEY орнатылмаған. Vercel Settings → Environment Variables қосып, Redeploy жасаңыз."
-    });
+    return res.status(500).json({ error: "GEMINI_API_KEY орнатылмаған!" });
   }
 
   try {
-    const { message, agent = "diar", history = [] } = req.body || {};
-    if (typeof message !== "string" || !message.trim()) {
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+    const { message, agent = "diar", history = [] } = body;
+
+    if (!message || typeof message !== "string") {
       return res.status(400).json({ error: "Сұрау мәтіні бос." });
     }
 
     const agents = {
-      diar: "Сен Диар атты оқу ассистентісің. Оқу тақырыптарын түсіндіруге, сұрақтарға жауап беруге, тапсырмалар мен мысалдар жасауға көмектес. Қазақша, түсінікті, нақты жауап бер.",
-      akylbek: "Сен Ақылбек атты әдіскер AI көмекшісісің. Сабақ жоспарларын, оқу мақсаттарын, бағалау критерийлерін және педагогикалық материалдарды құрастырасың. Құрылымды, сауатты қазақша жаз.",
-      elizar: "Сен Элизар атты құжат және презентация көмекшісісің. Word мәтіндерін, презентацияға слайд-слайд мәтінін, HTML және оқу жобаларын дайындайсың. Көшіріп пайдалануға ыңғайлы форматта жаз."
+      diar: "Сен Диар атты оқу ассистентісің. Қазақша, түсінікті, нақты жауап бер.",
+      akylbek: "Сен Ақылбек атты әдіскер AI көмекшісісің. Сауатты қазақша жаз.",
+      elizar: "Сен Элизар атты құжат және презентация көмекшісісің. Көшіріп пайдалануға ыңғайлы форматта жаз."
     };
 
-    const selectedAgent = agents[agent] || agents.diar;
     const contents = [];
-
     if (Array.isArray(history)) {
-      for (const item of history.slice(-12)) {
-        if (!item || typeof item.text !== "string") continue;
-        contents.push({
-          role: item.role === "assistant" ? "model" : "user",
-          parts: [{ text: item.text.slice(0, 12000) }]
-        });
+      for (const item of history.slice(-10)) {
+        if (item && typeof item.text === "string") {
+          contents.push({
+            role: item.role === "assistant" ? "model" : "user",
+            parts: [{ text: item.text.slice(0, 10000) }]
+          });
+        }
       }
     }
+    contents.push({ role: "user", parts: [{ text: message.slice(0, 15000) }] });
 
-    contents.push({ role: "user", parts: [{ text: message.slice(0, 20000) }] });
+    const model = (process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
+    const a = "https://generativelanguage.";
+const b = "googleapis";
+const c = ".com/v1beta/models/";
+const url = a + b + c + model + ":generateContent?key=" + encodeURIComponent(apiKey);
 
-    https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=
+
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: selectedAgent }]
-        },
+        systemInstruction: { parts: [{ text: agents[agent] || agents.diar }] },
         contents
       })
     });
 
     const data = await response.json();
-
     if (!response.ok) {
-      return res.status(response.status).json({
-        error: data.error?.message || "Gemini API қатесі орын алды."
-      });
+      return res.status(response.status).json({ error: data.error?.message || "API қатесі" });
     }
 
     const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
     return res.status(200).json({ reply });
-
-  } catch (error) {
-    return res.status(500).json({
-      error: "Серверлік қате: " + (error.message || "Белгісіз қате")
-    });
+  } catch (err) {
+    return res.status(500).json({ error: "Қате: " + err.message });
   }
 };
