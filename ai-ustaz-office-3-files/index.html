@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
 <title>3D AI Ұстаздар офисі</title>
- <script>
-  const s1="https://cdnjs.", s2="cloudflare", s3=".com/ajax/libs/three.js/r128/three.min.js";
-  document.write('<scr'+'ipt src="'+s1+s2+s3+'"></scr'+'ipt>');
-</script>
+
 
 <style>
 :root{--bg:#0b1120;--panel:#111a2b;--panel2:#162237;--line:#27364f;--text:#eaf0fa;--muted:#91a2bd;--accent:#7c9cff;--green:#49d5a2}
@@ -94,6 +91,108 @@ main{display:flex;flex-direction:column;min-width:0}.topbar{height:66px;border-b
     elizar:{name:"Элизар",title:"Элизар · Құжат және 2D/3D слайд",avatar:"Э",cls:"a3",color:0xb57aff}
   };
   let active="diar", isSpeaking=false, history=JSON.parse(localStorage.getItem("teacherOfficeHistory")||"[]"), currentMessages=[];
+  // АВТОНОМДЫ 3D КЕҢСЕ ҚОЗҒАЛТҚЫШЫ (Сыртқы сілтемесіз 100% жұмыс істейді)
+  const box = $("#office3d");
+  const cvs = document.createElement("canvas");
+  box.insertBefore(cvs, box.firstChild);
+  const ctx = cvs.getContext("2d");
+
+  let viewMode = "overview", rotY = 0, isDrag = false, lastX = 0, speakAnim = false;
+  box.addEventListener("mousedown", e => { isDrag = true; lastX = e.clientX; });
+  window.addEventListener("mouseup", () => isDrag = false);
+  window.addEventListener("mousemove", e => { if (isDrag) { rotY += (e.clientX - lastX) * 0.01; lastX = e.clientX; } });
+
+  $("#camOverview").onclick = () => { viewMode = "overview"; rotY = 0; };
+  $("#camDesk").onclick = () => { viewMode = "desk"; rotY = 0; };
+  $("#camCoffee").onclick = () => { viewMode = "coffee"; rotY = 0; };
+
+  function iso(x, y, z) {
+    const c = Math.cos(rotY), s = Math.sin(rotY);
+    const rx = x * c - z * s, rz = x * s + z * c;
+    const scale = viewMode === "overview" ? 1 : 1.45;
+    const offX = viewMode === "coffee" ? -140 : viewMode === "desk" ? 30 : 0;
+    const offY = viewMode === "overview" ? 15 : 45;
+    return {
+      x: cvs.width / 2 + (rx - rz) * 26 * scale + offX,
+      y: cvs.height / 2 + ((rx + rz) * 13 - y * 28) * scale + offY
+    };
+  }
+
+  function drawCube(x, y, z, w, h, d, topC, leftC, rightC) {
+    const p = [
+      iso(x, y + h, z), iso(x + w, y + h, z), iso(x + w, y + h, z + d), iso(x, y + h, z + d),
+      iso(x, y, z + d), iso(x + w, y, z + d), iso(x + w, y, z)
+    ];
+    ctx.fillStyle = topC; ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y); ctx.lineTo(p[1].x, p[1].y); ctx.lineTo(p[2].x, p[2].y); ctx.lineTo(p[3].x, p[3].y); ctx.fill();
+    ctx.fillStyle = leftC; ctx.beginPath(); ctx.moveTo(p[3].x, p[3].y); ctx.lineTo(p[2].x, p[2].y); ctx.lineTo(p[5].x, p[5].y); ctx.lineTo(p[4].x, p[4].y); ctx.fill();
+    ctx.fillStyle = rightC; ctx.beginPath(); ctx.moveTo(p[2].x, p[2].y); ctx.lineTo(p[1].x, p[1].y); ctx.lineTo(p[6].x, p[6].y); ctx.lineTo(p[5].x, p[5].y); ctx.fill();
+  }
+
+  const staff = {
+    diar: { x: -1, z: -1.5, color: "#5b8cff", hair: "#1e293b", wp: 0, timer: 0 },
+    akylbek: { x: 2.5, z: -1.5, color: "#34c78b", hair: "#334155", wp: 1, timer: 0 },
+    elizar: { x: 2.2, z: 1.5, color: "#b57aff", hair: "#23192d", wp: 2, timer: 0 }
+  };
+  const waypoints = [{ x: 3.2, z: -1.6 }, { x: 2.6, z: 1.4 }, { x: -2.8, z: 1.4 }, { x: -2.6, z: -1.4 }];
+
+  function drawPerson3D(p, t, isMain) {
+    const bob = isMain ? (isSpeaking ? Math.abs(Math.sin(t * 12)) * 0.12 : Math.sin(t * 3) * 0.03) : Math.abs(Math.sin(t * 8)) * 0.08;
+    drawCube(p.x - 0.16, 0, p.z - 0.12, 0.14, 0.65, 0.2, "#1e293b", "#0f172a", "#334155");
+    drawCube(p.x + 0.02, 0, p.z - 0.12, 0.14, 0.65, 0.2, "#1e293b", "#0f172a", "#334155");
+    drawCube(p.x - 0.22, 0.65 + bob, p.z - 0.15, 0.44, 0.72, 0.3, p.color, p.color, "#1e293b");
+    drawCube(p.x - 0.16, 1.4 + bob, p.z - 0.14, 0.32, 0.34, 0.28, "#fad2ae", "#e5b890", "#cfa078");
+    drawCube(p.x - 0.17, 1.66 + bob, p.z - 0.15, 0.34, 0.12, 0.3, p.hair, p.hair, p.hair);
+    if (!isMain && p.drinking) {
+      drawCube(p.x + 0.24, 1.15 + Math.sin(t * 4) * 0.1, p.z, 0.12, 0.16, 0.12, "#fff", "#cbd5e1", "#94a3b8");
+    }
+  }
+
+  function render3D(t) {
+    cvs.width = box.clientWidth; cvs.height = box.clientHeight;
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    // 3D Еден мен қабырғалар
+    drawCube(-4.5, -0.2, -3.5, 9, 0.2, 7, "#1e2e4a", "#152136", "#101a2b");
+    drawCube(-4.5, 0, -3.5, 9, 2.6, 0.15, "#263a5c", "#1b2a45", "#152136");
+    drawCube(-4.5, 0, -3.5, 0.15, 2.6, 7, "#223454", "#18253d", "#131e33");
+    // Терезе
+    drawCube(-2.5, 0.8, -3.35, 2.6, 1.3, 0.08, "#60a5fa", "#3b82f6", "#2563eb");
+    // Орталық жұмыс үстелі және ноутбук
+    drawCube(-1.4, 0, -2.1, 1.8, 0.75, 0.9, "#475569", "#334155", "#1e293b");
+    drawCube(-0.7, 0.75, -1.8, 0.5, 0.35, 0.06, "#93c5fd", "#60a5fa", "#3b82f6");
+    // Сол жақ үстел
+    drawCube(-3.6, 0, 0.6, 1.4, 0.75, 0.8, "#475569", "#334155", "#1e293b");
+    // Кофе-брейк бары және кофе аппараты
+    drawCube(2.8, 0, -2.6, 1.2, 0.85, 2.2, "#78350f", "#5c280b", "#451a03");
+    drawCube(3.1, 0.85, -2.2, 0.5, 0.55, 0.5, "#ef4444", "#dc2626", "#b91c1c");
+    drawCube(2.3, 0, 1.0, 0.9, 0.75, 0.9, "#b45309", "#92400e", "#78350f");
+    // Өсімдік
+    drawCube(1.2, 0, -2.9, 0.4, 0.4, 0.4, "#d97706", "#b45309", "#92400e");
+    drawCube(1.1, 0.4, -3.0, 0.6, 0.7, 0.6, "#10b981", "#059669", "#047857");
+
+    const others = Object.keys(staff).filter(k => k !== active);
+    const mainP = staff[active];
+    mainP.x += (-0.5 - mainP.x) * 0.08;
+    mainP.z += (-2.5 - mainP.z) * 0.08;
+
+    others.forEach((k, i) => {
+      const p = staff[k];
+      const target = waypoints[(p.wp + i) % waypoints.length];
+      const dx = target.x - p.x, dz = target.z - p.z, dist = Math.hypot(dx, dz);
+      if (dist < 0.15) {
+        p.timer += 0.02;
+        p.drinking = (target.x > 2);
+        if (p.timer > 3) { p.timer = 0; p.wp = (p.wp + 1) % waypoints.length; }
+      } else {
+        p.drinking = false;
+        p.x += (dx / dist) * 0.025;
+        p.z += (dz / dist) * 0.025;
+      }
+    });
+
+    Object.entries(staff).sort((a, b) => a[1].z - b[1].z).forEach(([k, p]) => drawPerson3D(p, t, k === active));
+    requestAnimationFrame(now => render3D(now * 0.001));
+  }
+  render3D(0);
 
   // 3D ОФИС ҚҰРУ (Three.js)
   const container = $("#office3d");
