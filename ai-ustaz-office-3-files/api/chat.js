@@ -1,52 +1,47 @@
-  export default async function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Тек POST сұраныс қабылданады' });
+    return res.status(405).json({ error: 'Method not allowed' });
   }
 
   const { agent, prompt } = req.body;
-  const apiKey = process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {
-    return res.status(500).json({ 
-      error: 'Vercel баптауларында (Environment Variables) API кілт орнатылмаған!' 
-    });
+    return res.status(500).json({ error: 'GEMINI_API_KEY табылмады. Vercel жүйесінде API кілтті тексеріңіз.' });
   }
 
-  // Әр агенттің рөлі
-  const roles = {
-    'Дияр': 'Сен білім беру саласындағы көмекшісің. Сұрақтарға нақты, қатесіз және түсінікті етіп қазақ тілінде жауап бер.',
-    'Ақылбек': 'Сен жоспарлау және әдістеме саласының маманысың. Мұғалімге қажетті сабақ жоспарлары мен ұсыныстарды жүйелі түрде жаз.',
-    'Элизар': 'Сен құжаттар мен презентациялар бойынша сарапшысың. Құрылымды және сапалы мәтіндер дайында.'
-  };
-
-  const systemPrompt = roles[agent] || roles['Дияр'];
+  // Әр агенттің рөлі мен міндеті
+  let systemPrompt = "Сен — AI Ұстаздар офисінің жасанды интеллект көмекшісісің. Қазақ тілінде нақты, түсінікті әрі сыпайы жауап бер.";
+  if (agent === 'Дияр') {
+    systemPrompt = "Сен — Диярсың, Оқу ассистентісің. Оқушыларға сабақ түсіндіріп, тапсырмаларға көмектесесің.";
+  } else if (agent === 'Ақылбек') {
+    systemPrompt = "Сен — Ақылбексің, Әдіскер-жоспарлаушысың. Мұғалімдерге сабақ жоспарын құруға, әдістемелік кеңес беруге көмектесесің.";
+  } else if (agent === 'Элизар') {
+    systemPrompt = "Сен — Элизарсың, Құжат және 2D слайд маманысың. Презентация құрылымы мен ресми құжаттарды жасауға көмектесесің.";
+  }
 
   try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    // Gemini 1.5 Flash моделін қолдану
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: prompt }
-        ],
-        temperature: 0.3
+        contents: [
+          { role: "user", parts: [{ text: `${systemPrompt}\n\nҚолданушы сұрағы: ${prompt}` }] }
+        ]
       })
     });
 
     const data = await response.json();
+
     if (data.error) {
       return res.status(500).json({ error: data.error.message });
     }
 
-    const reply = data.choices[0].message.content;
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Жауап алынбады.';
     return res.status(200).json({ reply });
+
   } catch (error) {
     return res.status(500).json({ error: 'Серверде қате орын алды: ' + error.message });
   }
 }
-   
