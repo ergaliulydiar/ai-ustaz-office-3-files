@@ -238,180 +238,107 @@ main{display:flex;flex-direction:column;min-width:0}
   <iframe class="preview-frame" id="previewFrame"></iframe>
 </div>
 <script>
-(() => {
-   const $ = (s) => document.querySelector(s);
-  const agents={
-    diar:{name:"Диар",title:"2D Интерактивті кабинет · Диар",avatar:"Д",cls:"a1",desk:{x:"28%",y:"43%"}},
-    akylbek:{name:"Ақылбек",title:"2D Интерактивті кабинет · Ақылбек",avatar:"А",cls:"a2",desk:{x:"52%",y:"51%"}},
-    elizar:{name:"Элизар",title:"2D Интерактивті кабинет · Элизар",avatar:"Э",cls:"a3",desk:{x:"76%",y:"43%"}}
-  };
-  let active="diar", animOn=true, mode="desks", history=JSON.parse(localStorage.getItem("teacherOfficeHistory")||"[]"), currentMessages=[];
-  const toast=(t)=>{const el=$("#toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2400)};
+ (() => {
+    const $ = (s) => document.querySelector(s);
+    const agents = {
+        diar: {name:"Диар", title:"2D Интерактивті кабинет · Диар", avatar:"Д", cls:"a1", desk:{x:"28%", y:"43%"}},
+        akylbek: {name:"Ақылбек", title:"2D Интерактивті кабинет · Ақылбек", avatar:"А", cls:"a2", desk:{x:"52%", y:"51%"}},
+        elizar: {name:"Элизар", title:"2D Интерактивті кабинет · Элизар", avatar:"Э", cls:"a3", desk:{x:"76%", y:"43%"}}
+    };
+    let active = "diar", animOn = true, mode = "desks", history = JSON.parse(localStorage.getItem("teacherOfficeHistory")) || [], currentMessages = [];
+    const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2400); };
 
-  function moveNpc(id, x, y) {
-    const el = $("#npc-" + id);
-    el.classList.add("moving");
-    el.style.left = x;
-    el.style.top = y;
-    setTimeout(() => el.classList.remove("moving"), 1450);
-  }
-
-  function setRoomMode(newMode) {
-    mode = newMode;
-    document.querySelectorAll(".room-btn").forEach(b => b.classList.remove("active"));
-    if (newMode === "desks") {
-      $("#btnDesks").classList.add("active");
-      $("#roomStatus").textContent = "● Барлық 3 қызметкер өз жұмыс орындарында";
-      Object.keys(agents).forEach(k => moveNpc(k, agents[k].desk.x, agents[k].desk.y));
-    } else if (newMode === "coffee") {
-      $("#btnCoffee").classList.add("active");
-      $("#roomStatus").textContent = "☕ Қызметкерлер кофе-аймақта демалып, пікір алмасуда";
-      moveNpc("diar", "12%", "74%");
-      moveNpc("akylbek", "19%", "78%");
-      moveNpc("elizar", "24%", "70%");
-    } else if (newMode === "board") {
-      $("#btnBoard").classList.add("active");
-      $("#roomStatus").textContent = "📋 Тақта алдында сабақ жоспары талқылануда";
-      moveNpc("diar", "30%", "31%");
-      moveNpc("akylbek", "39%", "33%");
-      moveNpc("elizar", "48%", "31%");
+    function moveNpc(id, x, y) {
+        const el = $("#npc-" + id);
+        el.classList.add("moving");
+        el.style.left = x;
+        el.style.top = y;
+        setTimeout(() => el.classList.remove("moving"), 1200);
     }
-  }
 
-  $("#btnDesks").onclick = () => setRoomMode("desks");
-  $("#btnCoffee").onclick = () => setRoomMode("coffee");
-  $("#btnBoard").onclick = () => setRoomMode("board");
-
-  $("#toggleAnim").onclick = () => {
-    animOn = !animOn;
-    $("#toggleAnim").textContent = animOn ? "✨ Анимация: Қосулы" : "⏸ Анимация: Өшірулі";
-  };
-
-  // Автоматты тірі қозғалыс (әр 7 секунд сайын бір агент кабинетте жүреді)
-  setInterval(() => {
-    if (!animOn || mode !== "desks") return;
-    const keys = Object.keys(agents).filter(k => k !== active);
-    const rnd = keys[Math.floor(Math.random() * keys.length)];
-    const spots = [{x:"16%",y:"75%"}, {x:"82%",y:"72%"}, {x:"38%",y:"32%"}, agents[rnd].desk];
-    const spot = spots[Math.floor(Math.random() * spots.length)];
-    moveNpc(rnd, spot.x, spot.y);
-  }, 6500);
-
-  function setAgent(id){
-    active=id;
-    document.querySelectorAll(".agent").forEach(b=>b.classList.toggle("active",b.dataset.agent===id));
-    document.querySelectorAll(".npc").forEach(n=>n.classList.toggle("selected",n.id==="npc-"+id));
-    $("#agentTitle").textContent=agents[id].title;
-    moveNpc(id, agents[id].desk.x, agents[id].desk.y);
-  }
-
-  Object.keys(agents).forEach(id => {
-    $("#npc-" + id).onclick = () => { setAgent(id); toast(agents[id].name + " таңдалды"); };
-  });
-
-  function saveHistory(){const entry={agent:active,messages:currentMessages.slice(-30),time:Date.now()};history.unshift(entry);history=history.slice(0,25);localStorage.setItem("teacherOfficeHistory",JSON.stringify(history));renderHistory();}
-  function renderHistory(){const h=$("#history");h.innerHTML="";history.forEach((item)=>{const b=document.createElement("button");const first=item.messages.find(m=>m.role==="user");b.textContent=(first?.text||"Жаңа чат").slice(0,48);b.onclick=()=>{active=item.agent||"diar";setAgent(active);currentMessages=item.messages||[];renderMessages();};h.appendChild(b);});}
-  function renderMessages(){const m=$("#messages");m.innerHTML="";currentMessages.forEach(msg=>{const row=document.createElement("div");row.className="msg "+(msg.role==="user"?"user":"assistant");const avatar=document.createElement("div");avatar.className="smallavatar "+(msg.role==="user"?"":agents[active].cls);avatar.textContent=msg.role==="user"?"D":agents[active].avatar;if(msg.role==="user"){avatar.style.background="#1e3a5f";avatar.style.color="#fff";}const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=msg.text;row.append(avatar,bubble);m.appendChild(row);});}
-  function newChat(){currentMessages=[];renderMessages();setAgent(active);$("#prompt").focus();}
-
-  async function send(){
-    const text=$("#prompt").value.trim();if(!text)return;
-    currentMessages.push({role:"user",text});$("#prompt").value="";renderMessages();
-    const waiting={role:"assistant",text:"Жауап дайындалып жатыр…"};currentMessages.push(waiting);renderMessages();
-    $("#npc-" + active).classList.add("speaking");
-    $("#roomStatus").textContent = "● " + agents[active].name + " тапсырманы орындауда...";
-    try{
-      const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({agent:active,message:text,history:currentMessages.slice(0,-2).slice(-12)})});
-      const data=await res.json();if(!res.ok)throw new Error(data.error||"API қатесі");
-      waiting.text=data.reply||"Жауап бос келді.";
-    }catch(err){
-      waiting.text="Қате: "+err.message;
-    }finally{
-      $("#npc-" + active).classList.remove("speaking");
-      $("#roomStatus").textContent = "● Барлық 3 қызметкер өз жұмыс орындарында";
+    function renderOffice() {
+        const ag = agents[active];
+        document.title = ag.title;
+        $("#activeTitle").textContent = ag.name + " (" + (active === "diar" ? "Оқу ассистенті" : active === "akylbek" ? "Әдіскер - жоспарлау" : "Құжат - 2D слайд") + ")";
+        $("#officeTitle").textContent = ag.name;
+        document.querySelectorAll(".sidebar-item").forEach(i => i.classList.toggle("active", i.dataset.agent === active));
+        document.querySelectorAll(".agent").forEach(a => a.classList.toggle("active", a.dataset.agent === active));
+        moveNpc("diar", agents.diar.desk.x, agents.diar.desk.y);
+        moveNpc("akylbek", agents.akylbek.desk.x, agents.akylbek.desk.y);
+        moveNpc("elizar", agents.elizar.desk.x, agents.elizar.desk.y);
     }
-    renderMessages();saveHistory();if($("#sound").dataset.off!=="1")beep();
-  }
 
-  $("#runHtml").onclick = () => {
-    const lastAi = [...currentMessages].reverse().find(m => m.role === "assistant");
-    if (!lastAi) { toast("Алдымен агенттен 2D слайд немесе ойын сұраңыз"); return; }
-    const match = lastAi.text.match(/```html([\s\S]*?)```/i) || lastAi.text.match(/(<!DOCTYPE html[\s\S]*<\/html>)/i);
-    const code = match ? match[1].trim() : null;
-    if (!code) { toast("Жауап ішінен HTML код табылмады. Элизардан 2D слайд сұраңыз!"); return; }
-    $("#previewFrame").srcdoc = code;
-    $("#previewModal").classList.add("open");
-  };
-  $("#closePreview").onclick = () => { $("#previewModal").classList.remove("open"); $("#previewFrame").srcdoc = ""; };
+    function setAgent(name) {
+        active = name;
+        renderOffice();
+        beep();
+    }
 
-  function beep(){try{const ctx=new(window.AudioContext||window.webkitAudioContext)();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.frequency.value=660;gain.gain.setValueAtTime(.04,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);osc.start();osc.stop(ctx.currentTime+.13);}catch(e){}}
-  document.querySelectorAll(".agent").forEach(b=>b.onclick=()=>{setAgent(b.dataset.agent);});
-  $("#newChat").onclick=newChat;$("#send").onclick=send;$("#clear").onclick=()=>{$("#prompt").value="";$("#prompt").focus();};
-  $("#prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
-  $("#sound").onclick=()=>{const off=$("#sound").dataset.off==="1";$("#sound").dataset.off=off?"0":"1";$("#sound").textContent=off?"🔊":"🔇";toast(off?"Дыбыс қосылды":"Дыбыс өшірілді");};
-  $("#voice").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast("Бұл браузерде дауыс енгізу қолжетімсіз");return;}const r=new SR();r.lang="kk-KZ";r.onresult=e=>{$("#prompt").value+=e.results[0][0].transcript;};r.onerror=()=>toast("Дауыс танылмады");r.start();};
-  function getText(){return currentMessages.map(m=>(m.role==="user"?"Сіз: ":"AI: ")+m.text).join("\n\n")||"AI Ұстаздар офисі — бос чат";}
-  function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));}
-  $("#exportHtml").onclick=()=>{const html="<!DOCTYPE html><html lang='kk'><meta charset='utf-8'><title>AI Ұстаздар офисі — чат</title><body><h1>AI Ұстаздар офисі</h1><pre>"+esc(getText())+"</pre></body></html>";downloadBlob(new Blob([html],{type:"text/html;charset=utf-8"}),"ai-ustaz-chat.html");};
-  const crcTable=(()=>{let t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
-  function crc32(bytes){let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
-  function u16(n){return[n&255,(n>>>8)&255]}function u32(n){return[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
-  function zip(files){const enc=new TextEncoder(),local=[],central=[];let offset=0;for(const [name,content] of Object.entries(files)){const nb=enc.encode(name),data=typeof content==="string"?enc.encode(content):content,crc=crc32(data),lh=[0x50,0x4b,3,4,...u16(20),0,0,...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...nb,...data];local.push(new Uint8Array(lh));const ch=[0x50,0x4b,1,2,...u16(20),...u16(20),0,0,...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nb];central.push(new Uint8Array(ch));offset+=lh.length;}const csize=central.reduce((a,b)=>a+b.length,0),end=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(csize),...u32(offset),0,0]);return new Blob([...local,...central,end],{type:"application/zip"});}
-  function xml(s){return s.replace(/[<>&'"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"}[c]));}
-  function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);}
- const match = lastAi.text.match(/```html([\s\S]*?)```/i) || lastAi.text.match(/(<!DOCTYPE html[\s\S]*<\/html>)/i);
-    const code = match ? match[1].trim() : null;
-    if (!code) { toast("Жатынан HTML код табылмады. Элизардан 2D слайд сұраңыз!"); return; }
-    $("#previewFrame").srcdoc = code;
-    $("#previewModal").classList.add("open");
+    function newChat() {
+        currentMessages = [];
+        renderChat();
+        $("#prompt").value = "";
+        $("#prompt").focus();
+    }
+
+    function renderChat() {
+        const box = $("#chatBox");
+        box.innerHTML = currentMessages.map(m => `<div class="msg ${m.role}"><b>${m.role === 'user' ? 'Сіз' : agents[active].name}:</b> ${esc(m.text)}</div>`).join("");
+        box.scrollTop = box.scrollHeight;
+    }
+
+    async function send() {
+        const text = $("#prompt").value.trim();
+        if (!text) return;
+        currentMessages.push({role: "user", text});
+        $("#prompt").value = "";
+        renderChat();
+        
+        try {
+            const res = await fetch("/api/chat", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({agent: active, messages: currentMessages})
+            });
+            const data = await res.json();
+            currentMessages.push({role: "assistant", text: data.reply || "Жауап келмеді."});
+            renderChat();
+            beep();
+        } catch(e) {
+            toast("Қате орын алды. Интернетті тексеріңіз.");
+        }
+    }
+
+    $("#newChat").onclick = newChat;
+    $("#send").onclick = send;
+    $("#clear").onclick = () => { $("#prompt").value = ""; $("#prompt").focus(); };
+    
+    document.querySelectorAll(".agent").forEach(b => b.onclick = () => { setAgent(b.dataset.agent); });
+
+    $("#prompt").addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+    });
+
+    function getText() {
+        return currentMessages.map(m => `${m.role === 'user' ? 'Сұрақ' : 'Жауап'}: ${m.text}`).join("\n\n") || "AI Ұстаздар офисы - бос чат";
+    }
+
+    function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    $("#exportHtml").onclick = () => {
+        const html = `<!DOCTYPE html><html lang="kk"><meta charset="utf-8"><title>AI Ұстаздар офисы - чат</title><body><h1>Чат тарихы</h1><pre>` + esc(getText()) + `</pre></body></html>`;
+        downloadBlob(new Blob([html], {type: "text/html"}), "chat-history.html");
+    };
+
+    function downloadBlob(blob, name) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    }
+
+    renderOffice();
 });
-
-$("#closePreview").onclick = () => { $("#previewModal").classList.remove("open"); $("#previewFrame").srcdoc = ""; };
-
-function beep() {
-    try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.1);
-    } catch(e) {}
-}
-
-document.querySelectorAll(".agent").forEach(b => b.onclick = () => { setAgent(b.dataset.agent); });
-$("#newChat").onclick = newChat;
-$("#send").onclick = send;
-$("#clear").onclick = () => { $("#prompt").value = ""; $("#prompt").focus(); };
-
-$("#prompt").addEventListener("keydown", e => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
-});
-
-function getText() {
-    return currentMessages.map(m => `AI: ${m.text}`).join("\n\n") || "AI Ұстаздар офисы - бос чат";
-}
-
-$("#voice").onclick = () => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { toast("Бұл браузерде дауыс енгізу қолдау таппайды."); return; }
-    // Дауыс логикасы...
-};
-
-function esc(s) {
-    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-}
-
-$("#exportHtml").onclick = () => {
-    const html = `<!DOCTYPE html><html lang="kk"><meta charset="utf-8"><title>AI Ұстаздар офисы - чат</title><body><h1>Чат тарихы</h1><pre>` + esc(getText()) + `</pre></body></html>`;
-    downloadBlob(new Blob([html], {type: "text/html"}), "chat-history.html");
-};
-
-function downloadBlob(blob, name) {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-}
