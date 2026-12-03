@@ -359,4 +359,59 @@ main{display:flex;flex-direction:column;min-width:0}
   function zip(files){const enc=new TextEncoder(),local=[],central=[];let offset=0;for(const [name,content] of Object.entries(files)){const nb=enc.encode(name),data=typeof content==="string"?enc.encode(content):content,crc=crc32(data),lh=[0x50,0x4b,3,4,...u16(20),0,0,...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...nb,...data];local.push(new Uint8Array(lh));const ch=[0x50,0x4b,1,2,...u16(20),...u16(20),0,0,...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nb];central.push(new Uint8Array(ch));offset+=lh.length;}const csize=central.reduce((a,b)=>a+b.length,0),end=new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(csize),...u32(offset),0,0]);return new Blob([...local,...central,end],{type:"application/zip"});}
   function xml(s){return s.replace(/[<>&'"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"}[c]));}
   function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);}
-  const docText=()=>currentMessages.map(m=>({who:m.role==="user"?"Сұрақ":"Жауап",text:m.text}));
+ const match = lastAi.text.match(/```html([\s\S]*?)```/i) || lastAi.text.match(/(<!DOCTYPE html[\s\S]*<\/html>)/i);
+    const code = match ? match[1].trim() : null;
+    if (!code) { toast("Жатынан HTML код табылмады. Элизардан 2D слайд сұраңыз!"); return; }
+    $("#previewFrame").srcdoc = code;
+    $("#previewModal").classList.add("open");
+});
+
+$("#closePreview").onclick = () => { $("#previewModal").classList.remove("open"); $("#previewFrame").srcdoc = ""; };
+
+function beep() {
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.1);
+    } catch(e) {}
+}
+
+document.querySelectorAll(".agent").forEach(b => b.onclick = () => { setAgent(b.dataset.agent); });
+$("#newChat").onclick = newChat;
+$("#send").onclick = send;
+$("#clear").onclick = () => { $("#prompt").value = ""; $("#prompt").focus(); };
+
+$("#prompt").addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+});
+
+function getText() {
+    return currentMessages.map(m => `AI: ${m.text}`).join("\n\n") || "AI Ұстаздар офисы - бос чат";
+}
+
+$("#voice").onclick = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { toast("Бұл браузерде дауыс енгізу қолдау таппайды."); return; }
+    // Дауыс логикасы...
+};
+
+function esc(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+$("#exportHtml").onclick = () => {
+    const html = `<!DOCTYPE html><html lang="kk"><meta charset="utf-8"><title>AI Ұстаздар офисы - чат</title><body><h1>Чат тарихы</h1><pre>` + esc(getText()) + `</pre></body></html>`;
+    downloadBlob(new Blob([html], {type: "text/html"}), "chat-history.html");
+};
+
+function downloadBlob(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
