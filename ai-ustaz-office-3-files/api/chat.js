@@ -1,6 +1,4 @@
  export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Тек POST' });
-
   const { agent, message } = req.body || {};
   const apiKey = (process.env.GROQ_API_KEY || '').replace(/[^a-zA-Z0-9_-]/g, '');
 
@@ -25,23 +23,17 @@
         model: 'llama-3.1-8b-instant',
         messages: [
           { role: 'system', content: systemPrompts[agent] || systemPrompts.diar },
-          { role: 'user', content: message }
+          { role: 'user', content: message || 'Сәлем' }
         ]
       })
     });
 
-    const rawText = await response.text();
-    if (!rawText) {
-      return res.status(200).json({ reply: `Groq бос жауап қайтарды (Статус: ${response.status}).` });
-    }
-
-    const data = JSON.parse(rawText);
+    const data = await response.json();
     if (!response.ok) {
       return res.status(200).json({ reply: "Groq қатесі: " + (data.error?.message || response.status) });
     }
 
-    const reply = data.choices?.[0]?.message?.content || "Жауап алынбады.";
-    return res.status(200).json({ reply });
+    return res.status(200).json({ reply: data.choices?.[0]?.message?.content || "Жауап алынбады." });
   } catch (error) {
     return res.status(200).json({ reply: "Қате: " + error.message });
   }
