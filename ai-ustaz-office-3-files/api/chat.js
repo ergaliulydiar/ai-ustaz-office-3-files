@@ -1,5 +1,6 @@
- export default async function handler(req, res) {
-  const { agent, message } = req.body || {};
+export default async function handler(req, res) {
+  const agent = req.query?.agent || req.body?.agent || 'diar';
+  const message = req.query?.message || req.body?.message || 'Сәлем';
   const apiKey = (process.env.GROQ_API_KEY || '').replace(/[^a-zA-Z0-9_-]/g, '');
 
   if (!apiKey) {
@@ -23,16 +24,12 @@
         model: 'llama-3.1-8b-instant',
         messages: [
           { role: 'system', content: systemPrompts[agent] || systemPrompts.diar },
-          { role: 'user', content: message || 'Сәлем' }
+          { role: 'user', content: message }
         ]
       })
     });
 
     const data = await response.json();
-    if (!response.ok) {
-      return res.status(200).json({ reply: "Groq қатесі: " + (data.error?.message || response.status) });
-    }
-
     return res.status(200).json({ reply: data.choices?.[0]?.message?.content || "Жауап алынбады." });
   } catch (error) {
     return res.status(200).json({ reply: "Қате: " + error.message });
