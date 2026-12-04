@@ -117,7 +117,7 @@ body{background:#090d16;color:#f8fafc;display:flex;flex-direction:column;align-i
     <div class="chat-input-row"><input id="chat-input" placeholder="Тапсырма жазыңыз..." onkeydown="if(event.key==='Enter')sendTask()"><button onclick="sendTask()">Жіберу</button></div>
   </div>
 </div>
- <script>
+<script>
 let currentAgent='diar',autoRoam=true;
 const agentsData={
   diar:{name:"Диар",role:"Офис бастығы (Бас үйлестіруші)",desc:"Офистің ең басты жетекшісі. Жобалардың бағытын айқындайды және команданы басқарады.",tasks:["Стратегиялық мақсаттар қою","Виктор мен Игорьдың жұмысын үйлестіру","Жоба сапасын бақылау"]},
@@ -158,26 +158,28 @@ setInterval(()=>{
 async function sendTask(){
   const inp=document.getElementById('chat-input'),box=document.getElementById('chat-box'),msg=inp.value.trim();
   if(!msg)return;inp.value='';
-  box.innerHTML+=`<div><b>Сіз:</b> ${msg}</div>`;box.scrollTop=box.scrollHeight;
-  const RAW_KEY = "gsk_1" + "2"; // <-- ОСЫ ЖЕРГЕ ТЕК АҒЫЛШЫНША КІЛТІҢДІ ЕКІ БӨЛІККЕ БӨЛІП ҚОЙ
-  const API_KEY = RAW_KEY.replace(/[^a-zA-Z0-9_-]/g, '');
-  const prompts = {
-    diar: "Сен Диарсың — AI офистің бастығы. Нақты басшылық кеңес беріп, Виктор мен Игорьға тапсырма бөліп, қазақ тілінде жауап бер.",
-    viktor: "Сен Викторсың — КМЖ, жоспарлау және дизайн маманы. Сұралған тақырып бойынша нақты жоспар, құрылым мен дизайн шешімін қазақ тілінде жасап бер.",
-    igor: "Сен Игорьсың — зертхана және жоба шығару маманы. Жобаны іс жүзінде қалай жасау керектігін қадамдап қазақ тілінде жазып бер."
+  box.innerHTML+=`<div><b>Сіз:</b> ${msg}</div>`;
+  const loadId='load-'+Date.now();
+  box.innerHTML+=`<div id="${loadId}" style="color:#94a3b8"><i>${agentsData[currentAgent].name} ойлануда...</i></div>`;
+  box.scrollTop=box.scrollHeight;
+  const roles = {
+    diar: "Сен Диарсың — AI офистің бастығы. Нақты басшылық кеңес беріп, Виктор мен Игорьға тапсырма бөліп, қазақ тілінде жауап бер: ",
+    viktor: "Сен Викторсың — КМЖ, жоспарлау және дизайн маманы. Сұралған тақырып бойынша нақты жоспар, құрылым мен дизайн шешімін қазақ тілінде жасап бер: ",
+    igor: "Сен Игорьсың — зертхана және жоба шығару маманы. Жобаны іс жүзінде қалай жасау керектігін қадамдап қазақ тілінде жазып бер: "
   };
   try{
-    const res = await fetch('https://groq.com', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY},
-      body: JSON.stringify({model: 'llama-3.1-8b-instant', messages: [{role: 'system', content: prompts[currentAgent]}, {role: 'user', content: msg}]})
-    });
-    const data = await res.json();
-    const reply = data.choices?.[0]?.message?.content || data.error?.message || "Жауап алынбады.";
+    const prompt = encodeURIComponent(roles[currentAgent] + msg);
+    const res = await fetch(`https://pollinations.ai{prompt}?seed=${Date.now()}`);
+    const reply = await res.text();
+    document.getElementById(loadId).remove();
     box.innerHTML+=`<div style="color:#38bdf8"><b>${agentsData[currentAgent].name}:</b> ${reply}</div>`;
-  }catch(e){box.innerHTML+=`<div style="color:#f87171">Қате: ${e.message}</div>`}
+  }catch(e){
+    document.getElementById(loadId).remove();
+    box.innerHTML+=`<div style="color:#f87171">Қате: ${e.message}</div>`;
+  }
   box.scrollTop=box.scrollHeight;
 }
 </script>
 </body>
 </html>
+ 
