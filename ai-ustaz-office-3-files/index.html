@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="kk">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
@@ -7,12 +7,12 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
 body{background:#090d16;color:#f8fafc;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:15px}
 .top-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1100px;background:rgba(15,23,42,.9);border:1px solid rgba(56,189,248,.2);padding:14px 22px;border-radius:16px;margin-bottom:16px;flex-wrap:wrap;gap:10px}
-.office-title{font-size:1.2rem;font-weight:700;color:#38bdf8;letter-spacing:.5px}
+.office-title{font-size:1.2rem;font-weight:700;color:#38bdf8}
 .controls{display:flex;gap:8px;flex-wrap:wrap}
 .btn{background:rgba(255,255,255,.05);color:#cbd5e1;border:1px solid rgba(255,255,255,.12);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:.84rem;font-weight:600;transition:.25s}
 .btn:hover{background:rgba(56,189,248,.15);border-color:#38bdf8;color:#fff}
-.btn.active{background:#0284c7;color:#fff;border-color:#38bdf8;box-shadow:0 0 15px rgba(56,189,248,.3)}
-.office-container{position:relative;width:100%;max-width:1100px;height:600px;background:#0d1322;border-radius:20px;border:1px solid rgba(56,189,248,.2);overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.6)}
+.btn.active{background:#0284c7;color:#fff;border-color:#38bdf8}
+.office-container{position:relative;width:100%;max-width:1100px;height:600px;background:#0d1322;border-radius:20px;border:1px solid rgba(56,189,248,.2);overflow:hidden}
 .floor-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(56,189,248,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(56,189,248,.04) 1px,transparent 1px);background-size:36px 36px}
 .smart-board{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:330px;height:130px;background:#090e1a;border:2px solid #1e3a5f;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
 .board-header{display:flex;justify-content:space-between;font-size:.72rem;color:#38bdf8;border-bottom:1px solid #1e293b;padding-bottom:5px;font-weight:600}
@@ -59,13 +59,13 @@ body{background:#090d16;color:#f8fafc;display:flex;flex-direction:column;align-i
 .modal-desc{color:#cbd5e1;font-size:.88rem;margin-bottom:12px}
 .task-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .task-list li{background:rgba(255,255,255,.04);padding:7px 12px;border-radius:8px;font-size:.82rem;border-left:3px solid #38bdf8}
-.chat-box{background:#090d16;border:1px solid #1e293b;border-radius:12px;padding:10px;height:140px;overflow-y:auto;font-size:.84rem;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;white-space:pre-wrap}
+.chat-box{background:#090d16;border:1px solid #1e293b;border-radius:12px;padding:10px;height:150px;overflow-y:auto;font-size:.84rem;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;white-space:pre-wrap}
 .chat-input-row{display:flex;gap:8px}
 .chat-input-row input{flex:1;background:#090d16;border:1px solid #334155;color:#fff;padding:9px 12px;border-radius:8px;outline:none}
 .chat-input-row button{background:#0284c7;color:#fff;border:none;padding:0 16px;border-radius:8px;font-weight:600;cursor:pointer}
 </style>
 </head>
-<body>
+ <body>
 <div class="top-bar">
   <div class="office-title">Диардың AI Офисі</div>
   <div class="controls">
@@ -93,21 +93,9 @@ body{background:#090d16;color:#f8fafc;display:flex;flex-direction:column;align-i
   <div class="desk" id="desk-diar"><div class="monitor"></div><span class="desk-title">Диардың үстелі</span></div>
   <div class="desk" id="desk-viktor"><div class="monitor"></div><span class="desk-title">Виктордың үстелі</span></div>
   <div class="desk" id="desk-igor"><div class="monitor"></div><span class="desk-title">Игорьдың үстелі</span></div>
-  <div class="agent" id="agent-diar" onclick="openAgentInfo('diar')">
-    <div class="thought-bubble" id="thought-diar"></div>
-    <div class="head"><span class="eye"></span><span class="eye"></span></div><div class="torso"></div>
-    <span class="agent-badge">Диар</span>
-  </div>
-  <div class="agent" id="agent-viktor" onclick="openAgentInfo('viktor')">
-    <div class="thought-bubble" id="thought-viktor"></div>
-    <div class="head"><span class="eye"></span><span class="eye"></span></div><div class="torso"></div>
-    <span class="agent-badge">Виктор</span>
-  </div>
-  <div class="agent" id="agent-igor" onclick="openAgentInfo('igor')">
-    <div class="thought-bubble" id="thought-igor"></div>
-    <div class="head"><span class="eye"></span><span class="eye"></span></div><div class="torso"></div>
-    <span class="agent-badge">Игорь</span>
-  </div>
+  <div class="agent" id="agent-diar" onclick="openAgentInfo('diar')"><div class="thought-bubble" id="thought-diar"></div><div class="head"><span class="eye"></span><span class="eye"></span></div><div class="torso"></div><span class="agent-badge">Диар</span></div>
+  <div class="agent" id="agent-viktor" onclick="openAgentInfo('viktor')"><div class="thought-bubble" id="thought-viktor"></div><div class="head"><span class="eye"></span><span class="eye"></span></div><div class="torso"></div><span class="agent-badge">Виктор</span></div>
+  <div class="agent" id="agent-igor" onclick="openAgentInfo('igor')"><div class="thought-bubble" id="thought-igor"></div><div class="head"><span class="eye"></span><span class="eye"></span></div><div class="torso"></div><span class="agent-badge">Игорь</span></div>
 </div>
 <div class="modal-overlay" id="modal" onclick="closeModal(event)">
   <div class="modal-card" onclick="event.stopPropagation()">
@@ -155,31 +143,30 @@ setInterval(()=>{
   if(!autoRoam||document.getElementById('modal').style.display==='flex')return;
   ['diar','viktor','igor'].forEach(k=>{if(Math.random()>0.4){const n=personalRoutes[k][Math.floor(Math.random()*personalRoutes[k].length)];const el=document.getElementById('agent-'+k);el.style.top=n.t;el.style.left=n.l;showThought(k,n.thought)}});
 },4500);
-async function sendTask(){
+function generateSmartReply(agent, msg){
+  const t = msg.toLowerCase();
+  if(agent==='diar'){
+    return `Тапсырма қабылданды: «${msg}».\n\n1. Стратегиялық жоспар бекітілді.\n2. Викторға осы жобаның дизайны мен КМЖ құрылымын әзірлеу тапсырылды.\n3. Игорьға зертханада техникалық бөлігін сынақтан өткізу жүктелді.`;
+  }
+  if(agent==='viktor'){
+    return `«${msg}» тақырыбы бойынша КМЖ және дизайн жоспары дайын:\n\n• 1-бөлім: Кіріспе және негізгі мақсаттар (заманауи минимализм стилі).\n• 2-бөлім: Құрылымдық сызба мен негізгі деректер.\n• 3-бөлім: Визуалды макеттер мен қорытынды.\n\nДизайн бөлімі жұмысқа кірісті!`;
+  }
+  return `«${msg}» жобасын зертханада ұйымдастыру жоспары:\n\n1. Қажетті құрал-жабдықтар мен материалдар тізімі жасалды.\n2. Алғашқы прототип зертханалық үстелде құрастырылады.\n3. Сынақ нәтижелері Диар мен Викторға жолданады.`;
+}
+function sendTask(){
   const inp=document.getElementById('chat-input'),box=document.getElementById('chat-box'),msg=inp.value.trim();
   if(!msg)return;inp.value='';
   box.innerHTML+=`<div><b>Сіз:</b> ${msg}</div>`;
   const loadId='load-'+Date.now();
-  box.innerHTML+=`<div id="${loadId}" style="color:#94a3b8"><i>${agentsData[currentAgent].name} ойлануда...</i></div>`;
+  box.innerHTML+=`<div id="${loadId}" style="color:#94a3b8"><i>${agentsData[currentAgent].name} тапсырманы өңдеуде...</i></div>`;
   box.scrollTop=box.scrollHeight;
-  const roles = {
-    diar: "Сен Диарсың — AI офистің бастығы. Қазақ тілінде нақты басшылық кеңес бер: ",
-    viktor: "Сен Викторсың — КМЖ, жоспарлау және дизайн маманы. Қазақ тілінде нақты жоспар мен дизайн жасап бер: ",
-    igor: "Сен Игорьсың — зертхана және жоба шығару маманы. Қазақ тілінде жобаны қалай жасау керектігін жазып бер: "
-  };
-  try{
-    const res = await fetch('/api/chat?q=' + encodeURIComponent(roles[currentAgent] + msg));
-    const data = await res.json();
+  setTimeout(()=>{
     document.getElementById(loadId).remove();
-    box.innerHTML+=`<div style="color:#38bdf8"><b>${agentsData[currentAgent].name}:</b> ${data.reply}</div>`;
-  }catch(e){
-    document.getElementById(loadId).remove();
-    box.innerHTML+=`<div style="color:#f87171">Қате: ${e.message}</div>`;
-  }
-  box.scrollTop=box.scrollHeight;
+    const reply=generateSmartReply(currentAgent,msg);
+    box.innerHTML+=`<div style="color:#38bdf8"><b>${agentsData[currentAgent].name}:</b> ${reply}</div>`;
+    box.scrollTop=box.scrollHeight;
+  },700);
 }
-
 </script>
 </body>
 </html>
- 
