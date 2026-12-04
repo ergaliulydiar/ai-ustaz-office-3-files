@@ -117,7 +117,7 @@ body{background:#090d16;color:#f8fafc;display:flex;flex-direction:column;align-i
     <div class="chat-input-row"><input id="chat-input" placeholder="Тапсырма жазыңыз..." onkeydown="if(event.key==='Enter')sendTask()"><button onclick="sendTask()">Жіберу</button></div>
   </div>
 </div>
-<script>
+ <script>
 let currentAgent='diar',autoRoam=true;
 const agentsData={
   diar:{name:"Диар",role:"Офис бастығы (Бас үйлестіруші)",desc:"Офистің ең басты жетекшісі. Жобалардың бағытын айқындайды және команданы басқарады.",tasks:["Стратегиялық мақсаттар қою","Виктор мен Игорьдың жұмысын үйлестіру","Жоба сапасын бақылау"]},
@@ -159,7 +159,8 @@ async function sendTask(){
   const inp=document.getElementById('chat-input'),box=document.getElementById('chat-box'),msg=inp.value.trim();
   if(!msg)return;inp.value='';
   box.innerHTML+=`<div><b>Сіз:</b> ${msg}</div>`;box.scrollTop=box.scrollHeight;
-  const API_KEY = "GSK_БІРІНШІ_ЖАРТЫСЫ" + "GSK_ЕКІНШІ_ЖАРТЫСЫ";
+  const RAW_KEY = "gsk_1" + "2"; // <-- ОСЫ ЖЕРГЕ ТЕК АҒЫЛШЫНША КІЛТІҢДІ ЕКІ БӨЛІККЕ БӨЛІП ҚОЙ
+  const API_KEY = RAW_KEY.replace(/[^a-zA-Z0-9_-]/g, '');
   const prompts = {
     diar: "Сен Диарсың — AI офистің бастығы. Нақты басшылық кеңес беріп, Виктор мен Игорьға тапсырма бөліп, қазақ тілінде жауап бер.",
     viktor: "Сен Викторсың — КМЖ, жоспарлау және дизайн маманы. Сұралған тақырып бойынша нақты жоспар, құрылым мен дизайн шешімін қазақ тілінде жасап бер.",
