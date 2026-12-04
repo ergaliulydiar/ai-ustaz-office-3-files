@@ -2,7 +2,7 @@
   if (req.method !== 'POST') return res.status(405).json({ error: 'Тек POST' });
 
   const { agent, message } = req.body || {};
-  const apiKey = (process.env.GROQ_API_KEY || '').trim();
+  const apiKey = (process.env.GROQ_API_KEY || '').replace(/[^a-zA-Z0-9_-]/g, '');
 
   if (!apiKey) {
     return res.status(200).json({ reply: "GROQ_API_KEY табылмады." });
@@ -30,7 +30,12 @@
       })
     });
 
-    const data = await response.json();
+    const rawText = await response.text();
+    if (!rawText) {
+      return res.status(200).json({ reply: `Groq бос жауап қайтарды (Статус: ${response.status}).` });
+    }
+
+    const data = JSON.parse(rawText);
     if (!response.ok) {
       return res.status(200).json({ reply: "Groq қатесі: " + (data.error?.message || response.status) });
     }
@@ -38,6 +43,6 @@
     const reply = data.choices?.[0]?.message?.content || "Жауап алынбады.";
     return res.status(200).json({ reply });
   } catch (error) {
-    return res.status(200).json({ reply: "Желі қатесі: " + error.message });
+    return res.status(200).json({ reply: "Қате: " + error.message });
   }
 }
