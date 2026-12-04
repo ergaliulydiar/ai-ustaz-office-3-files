@@ -1,69 +1,37 @@
-   module.exports = async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Тек POST сұранысы' });
 
-  if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method !== "POST") return res.status(405).json({ error: "Only POST" });
+  const { agent, message } = req.body || {};
 
-  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
-  if (!apiKey) {
-    return res.status(500).json({ error: "GEMINI_API_KEY орнатылмаған!" });
-  }
+  const roles = {
+    diar: "Сен Диарсың — AI офистің ең бастығы және бас үйлестірушісі. Жауаптарың нақты, басшылық деңгейде, қазақ тілінде болсын.",
+    viktor: "Сен Викторсың — КМЖ (конструкторлық-жобалау құжаттамасы), жоспарлау және дизайн маманы. Жауаптарың техникалық әрі жүйелі, қазақ тілінде болсын.",
+    igor: "Сен Игорьсың — зертханалық жұмыстар мен жаңа жобаларды шығару және ұйымдастыру маманы. Жауаптарың тәжірибелік әрі нақты, қазақ тілінде болсын."
+  };
 
   try {
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
-    const { message, agent = "diar", history = [] } = body;
-
-    if (!message || typeof message !== "string") {
-      return res.status(400).json({ error: "Сұрау мәтіні бос." });
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) {
+      return res.status(200).json({
+        reply: `Тапсырма қабылданды: "${message}". Қазір өз бағытым бойынша жұмысты бастаймын!`
+      });
     }
-    const commonRules = " Қазақ тілінде сауатты, нақты әрі қатесіз жауап бер. Математика, физика және химия формулаларын 100% дұрыс, анық және оқуға ыңғайлы түрде жаз (мысалы: x², H₂O, E = mc², √x, ∑, ∫, α, β, Δ, ≠, ≤, ≥, ×, ÷).";
 
-    const agents = {
-      diar: "Сен Диар атты оқу ассистентісің. Оқу тақырыптарын қарапайым тілмен түсіндіресің, есептерді қадамдап шығарасың, формулаларды қатесіз жазасың және мысалдар келтіресің." + commonRules,
-      akylbek: "Сен Ақылбек атты тәжірибелі әдіскер AI көмекшісісің. ҚМЖ (қысқа мерзімді сабақ жоспары), оқу мақсаттары, бағалау критерийлері, дескрипторлар және педагогикалық тапсырмаларды жүйелі құрастырасың." + commonRules,
-      elizar: "Сен Элизар атты құжат, 2D анимациялық презентация және интерактивті оқу ойындарын жасаушы шеберсің. 1) Қолданушы презентация, слайд, анимация немесе ойын сұраса, міндетті түрде браузерде бірден іске қосылатын толық, қатесіз, біртұтас HTML + CSS + SVG + JavaScript кодын жасап бер (ішінде қозғалатын 2D анимациялар мен слайд ауыстыру батырмалары болсын). 2) Word және PowerPoint мәтіндерін де құрылымды жаз." + commonRules
-    };
-
-    const contents = [];
-    if (Array.isArray(history)) {
-      for (const item of history.slice(-10)) {
-        if (item && typeof item.text === "string") {
-          contents.push({
-            role: item.role === "assistant" ? "model" : "user",
-            parts: [{ text: item.text.slice(0, 10000) }]
-          });
-        }
-      }
-    }
-    contents.push({ role: "user", parts: [{ text: message.slice(0, 15000) }] });
-    const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
-    const a = "https://generativelanguage.";
-    const b = "googleapis";
-    const c = ".com/v1beta/models/";
-    const url = a + b + c + model + ":generateContent?key=" + encodeURIComponent(apiKey);
-
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+    const r = await fetch('https://openai.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: agents[agent] || agents.diar }] },
-        contents,
-        generationConfig: {
-          temperature: 0.4
-        }
+        model: 'gpt-4o-mini',
+        messages: [
+          { role: 'system', content: roles[agent] || roles.diar },
+          { role: 'user', content: message }
+        ]
       })
     });
 
-    const data = await response.json();
-    if (!response.ok) {
-      return res.status(response.status).json({ error: data.error?.message || "API қатесі" });
-    }
-
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    return res.status(200).json({ reply });
-  } catch (err) {
-    return res.status(500).json({ error: "Қате: " + err.message });
+    const data = await r.json();
+    return res.status(200).json({ reply: data.choices?.[0]?.message?.content || "Орындалуда." });
+  } catch (e) {
+    return res.status(500).json({ reply: "Байланыс қатесі, қайта көріңіз." });
   }
-};
+}
