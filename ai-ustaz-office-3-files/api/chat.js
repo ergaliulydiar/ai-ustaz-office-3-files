@@ -1,84 +1,69 @@
- 
-   
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({
-      error: 'Тек POST сұранысына рұқсат.'
-    });
+   module.exports = async function handler(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+
+  if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method !== "POST") return res.status(405).json({ error: "Only POST" });
+
+  const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+  if (!apiKey) {
+    return res.status(500).json({ error: "GEMINI_API_KEY орнатылмаған!" });
   }
 
   try {
-    const apiKey = process.env.GEMINI_API_KEY;
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+    const { message, agent = "diar", history = [] } = body;
 
-    if (!apiKey) {
-      return res.status(500).json({
-        error: 'GEMINI_API_KEY табылмады.'
-      });
+    if (!message || typeof message !== "string") {
+      return res.status(400).json({ error: "Сұрау мәтіні бос." });
     }
+    const commonRules = " Қазақ тілінде сауатты, нақты әрі қатесіз жауап бер. Математика, физика және химия формулаларын 100% дұрыс, анық және оқуға ыңғайлы түрде жаз (мысалы: x², H₂O, E = mc², √x, ∑, ∫, α, β, Δ, ≠, ≤, ≥, ×, ÷).";
 
-    const { prompt, agent } = req.body || {};
+    const agents = {
+      diar: "Сен Диар атты оқу ассистентісің. Оқу тақырыптарын қарапайым тілмен түсіндіресің, есептерді қадамдап шығарасың, формулаларды қатесіз жазасың және мысалдар келтіресің." + commonRules,
+      akylbek: "Сен Ақылбек атты тәжірибелі әдіскер AI көмекшісісің. ҚМЖ (қысқа мерзімді сабақ жоспары), оқу мақсаттары, бағалау критерийлері, дескрипторлар және педагогикалық тапсырмаларды жүйелі құрастырасың." + commonRules,
+      elizar: "Сен Элизар атты құжат, 2D анимациялық презентация және интерактивті оқу ойындарын жасаушы шеберсің. 1) Қолданушы презентация, слайд, анимация немесе ойын сұраса, міндетті түрде браузерде бірден іске қосылатын толық, қатесіз, біртұтас HTML + CSS + SVG + JavaScript кодын жасап бер (ішінде қозғалатын 2D анимациялар мен слайд ауыстыру батырмалары болсын). 2) Word және PowerPoint мәтіндерін де құрылымды жаз." + commonRules
+    };
 
-    if (!prompt || typeof prompt !== 'string') {
-      return res.status(400).json({
-        error: 'Сұрақ енгізіңіз.'
-      });
-    }
-
-    const systemPrompt = `
-Сен AI Physics Office жүйесінің көмекшісісің.
-Сенің агентің: ${agent || 'Ақбар'}.
-Қолданушыға қазақ тілінде жауап бер.
-Физика есептерін формуламен, түсіндірумен шығар.
-Жауаптарың нақты және түсінікті болсын.
-`;
-
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                {
-                  text: `${systemPrompt}\n\nҚолданушы сұрағы: ${prompt}`
-                }
-              ]
-            }
-          ],
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 2048
-          }
-        })
+    const contents = [];
+    if (Array.isArray(history)) {
+      for (const item of history.slice(-10)) {
+        if (item && typeof item.text === "string") {
+          contents.push({
+            role: item.role === "assistant" ? "model" : "user",
+            parts: [{ text: item.text.slice(0, 10000) }]
+          });
+        }
       }
-    );
+    }
+    contents.push({ role: "user", parts: [{ text: message.slice(0, 15000) }] });
+    const model = (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim();
+    const a = "https://generativelanguage.";
+    const b = "googleapis";
+    const c = ".com/v1beta/models/";
+    const url = a + b + c + model + ":generateContent?key=" + encodeURIComponent(apiKey);
+
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: agents[agent] || agents.diar }] },
+        contents,
+        generationConfig: {
+          temperature: 0.4
+        }
+      })
+    });
 
     const data = await response.json();
-
-    if (!response.ok || data.error) {
-      return res.status(500).json({
-        error: data.error?.message || 'Gemini API қатесі.'
-      });
+    if (!response.ok) {
+      return res.status(response.status).json({ error: data.error?.message || "API қатесі" });
     }
 
-    const reply =
-      data.candidates?.[0]?.content?.parts
-        ?.map(part => part.text || '')
-        .join('') || 'Жауап алынбады.';
-
-    return res.status(200).json({
-      success: true,
-      reply
-    });
-
-  } catch (error) {
-    return res.status(500).json({
-      error: 'Серверде қате орын алды: ' + error.message
-    });
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    return res.status(200).json({ reply });
+  } catch (err) {
+    return res.status(500).json({ error: "Қате: " + err.message });
   }
-}
+};
