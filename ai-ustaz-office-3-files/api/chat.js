@@ -2,16 +2,16 @@
   if (req.method !== 'POST') return res.status(405).json({ error: 'Тек POST' });
 
   const { agent, message } = req.body || {};
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = (process.env.GROQ_API_KEY || '').trim();
 
   if (!apiKey) {
-    return res.status(200).json({ reply: "Vercel-де GROQ_API_KEY қосылмаған." });
+    return res.status(200).json({ reply: "GROQ_API_KEY табылмады." });
   }
 
   const systemPrompts = {
-    diar: "Сен Диарсың — AI офистің ең бастығы және бас үйлестірушісі. Пайдаланушының сұрағына басшы ретінде нақты стратегия құрып, Викторға (дизайн/КМЖ) және Игорьға (зертхана/прототип) нақты тапсырмалар бөліп, қазақ тілінде жауап бер.",
-    viktor: "Сен Викторсың — КМЖ (конструкторлық-жобалау құжаттамасы), жоба жоспары және дизайн маманы. Сұралған жоба бойынша нақты техникалық жоспар, құрылым, дизайн шешімдері мен сызба сипаттамасын қазақ тілінде жасап бер.",
-    igor: "Сен Игорьсың — зертханалық жұмыстар мен жаңа жобаларды шығару және ұйымдастыру маманы. Жобаны іс жүзінде қалай жинауға, қандай құрал-жабдықтар мен тәжірибелер керек екенін нақты қадамдармен қазақ тілінде жазып бер."
+    diar: "Сен Диарсың — AI офистің бастығы. Нақты басшылық кеңес беріп, Виктор мен Игорьға тапсырма бөліп, қазақ тілінде жауап бер.",
+    viktor: "Сен Викторсың — КМЖ, жоспарлау және дизайн маманы. Сұралған тақырып бойынша нақты жоспар, құрылым мен дизайн шешімін қазақ тілінде жасап бер.",
+    igor: "Сен Игорьсың — зертхана және жоба шығару маманы. Жобаны іс жүзінде қалай жасау керектігін қадамдап қазақ тілінде жазып бер."
   };
 
   try {
@@ -22,7 +22,7 @@
         'Authorization': `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'llama-3.1-8b-instant',
         messages: [
           { role: 'system', content: systemPrompts[agent] || systemPrompts.diar },
           { role: 'user', content: message }
@@ -31,9 +31,13 @@
     });
 
     const data = await response.json();
-    const reply = data.choices?.[0]?.message?.content || "Жауап алу мүмкін болмады.";
+    if (!response.ok) {
+      return res.status(200).json({ reply: "Groq қатесі: " + (data.error?.message || response.status) });
+    }
+
+    const reply = data.choices?.[0]?.message?.content || "Жауап алынбады.";
     return res.status(200).json({ reply });
   } catch (error) {
-    return res.status(500).json({ reply: "AI серверімен байланыс үзілді." });
+    return res.status(200).json({ reply: "Желі қатесі: " + error.message });
   }
 }
