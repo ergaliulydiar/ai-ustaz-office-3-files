@@ -1,15 +1,5 @@
-
-{
-  "name": "ai-physics-office",
-  "version": "1.0.0",
+ {
+  "name": "ai-ustaz-office",
   "private": true,
-  "description": "AI Physics Office - Interactive 2D Physics Cabinet",
-  "scripts": {
-    "dev": "vercel dev",
-    "build": "echo Build completed successfully"
-  },
-  "engines": {
-    "node": ">=20.x"
-  }
+  "version": "1.0.0"
 }
- 
