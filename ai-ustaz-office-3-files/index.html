@@ -1,12 +1,66 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="kk">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Диардың AI Офисі</title><link rel="stylesheet" href="style.css">
+<title>Диардың AI Офисі</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#0f172a;color:#f8fafc;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:15px}
+.top-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1100px;background:rgba(15,23,42,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);padding:14px 22px;border-radius:16px;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.office-title{font-size:1.2rem;font-weight:700;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:rgba(255,255,255,.06);color:#e2e8f0;border:1px solid rgba(255,255,255,.12);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:.85rem;font-weight:600;transition:.25s}
+.btn:hover{background:rgba(56,189,248,.15);border-color:#38bdf8;transform:translateY(-2px)}
+.btn.active{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;border-color:transparent}
+.office-container{position:relative;width:100%;max-width:1100px;height:600px;background:linear-gradient(180deg,#1e293b 0%,#1e293b 32%,#293548 32%,#1e293b 100%);border-radius:20px;border:1px solid rgba(255,255,255,.12);overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.5)}
+.floor-grid{position:absolute;top:32%;left:0;width:100%;height:68%;background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px}
+.smart-board{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:320px;height:135px;background:#0f172a;border:4px solid #475569;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.board-header{display:flex;justify-content:space-between;font-size:.72rem;color:#94a3b8;border-bottom:1px solid #334155;padding-bottom:5px}
+.board-bars{display:flex;align-items:flex-end;gap:10px;height:70px;padding-top:8px}
+.bar{flex:1;background:linear-gradient(180deg,#38bdf8,#3b82f6);border-radius:4px 4px 0 0}
+.bookshelf{position:absolute;top:30px;left:35px;width:115px;height:145px;background:#334155;border:3px solid #475569;border-radius:6px;display:flex;flex-direction:column;justify-content:space-around;padding:6px}
+.shelf-row{height:34px;border-bottom:3px solid #1e293b;display:flex;align-items:flex-end;gap:4px;padding:0 4px}
+.book{width:12px;height:26px;border-radius:2px}
+.coffee-zone{position:absolute;top:65px;right:40px;width:145px;height:115px;background:#334155;border-radius:12px;border:1px solid rgba(255,255,255,.12);padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.coffee-machine{width:56px;height:65px;background:#0f172a;border-radius:8px;border:2px solid #64748b;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.coffee-light{width:8px;height:8px;background:#34d399;border-radius:50%;box-shadow:0 0 8px #34d399;margin-bottom:6px}
+.cup{width:22px;height:20px;background:#334155;border-radius:4px}
+.zone-label{font-size:.68rem;color:#94a3b8;margin-top:5px;text-transform:uppercase}
+.plant-pot{position:absolute;bottom:22px;left:22px;width:60px;height:80px;display:flex;flex-direction:column;align-items:center}
+.leaves{width:52px;height:42px;background:radial-gradient(circle,#10b981,#047857);border-radius:50% 50% 20% 20%}
+.pot{width:38px;height:32px;background:#cbd5e1;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);margin-top:-4px}
+.lab-zone{position:absolute;bottom:25px;right:30px;width:270px;height:145px;background:rgba(16,185,129,.08);border:1px dashed rgba(52,211,153,.4);border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.lab-title{font-size:.72rem;color:#34d399;font-weight:600}
+.lab-table{width:100%;height:72px;background:#1e293b;border:2px solid #34d399;border-radius:10px;display:flex;align-items:center;justify-content:space-around;padding:8px}
+.lab-item{width:34px;height:42px;background:rgba(52,211,153,.15);border:1px solid #34d399;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.desk{position:absolute;width:160px;height:90px;background:#334155;border:1px solid #475569;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.monitor{width:62px;height:36px;background:#0f172a;border:2px solid #38bdf8;border-radius:5px;box-shadow:0 0 12px rgba(56,189,248,.25)}
+.desk-title{font-size:.72rem;color:#cbd5e1;margin-top:7px}
+#desk-diar{top:230px;left:120px}#desk-viktor{top:230px;left:450px}#desk-igor{top:395px;left:280px}
+.agent{position:absolute;width:62px;height:62px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .9s cubic-bezier(.22,1,.36,1);z-index:10;border:2px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.agent:hover{transform:scale(1.12)}
+.agent-avatar{font-size:1.4rem;font-weight:700}
+.agent-badge{position:absolute;bottom:-21px;background:rgba(15,23,42,.9);border:1px solid rgba(255,255,255,.15);padding:2px 9px;border-radius:12px;font-size:.72rem;font-weight:600}
+#agent-diar{background:linear-gradient(135deg,#0284c7,#38bdf8);top:255px;left:169px}
+#agent-viktor{background:linear-gradient(135deg,#4f46e5,#818cf8);top:255px;left:499px}
+#agent-igor{background:linear-gradient(135deg,#059669,#34d399);top:420px;left:329px}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:100}
+.modal-card{background:#1e293b;border:1px solid rgba(255,255,255,.12);border-radius:20px;width:92%;max-width:460px;padding:24px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-role{font-size:.8rem;color:#38bdf8;font-weight:600;text-transform:uppercase}
+.close-btn{background:none;border:none;color:#94a3b8;font-size:1.5rem;cursor:pointer}
+.modal-desc{color:#cbd5e1;line-height:1.45;font-size:.9rem;margin-bottom:14px}
+.task-list{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.task-list li{background:rgba(255,255,255,.04);padding:8px 12px;border-radius:8px;font-size:.84rem;border-left:3px solid #38bdf8}
+.chat-box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:10px;height:130px;overflow-y:auto;font-size:.85rem;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row input{flex:1;background:#0f172a;border:1px solid #475569;color:#fff;padding:9px 12px;border-radius:8px;outline:none}
+.chat-input-row button{background:#0284c7;color:#fff;border:none;padding:0 16px;border-radius:8px;font-weight:600;cursor:pointer}
+</style>
 </head>
 <body>
 <div class="top-bar">
-  <div class="office-title">AI Офис Орталығы</div>
+  <div class="office-title">Диардың AI Офисі</div>
   <div class="controls">
     <button class="btn active" onclick="moveAgents('work',this)">💻 Жұмыс</button>
     <button class="btn" onclick="moveAgents('coffee',this)">☕ Кофе аймаққа</button>
@@ -39,79 +93,49 @@
   <div class="modal-card" onclick="event.stopPropagation()">
     <div class="modal-header"><div><div class="modal-role" id="modal-role"></div><h2 id="modal-name"></h2></div><button class="close-btn" onclick="document.getElementById('modal').style.display='none'">&times;</button></div>
     <p class="modal-desc" id="modal-desc"></p><ul class="task-list" id="modal-tasks"></ul>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="chat-input-row"><input id="chat-input" placeholder="Тапсырма жазыңыз..." onkeydown="if(event.key==='Enter')sendTask()"><button onclick="sendTask()">Жіберу</button></div>
   </div>
 </div>
-<script src="script.js"></script>
-</body>
-</html>
-   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:#0f172a;color:#f8fafc;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:20px}
-.top-bar{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:1100px;background:rgba(15,23,42,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);padding:15px 25px;border-radius:16px;margin-bottom:20px}
-.office-title{font-size:1.25rem;font-weight:700;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.controls{display:flex;gap:10px;flex-wrap:wrap}
-.btn{background:rgba(255,255,255,.06);color:#e2e8f0;border:1px solid rgba(255,255,255,.12);padding:9px 15px;border-radius:10px;cursor:pointer;font-size:.88rem;font-weight:600;transition:.25s}
-.btn:hover{background:rgba(56,189,248,.15);border-color:#38bdf8;transform:translateY(-2px)}
-.btn.active{background:linear-gradient(135deg,#0284c7,#4f46e5);color:#fff;border-color:transparent}
-.office-container{position:relative;width:100%;max-width:1100px;height:620px;background:linear-gradient(180deg,#1e293b 0%,#1e293b 32%,#293548 32%,#1e293b 100%);border-radius:20px;border:1px solid rgba(255,255,255,.12);overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.5)}
-.floor-grid{position:absolute;top:32%;left:0;width:100%;height:68%;background-image:linear-gradient(to right,rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px}
-.smart-board{position:absolute;top:25px;left:50%;transform:translateX(-50%);width:340px;height:140px;background:#0f172a;border:4px solid #475569;border-radius:10px;padding:15px;display:flex;flex-direction:column;justify-content:space-between}
-.board-header{display:flex;justify-content:space-between;font-size:.75rem;color:#94a3b8;border-bottom:1px solid #334155;padding-bottom:6px}
-.board-bars{display:flex;align-items:flex-end;gap:12px;height:75px;padding-top:10px}
-.bar{flex:1;background:linear-gradient(180deg,#38bdf8,#3b82f6);border-radius:4px 4px 0 0}
-.bookshelf{position:absolute;top:35px;left:40px;width:120px;height:155px;background:#334155;border:3px solid #475569;border-radius:6px;display:flex;flex-direction:column;justify-content:space-around;padding:8px}
-.shelf-row{height:36px;border-bottom:3px solid #1e293b;display:flex;align-items:flex-end;gap:4px;padding:0 4px}
-.book{width:12px;height:28px;border-radius:2px}
-.coffee-zone{position:absolute;top:75px;right:45px;width:150px;height:120px;background:#334155;border-radius:12px;border:1px solid rgba(255,255,255,.12);padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.coffee-machine{width:60px;height:70px;background:#0f172a;border-radius:8px;border:2px solid #64748b;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.coffee-light{width:8px;height:8px;background:#34d399;border-radius:50%;box-shadow:0 0 8px #34d399;margin-bottom:8px}
-.cup{width:24px;height:22px;background:#334155;border-radius:4px}
-.zone-label{font-size:.7rem;color:#94a3b8;margin-top:6px;text-transform:uppercase}
-.plant-pot{position:absolute;bottom:25px;left:25px;width:65px;height:85px;display:flex;flex-direction:column;align-items:center}
-.leaves{width:55px;height:45px;background:radial-gradient(circle,#10b981,#047857);border-radius:50% 50% 20% 20%}
-.pot{width:40px;height:35px;background:#cbd5e1;clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);margin-top:-5px}
-.lab-zone{position:absolute;bottom:30px;right:35px;width:280px;height:150px;background:rgba(16,185,129,.08);border:1px dashed rgba(52,211,153,.4);border-radius:16px;padding:15px;display:flex;flex-direction:column;justify-content:space-between}
-.lab-title{font-size:.75rem;color:#34d399;font-weight:600}
-.lab-table{width:100%;height:75px;background:#1e293b;border:2px solid #34d399;border-radius:10px;display:flex;align-items:center;justify-content:space-around;padding:10px}
-.lab-item{width:35px;height:45px;background:rgba(52,211,153,.15);border:1px solid #34d399;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-.desk{position:absolute;width:170px;height:95px;background:#334155;border:1px solid #475569;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.monitor{width:65px;height:38px;background:#0f172a;border:2px solid #38bdf8;border-radius:5px;box-shadow:0 0 12px rgba(56,189,248,.25)}
-.desk-title{font-size:.75rem;color:#cbd5e1;margin-top:8px}
-#desk-diar{top:240px;left:130px}#desk-viktor{top:240px;left:460px}#desk-igor{top:410px;left:290px}
-.agent{position:absolute;width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .9s cubic-bezier(.22,1,.36,1);z-index:10;border:2px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.45)}
-.agent:hover{transform:scale(1.12)}
-.agent-avatar{font-size:1.5rem;font-weight:700}
-.agent-badge{position:absolute;bottom:-22px;background:rgba(15,23,42,.9);border:1px solid rgba(255,255,255,.15);padding:2px 10px;border-radius:12px;font-size:.75rem;font-weight:600}
-#agent-diar{background:linear-gradient(135deg,#0284c7,#38bdf8);top:265px;left:183px}
-#agent-viktor{background:linear-gradient(135deg,#4f46e5,#818cf8);top:265px;left:513px}
-#agent-igor{background:linear-gradient(135deg,#059669,#34d399);top:435px;left:343px}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:100}
-.modal-card{background:#1e293b;border:1px solid rgba(255,255,255,.12);border-radius:20px;width:90%;max-width:440px;padding:28px}
-.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.modal-role{font-size:.82rem;color:#38bdf8;font-weight:600;text-transform:uppercase}
-.close-btn{background:none;border:none;color:#94a3b8;font-size:1.5rem;cursor:pointer}
-.modal-desc{color:#cbd5e1;line-height:1.5;font-size:.95rem;margin-bottom:18px}
-.task-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.task-list li{background:rgba(255,255,255,.04);padding:10px 14px;border-radius:8px;font-size:.88rem;border-left:3px solid #38bdf8}
- const agentsData={
-  diar:{name:"Диар",role:"Офис бастығы",desc:"Офистің ең басты жетекшісі. Барлық жобаларды басқарады және агенттерге тапсырма бөледі.",tasks:["Стратегиялық мақсаттар қою","Виктор мен Игорьдың жұмысын үйлестіру","Жоба сапасын тексеру"]},
-  viktor:{name:"Виктор",role:"КМЖ, Жоспар және Дизайн маманы",desc:"Жобалардың құрылымын, дизайнын және техникалық жоспарларын жасайтын жауапты маман.",tasks:["КМЖ құжаттамасын жасау","Заманауи дизайн әзірлеу","Техникалық жоспар құру"]},
-  igor:{name:"Игорь",role:"Зертхана және Жоба ұйымдастырушы",desc:"Зертханалық сынақтар жүргізу, жаңа жобаларды шығару және ұйымдастыру маманы.",tasks:["Зертханалық тәжірибелер жүргізу","Жоба прототиптерін шығару","Зертхана жұмысын ұйымдастыру"]}
+<script>
+let currentAgent='diar';
+const agentsData={
+  diar:{name:"Диар",role:"Офис бастығы (Бас үйлестіруші)",desc:"Офистің ең басты жетекшісі. Жобалардың бағытын айқындайды және команданы басқарады.",tasks:["Стратегиялық мақсаттар қою","Виктор мен Игорьдың жұмысын үйлестіру","Жоба сапасын бақылау"]},
+  viktor:{name:"Виктор",role:"КМЖ, Жоспарлау және Дизайн маманы",desc:"КМЖ құжаттарын, жоба жоспары мен заманауи дизайнын әзірлейтін жауапты маман.",tasks:["КМЖ жасау","Дизайн және сызба әзірлеу","Техникалық жоспар құру"]},
+  igor:{name:"Игорь",role:"Зертхана және Жоба ұйымдастырушы",desc:"Зертханалық тәжірибелер жүргізіп, жаңа жобаларды шығару мен ұйымдастыруға жауапты.",tasks:["Зертханалық сынақтар жүргізу","Жоба прототиптерін шығару","Зертхана жұмысын ұйымдастыру"]}
 };
 function openAgentInfo(k){
-  const d=agentsData[k];
+  currentAgent=k;const d=agentsData[k];
   document.getElementById('modal-name').textContent=d.name;
   document.getElementById('modal-role').textContent=d.role;
   document.getElementById('modal-desc').textContent=d.desc;
   const ul=document.getElementById('modal-tasks');ul.innerHTML='';
   d.tasks.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+  document.getElementById('chat-box').innerHTML=`<div style="color:#94a3b8"><b>${d.name}:</b> Сәлем! Қандай тапсырма бар?</div>`;
   document.getElementById('modal').style.display='flex';
 }
 function closeModal(e){if(e.target.id==='modal')document.getElementById('modal').style.display='none'}
 function moveAgents(z,btn){
   document.querySelectorAll('.btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
   const d=document.getElementById('agent-diar'),v=document.getElementById('agent-viktor'),i=document.getElementById('agent-igor');
-  if(z==='work'){d.style.top='265px';d.style.left='183px';v.style.top='265px';v.style.left='513px';i.style.top='435px';i.style.left='343px'}
-  else if(z==='coffee'){d.style.top='110px';d.style.left='820px';v.style.top='180px';v.style.left='860px';i.style.top='180px';i.style.left='940px'}
-  else if(z==='lab'){d.style.top='450px';d.style.left='710px';v.style.top='380px';v.style.left='820px';i.style.top='470px';i.style.left='870px'}
-  else if(z==='rest'){d.style.top='480px';d.style.left='110px';v.style.top='420px';v.style.left='160px';i.style.top='500px';i.style.left='195px'}
+  if(z==='work'){d.style.top='255px';d.style.left='169px';v.style.top='255px';v.style.left='499px';i.style.top='420px';i.style.left='329px'}
+  else if(z==='coffee'){d.style.top='100px';d.style.left='810px';v.style.top='170px';v.style.left='850px';i.style.top='170px';i.style.left='930px'}
+  else if(z==='lab'){d.style.top='440px';d.style.left='700px';v.style.top='370px';v.style.left='810px';i.style.top='460px';i.style.left='860px'}
+  else if(z==='rest'){d.style.top='470px';d.style.left='105px';v.style.top='410px';v.style.left='155px';i.style.top='490px';i.style.left='190px'}
 }
+async function sendTask(){
+  const inp=document.getElementById('chat-input'),box=document.getElementById('chat-box'),msg=inp.value.trim();
+  if(!msg)return;inp.value='';
+  box.innerHTML+=`<div><b>Сіз:</b> ${msg}</div>`;box.scrollTop=box.scrollHeight;
+  try{
+    const res=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:currentAgent,message:msg})});
+    const data=await res.json();
+    box.innerHTML+=`<div style="color:#38bdf8"><b>${agentsData[currentAgent].name}:</b> ${data.reply||'Жауап алынды.'}</div>`;
+  }catch(e){
+    box.innerHTML+=`<div style="color:#f87171">Сервермен байланыс орнатылуда...</div>`;
+  }
+  box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
