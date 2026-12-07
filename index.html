@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диардың AI Офисі - Gemini қосылған</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #0d1117; color: #ffffff; font-family: Arial, sans-serif; padding: 20px; }
+        .office-container { max-width: 900px; margin: 0 auto; padding: 24px; background: #161b22; border-radius: 12px; border: 1px solid #30363d; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+        h1 { text-align: center; color: #58a6ff; margin-bottom: 15px; font-size: 24px; }
+        .api-config { background: #21262d; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; display: flex; gap: 10px; align-items: center; border: 1px solid #30363d; }
+        .api-config label { font-size: 13px; color: #8b949e; white-space: nowrap; }
+        .api-config input { flex: 1; padding: 6px 10px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 4px; font-size: 13px; }
+        .nav-bar { display: flex; gap: 10px; margin-bottom: 20px; justify-content: center; flex-wrap: wrap; }
+        .nav-btn { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .nav-btn:hover, .nav-btn.active { background: #238636; color: #ffffff; border-color: #2ea043; }
+        .workspace { background: #0f141c; padding: 20px; border-radius: 8px; border: 1px solid #30363d; }
+        .section-status { font-size: 13px; color: #8b949e; margin-bottom: 12px; }
+        #chat-messages { height: 340px; overflow-y: auto; border: 1px solid #30363d; padding: 15px; margin-bottom: 15px; border-radius: 6px; background: #0d1117; display: flex; flex-direction: column; gap: 10px; }
+        .message { padding: 10px 14px; border-radius: 8px; max-width: 75%; line-height: 1.4; font-size: 14px; word-wrap: break-word; }
+        .message.user { background: #1f6feb; color: #ffffff; align-self: flex-end; }
+        .message.agent { background: #21262d; color: #c9d1d9; align-self: flex-start; border: 1px solid #30363d; }
+        .chat-input-area { display: flex; gap: 10px; }
+        #user-input { flex: 1; padding: 12px; background: #0d1117; border: 1px solid #30363d; color: #ffffff; border-radius: 6px; outline: none; font-size: 14px; }
+        #user-input:focus { border-color: #58a6ff; }
+        #send-btn { background: #238636; color: #ffffff; border: none; padding: 0 22px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        #send-btn:hover { background: #2ea043; }
+    </style>
+</head><body>
+    <div class="office-container">
+        <h1>Диардың AI Офисі</h1>
+
+        <!-- Gemini API кілтін енгізу өрісі -->
+        <div class="api-config">
+            <label for="apiKey">Gemini API Key:</label>
+            <input type="password" id="apiKey" placeholder="API кілтіңізді осында енгізіңіз...">
+        </div>
+        
+        <div class="nav-bar">
+            <button class="nav-btn active" data-section="Жұмыс">Жұмыс</button>
+            <button class="nav-btn" data-section="Кофейня">Кофейня</button>
+            <button class="nav-btn" data-section="Зертхана">Зертхана</button>
+            <button class="nav-btn" data-section="Дамыту">Дамыту</button>
+            <button class="nav-btn" data-section="Автоматтау">Автоматтау</button>
+        </div>
+
+        <div class="workspace">
+            <div class="section-status" id="section-status">Қазіргі бөлім: Жұмыс</div>
+            <div id="chat-messages">
+                <div class="message agent"><b>Агент:</b> Сәлем, Диар! Мен Gemini арқылы жұмыс істеймін. API кілтіңізді енгізіп, маған кез келген сұрақ қоя аласыз.</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="user-input" placeholder="Хабарлама немесе тапсырма жазыңыз...">
+                <button id="send-btn">Жіберу</button>
+            </div>
+        </div>
+    </div><script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const sendBtn = document.getElementById("send-btn");
+            const userInput = document.getElementById("user-input");
+            const chatMessages = document.getElementById("chat-messages");
+            const navBtns = document.querySelectorAll(".nav-btn");
+            const sectionStatus = document.getElementById("section-status");
+            const apiKeyInput = document.getElementById("apiKey");
+
+            let currentSection = "Жұмыс";
+
+            navBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    navBtns.forEach((b) => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    currentSection = btn.getAttribute("data-section");
+                    sectionStatus.textContent = `Қазіргі бөлім: ${currentSection}`;
+                });
+            });
+
+            function addMessage(text, sender) {
+                const msgDiv = document.createElement("div");
+                msgDiv.classList.add("message", sender);
+                const label = sender === "user" ? "Сіз" : "Агент";
+                msgDiv.innerHTML = `<b>${label}:</b> ${text}`;
+                chatMessages.appendChild(msgDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            async function callGeminiAPI(promptText) {
+                const apiKey = apiKeyInput.value.trim();
+                if (!apiKey) {
+                    return "Қате: Жоғарғы жаққа Gemini API кілтіңізді (API Key) енгізіңіз!";
+                }
+
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+
+                const data = {
+                    contents: [{
+                        parts: [{ text: `Сіз ${currentSection} бөліміндегі Диардың жеке AI көмекшісісіз. Қолданушы сұрағына қазақ тілінде нақты әрі қысқа жауап беріңіз. Сұрақ: ${promptText}` }]
+                    }]
+                };
+
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(data)
+                    });
+
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates[0].content.parts[0].text) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else if (result.error) {
+                        return `API Қатесі: ${result.error.message}`;
+                    } else {
+                        return "Жауап алу кезінде түсініксіз қате орын алды.";
+                    }
+                } catch (error) {
+                    return `Интернет байланысы немесе сұраныс қатесі: ${error.message}`;
+                }
+            }
+
+            async function handleSend() {
+                const text = userInput.value.trim();
+                if (!text) return;
+
+                addMessage(text, "user");
+                userInput.value = "";
+
+                const loadingId = "loading_" + Date.now();
+                const loadDiv = document.createElement("div");
+                loadDiv.classList.add("message", "agent");
+                loadDiv.id = loadingId;
+                loadDiv.innerHTML = `<b>Агент:</b> Ойланып жатырмын...`;
+                chatMessages.appendChild(loadDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                const aiResponse = await callGeminiAPI(text);
+
+                document.getElementById(loadingId).remove();
+                addMessage(aiResponse, "agent");
+            }
+
+            sendBtn.addEventListener("click", handleSend);
+
+            userInput.addEventListener("keypress", (e) => {
+                if (e.key === "Enter") {
+                    handleSend();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
