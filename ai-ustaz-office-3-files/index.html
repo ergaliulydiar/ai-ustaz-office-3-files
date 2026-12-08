@@ -1,153 +1,360 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="kk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Диардың AI Офисі - Gemini қосылған</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: #0d1117; color: #ffffff; font-family: Arial, sans-serif; padding: 20px; }
-        .office-container { max-width: 900px; margin: 0 auto; padding: 24px; background: #161b22; border-radius: 12px; border: 1px solid #30363d; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-        h1 { text-align: center; color: #58a6ff; margin-bottom: 15px; font-size: 24px; }
-        .api-config { background: #21262d; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; display: flex; gap: 10px; align-items: center; border: 1px solid #30363d; }
-        .api-config label { font-size: 13px; color: #8b949e; white-space: nowrap; }
-        .api-config input { flex: 1; padding: 6px 10px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 4px; font-size: 13px; }
-        .nav-bar { display: flex; gap: 10px; margin-bottom: 20px; justify-content: center; flex-wrap: wrap; }
-        .nav-btn { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.2s; }
-        .nav-btn:hover, .nav-btn.active { background: #238636; color: #ffffff; border-color: #2ea043; }
-        .workspace { background: #0f141c; padding: 20px; border-radius: 8px; border: 1px solid #30363d; }
-        .section-status { font-size: 13px; color: #8b949e; margin-bottom: 12px; }
-        #chat-messages { height: 340px; overflow-y: auto; border: 1px solid #30363d; padding: 15px; margin-bottom: 15px; border-radius: 6px; background: #0d1117; display: flex; flex-direction: column; gap: 10px; }
-        .message { padding: 10px 14px; border-radius: 8px; max-width: 75%; line-height: 1.4; font-size: 14px; word-wrap: break-word; }
-        .message.user { background: #1f6feb; color: #ffffff; align-self: flex-end; }
-        .message.agent { background: #21262d; color: #c9d1d9; align-self: flex-start; border: 1px solid #30363d; }
-        .chat-input-area { display: flex; gap: 10px; }
-        #user-input { flex: 1; padding: 12px; background: #0d1117; border: 1px solid #30363d; color: #ffffff; border-radius: 6px; outline: none; font-size: 14px; }
-        #user-input:focus { border-color: #58a6ff; }
-        #send-btn { background: #238636; color: #ffffff; border: none; padding: 0 22px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        #send-btn:hover { background: #2ea043; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Диардың AI Офисі</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #070d19;
+      color: #e6edf3;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .app { max-width: 1200px; margin: 0 auto; }
+    .header-bar {
+      background: #0d1526;
+      border: 1px solid #1e2d4a;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .title { font-size: 20px; font-weight: bold; color: #60a5fa; margin-right: auto; }
+    .btn {
+      background: #132238;
+      color: #dbeafe;
+      border: 1px solid #26416b;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn:hover { background: #1c3252; }
+    .btn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn.green { background: #15803d; border-color: #22c55e; color: #fff; }
+
+    .key-row {
+      background: #0d1526;
+      border: 1px solid #1e2d4a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .key-row input {
+      flex: 1;
+      background: #070d19;
+      color: #fff;
+      border: 1px solid #26416b;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .office-map {
+      position: relative;
+      height: 540px;
+      background-color: #091120;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+      border: 1px solid #1e2d4a;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .status-board {
+      position: absolute; top: 28px; left: 430px; width: 310px;
+      background: #0d182b; border: 1px solid #243b61; border-radius: 12px; padding: 14px;
+    }
+    .status-top { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
+    .live { color: #34d399; font-weight: bold; }
+    .bars { display: flex; align-items: flex-end; gap: 10px; height: 85px; }
+    .bar { flex: 1; background: linear-gradient(180deg, #38bdf8, #1d4ed8); border-radius: 5px 5px 0 0; }
+
+    .shelf {
+      position: absolute; top: 30px; left: 140px; width: 110px;
+      background: #0d182b; border: 1px solid #243b61; border-radius: 10px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .shelf-row { display: flex; gap: 6px; }
+    .book { width: 14px; height: 22px; border-radius: 3px; }
+
+    .zone {
+      position: absolute; border: 1px solid #243b61; background: rgba(13, 24, 43, 0.75);
+      border-radius: 12px; padding: 10px; text-align: center; font-size: 12px; color: #94a3b8;
+    }
+    .coffee-zone { top: 40px; right: 90px; width: 160px; height: 125px; }
+    .lab-zone { bottom: 24px; right: 50px; width: 250px; height: 145px; border-color: #0f766e; color: #2dd4bf; }
+
+    .desk {
+      position: absolute; width: 150px; height: 85px; background: #0d182b;
+      border: 1px solid #243b61; border-radius: 10px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #94a3b8;
+    }
+    .monitor { width: 44px; height: 28px; border: 2px solid #38bdf8; border-radius: 4px; background: #060b14; }
+    .desk-diar { top: 250px; left: 220px; }
+    .desk-viktor { top: 250px; left: 500px; }
+    .desk-igor { top: 380px; left: 360px; }
+
+    .char {
+      position: absolute; display: flex; flex-direction: column; align-items: center;
+      cursor: pointer; transition: top 0.6s ease, left 0.6s ease; z-index: 5;
+    }
+    .bubble {
+      background: #f8fafc; color: #0f172a; font-size: 11px; font-weight: bold;
+      padding: 5px 10px; border-radius: 14px; margin-bottom: 6px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .head { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 2px solid #fff; }
+    .name-tag { margin-top: 4px; background: #0f172a; border: 1px solid #334155; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; }
+
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
+      align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 620px; background: #0d1526; border: 1px solid #26416b; border-radius: 14px; padding: 20px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { background: transparent; color: #94a3b8; border: none; font-size: 20px; cursor: pointer; }
+    .chat-box {
+      height: 300px; overflow-y: auto; background: #070d19; border: 1px solid #1e2d4a;
+      border-radius: 10px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .msg { padding: 10px 12px; border-radius: 10px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+    .msg.user { background: #1d4ed8; color: #fff; align-self: flex-end; max-width: 85%; }
+    .msg.ai { background: #132238; color: #e2e8f0; align-self: flex-start; max-width: 95%; }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input { flex: 1; background: #070d19; color: #fff; border: 1px solid #26416b; border-radius: 8px; padding: 10px; }
+  </style>
 </head><body>
-    <div class="office-container">
-        <h1>Диардың AI Офисі</h1>
+  <div class="app">
+    <div class="header-bar">
+      <div class="title">Диардың AI Офисі</div>
+      <button class="btn active" onclick="setMode('work', this)">💻 Жұмыс</button>
+      <button class="btn" onclick="setMode('coffee', this)">☕ Кофе аймаққа</button>
+      <button class="btn" onclick="setMode('lab', this)">🔬 Зертханалық жұмыс</button>
+      <button class="btn" onclick="setMode('rest', this)">🚗 Демалу</button>
+      <button class="btn green" id="autoBtn" onclick="toggleAuto()">✨ Авто-қозғалыс: Қосулы</button>
+    </div>
 
-        <!-- Gemini API кілтін енгізу өрісі -->
-        <div class="api-config">
-            <label for="apiKey">Gemini API Key:</label>
-            <input type="password" id="apiKey" placeholder="API кілтіңізді осында енгізіңіз...">
+    <div class="key-row">
+      <label for="apiKeyInput" style="font-size:13px; color:#94a3b8;">Gemini API Key:</label>
+      <input id="apiKeyInput" type="password" placeholder="AIza... кілтін енгізіңіз (немесе Vercel-дегі GEMINI_API_KEY қолданылады)" />
+    </div>
+
+    <div class="office-map" id="map">
+      <div class="shelf">
+        <div class="shelf-row">
+          <div class="book" style="background:#38bdf8"></div>
+          <div class="book" style="background:#f472b6"></div>
+          <div class="book" style="background:#c084fc"></div>
+          <div class="book" style="background:#34d399"></div>
         </div>
-        
-        <div class="nav-bar">
-            <button class="nav-btn active" data-section="Жұмыс">Жұмыс</button>
-            <button class="nav-btn" data-section="Кофейня">Кофейня</button>
-            <button class="nav-btn" data-section="Зертхана">Зертхана</button>
-            <button class="nav-btn" data-section="Дамыту">Дамыту</button>
-            <button class="nav-btn" data-section="Автоматтау">Автоматтау</button>
+        <div class="shelf-row">
+          <div class="book" style="background:#facc15"></div>
+          <div class="book" style="background:#fb923c"></div>
+          <div class="book" style="background:#60a5fa"></div>
         </div>
+      </div>
 
-        <div class="workspace">
-            <div class="section-status" id="section-status">Қазіргі бөлім: Жұмыс</div>
-            <div id="chat-messages">
-                <div class="message agent"><b>Агент:</b> Сәлем, Диар! Мен Gemini арқылы жұмыс істеймін. API кілтіңізді енгізіп, маған кез келген сұрақ қоя аласыз.</div>
-            </div>
-            <div class="chat-input-area">
-                <input type="text" id="user-input" placeholder="Хабарлама немесе тапсырма жазыңыз...">
-                <button id="send-btn">Жіберу</button>
-            </div>
+      <div class="status-board">
+        <div class="status-top">
+          <span>ЖОБАЛАР СТАТУСЫ</span>
+          <span class="live">● LIVE</span>
         </div>
-    </div><script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const sendBtn = document.getElementById("send-btn");
-            const userInput = document.getElementById("user-input");
-            const chatMessages = document.getElementById("chat-messages");
-            const navBtns = document.querySelectorAll(".nav-btn");
-            const sectionStatus = document.getElementById("section-status");
-            const apiKeyInput = document.getElementById("apiKey");
+        <div class="bars">
+          <div class="bar" style="height:40%"></div>
+          <div class="bar" style="height:62%"></div>
+          <div class="bar" style="height:48%"></div>
+          <div class="bar" style="height:82%"></div>
+          <div class="bar" style="height:65%"></div>
+        </div>
+      </div>
 
-            let currentSection = "Жұмыс";
+      <div class="zone coffee-zone">☕ Кофе аймағы</div>
 
-            navBtns.forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    navBtns.forEach((b) => b.classList.remove("active"));
-                    btn.classList.add("active");
-                    currentSection = btn.getAttribute("data-section");
-                    sectionStatus.textContent = `Қазіргі бөлім: ${currentSection}`;
-                });
-            });
+      <div class="desk desk-diar"><div class="monitor"></div>Диардың үстелі</div>
+      <div class="desk desk-viktor"><div class="monitor"></div>Виктордың үстелі</div>
+      <div class="desk desk-igor"><div class="monitor"></div>Игорьдың үстелі</div>
 
-            function addMessage(text, sender) {
-                const msgDiv = document.createElement("div");
-                msgDiv.classList.add("message", sender);
-                const label = sender === "user" ? "Сіз" : "Агент";
-                msgDiv.innerHTML = `<b>${label}:</b> ${text}`;
-                chatMessages.appendChild(msgDiv);
-                chatMessages.scrollTop = chatMessages.scrollHeight;
+      <div class="zone lab-zone">ЗЕРТХАНАЛЫҚ АЙМАҚ</div>
+
+      <div class="char" id="char-diar" style="top:280px; left:260px;" onclick="openChat('Диар', 'Бас үйлестіруші')">
+        <div class="bubble" id="b-diar">📊 Тақтадан жоба статусын көрейін</div>
+        <div class="head" style="background:#0284c7;">🤖</div>
+        <div class="name-tag">Диар</div>
+      </div>
+
+      <div class="char" id="char-viktor" style="top:140px; left:150px;" onclick="openChat('Виктор', 'Әдіскер және дизайн маманы')">
+        <div class="bubble" id="b-viktor">📚 Кітап сөресінен сызба қарайын</div>
+        <div class="head" style="background:#7c3aed;">🧠</div>
+        <div class="name-tag">Виктор</div>
+      </div>
+
+      <div class="char" id="char-igor" style="top:410px; left:610px;" onclick="openChat('Игорь', 'Зертхана және техника маманы')">
+        <div class="bubble" id="b-igor">🧪 Зертханада жаңа үлгі сынайын</div>
+        <div class="head" style="background:#059669;">⚙️</div>
+        <div class="name-tag">Игорь</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modalRole" style="font-size:11px; color:#60a5fa; font-weight:bold;"></div>
+          <h3 id="modalTitle" style="font-size:20px;"></h3>
+        </div>
+        <button class="close-btn" onclick="closeChat()">✕</button>
+      </div>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="input-row">
+        <input id="promptInput" type="text" placeholder="Тапсырма немесе сұрақ жазыңыз (мысалы: 7-сынып физикаға толық ҚМЖ жаз)..." onkeydown="if(event.key==='Enter') sendPrompt()" />
+        <button class="btn green" onclick="sendPrompt()">Жіберу</button>
+      </div>
+    </div>
+  </div><script>
+    let autoMove = true;
+    let currentAgent = { name: 'Диар', role: 'Бас үйлестіруші' };
+
+    const positions = {
+      work: {
+        diar: { top: '280px', left: '260px', text: '💻 Жұмыс үстелінде отырмын' },
+        viktor: { top: '280px', left: '540px', text: '📝 Материал дайындап жатырмын' },
+        igor: { top: '410px', left: '400px', text: '⚙️ Жүйені тексеремін' }
+      },
+      coffee: {
+        diar: { top: '85px', left: '920px', text: '☕ Бір шыны кофе ішіп алайын' },
+        viktor: { top: '85px', left: '840px', text: '☕ Үзіліс жасайық' },
+        igor: { top: '120px', left: '890px', text: '🥐 Кофе ішіп демалайын' }
+      },
+      lab: {
+        diar: { top: '380px', left: '780px', text: '🔬 Зертхана нәтижесін қарайын' },
+        viktor: { top: '390px', left: '860px', text: '📐 Формулаларды салыстырайын' },
+        igor: { top: '415px', left: '930px', text: '🧪 Жаңа үлгі сынайын' }
+      },
+      rest: {
+        diar: { top: '140px', left: '470px', text: '✨ Азғантай тынығайын' },
+        viktor: { top: '140px', left: '150px', text: '📚 Кітап қарап отырмын' },
+        igor: { top: '430px', left: '120px', text: '🌿 Тынығып алайын' }
+      }
+    };
+
+    function setMode(mode, btn) {
+      document.querySelectorAll('.header-bar .btn').forEach(b => {
+        if (!b.id) b.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+      applyPositions(mode);
+    }
+
+    function applyPositions(mode) {
+      const p = positions[mode] || positions.work;
+      ['diar', 'viktor', 'igor'].forEach(who => {
+        const el = document.getElementById('char-' + who);
+        const b = document.getElementById('b-' + who);
+        el.style.top = p[who].top;
+        el.style.left = p[who].left;
+        b.textContent = p[who].text;
+      });
+    }
+
+    function toggleAuto() {
+      autoMove = !autoMove;
+      const btn = document.getElementById('autoBtn');
+      btn.textContent = autoMove ? '✨ Авто-қозғалыс: Қосулы' : '⏸ Авто-қозғалыс: Өшірулі';
+    }
+
+    const modesList = ['work', 'coffee', 'lab', 'rest'];
+    let idx = 0;
+    setInterval(() => {
+      if (!autoMove) return;
+      idx = (idx + 1) % modesList.length;
+      applyPositions(modesList[idx]);
+    }, 5000);
+
+    function openChat(name, role) {
+      currentAgent = { name, role };
+      document.getElementById('modalRole').textContent = role.toUpperCase();
+      document.getElementById('modalTitle').textContent = name;
+      const box = document.getElementById('chatBox');
+      box.innerHTML = `<div class="msg ai">Сәлем! Мен <b>${name}</b> (${role}). Қандай тапсырма орындайын? Тек жоспар емес, нақты толық нәтиже жазып беремін.</div>`;
+      document.getElementById('modal').classList.add('open');
+      document.getElementById('promptInput').focus();
+    }
+
+    function closeChat() {
+      document.getElementById('modal').classList.remove('open');
+    }
+
+    async function sendPrompt() {
+      const input = document.getElementById('promptInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const box = document.getElementById('chatBox');
+      box.innerHTML += `<div class="msg user">${escapeHtml(text)}</div>`;
+      input.value = '';
+
+      const loadingId = 'loading-' + Date.now();
+      box.innerHTML += `<div class="msg ai" id="${loadingId}">⏳ Жауап дайындалуда...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      const fullPrompt = `Сен "${currentAgent.name}" (${currentAgent.role}) рөліндегі AI көмекшісің. Қазақ тілінде жауап бер. Пайдаланушының сұрауын қысқаша жоспармен шектемей, толық әрі дайын күйде орындап бер. Сұрау: ${text}`;
+
+      const directKey = document.getElementById('apiKeyInput').value.trim();
+
+      try {
+        let replyText = '';
+
+        if (directKey) {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(directKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: fullPrompt }] }]
+              })
             }
+          );
+          const data = await res.json();
+          if (data.error) throw new Error(data.error.message);
+          replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Жауап бос болды.';
+        } else {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: text, role: `${currentAgent.name} — ${currentAgent.role}` })
+          });
+          const data = await res.json();
+          if (!res.ok || data.error) throw new Error(data.error || 'Сервер қатесі');
+          replyText = data.reply || 'Жауап алынбады.';
+        }
 
-            async function callGeminiAPI(promptText) {
-                const apiKey = apiKeyInput.value.trim();
-                if (!apiKey) {
-                    return "Қате: Жоғарғы жаққа Gemini API кілтіңізді (API Key) енгізіңіз!";
-                }
+        document.getElementById(loadingId).innerHTML = formatReply(replyText);
+      } catch (err) {
+        document.getElementById(loadingId).textContent = '❌ Қате: ' + err.message;
+      }
 
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+      box.scrollTop = box.scrollHeight;
+    }
 
-                const data = {
-                    contents: [{
-                        parts: [{ text: `Сіз ${currentSection} бөліміндегі Диардың жеке AI көмекшісісіз. Қолданушы сұрағына қазақ тілінде нақты әрі қысқа жауап беріңіз. Сұрақ: ${promptText}` }]
-                    }]
-                };
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
 
-                try {
-                    const response = await fetch(url, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(data)
-                    });
-
-                    const result = await response.json();
-                    
-                    if (result.candidates && result.candidates[0].content.parts[0].text) {
-                        return result.candidates[0].content.parts[0].text;
-                    } else if (result.error) {
-                        return `API Қатесі: ${result.error.message}`;
-                    } else {
-                        return "Жауап алу кезінде түсініксіз қате орын алды.";
-                    }
-                } catch (error) {
-                    return `Интернет байланысы немесе сұраныс қатесі: ${error.message}`;
-                }
-            }
-
-            async function handleSend() {
-                const text = userInput.value.trim();
-                if (!text) return;
-
-                addMessage(text, "user");
-                userInput.value = "";
-
-                const loadingId = "loading_" + Date.now();
-                const loadDiv = document.createElement("div");
-                loadDiv.classList.add("message", "agent");
-                loadDiv.id = loadingId;
-                loadDiv.innerHTML = `<b>Агент:</b> Ойланып жатырмын...`;
-                chatMessages.appendChild(loadDiv);
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-
-                const aiResponse = await callGeminiAPI(text);
-
-                document.getElementById(loadingId).remove();
-                addMessage(aiResponse, "agent");
-            }
-
-            sendBtn.addEventListener("click", handleSend);
-
-            userInput.addEventListener("keypress", (e) => {
-                if (e.key === "Enter") {
-                    handleSend();
-                }
-            });
-        });
-    </script>
+    function formatReply(str) {
+      return escapeHtml(str).replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+    }
+  </script>
 </body>
 </html>
