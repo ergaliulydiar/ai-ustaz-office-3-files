@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+ 
+     
+      <!DOCTYPE html>
 <html lang="kk">
 <head>
   <meta charset="UTF-8" />
@@ -10,130 +12,253 @@
       background: #070d19;
       color: #e6edf3;
       font-family: Arial, sans-serif;
-      padding: 20px;
+      padding: 16px;
     }
-    .app { max-width: 1200px; margin: 0 auto; }
+    .app { max-width: 1140px; margin: 0 auto; }
     .header-bar {
       background: #0d1526;
       border: 1px solid #1e2d4a;
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .title { font-size: 20px; font-weight: bold; color: #60a5fa; margin-right: auto; }
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #60a5fa;
+      margin-right: auto;
+    }
     .btn {
       background: #132238;
       color: #dbeafe;
       border: 1px solid #26416b;
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12.5px;
+      transition: background 0.2s ease;
     }
     .btn:hover { background: #1c3252; }
     .btn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
     .btn.green { background: #15803d; border-color: #22c55e; color: #fff; }
 
-    .key-row {
-      background: #0d1526;
-      border: 1px solid #1e2d4a;
-      border-radius: 10px;
-      padding: 10px 14px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-    .key-row input {
-      flex: 1;
-      background: #070d19;
-      color: #fff;
-      border: 1px solid #26416b;
-      border-radius: 6px;
-      padding: 8px 10px;
-    }
+    .key-row { display: none; }
 
     .office-map {
       position: relative;
-      height: 540px;
+      width: 100%;
+      height: 500px;
       background-color: #091120;
       background-image:
         linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-      background-size: 40px 40px;
+      background-size: 36px 36px;
       border: 1px solid #1e2d4a;
       border-radius: 14px;
       overflow: hidden;
     }
     .status-board {
-      position: absolute; top: 28px; left: 430px; width: 310px;
-      background: #0d182b; border: 1px solid #243b61; border-radius: 12px; padding: 14px;
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      background: #0d182b;
+      border: 1px solid #243b61;
+      border-radius: 12px;
+      padding: 12px 14px;
     }
-    .status-top { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
     .live { color: #34d399; font-weight: bold; }
-    .bars { display: flex; align-items: flex-end; gap: 10px; height: 85px; }
-    .bar { flex: 1; background: linear-gradient(180deg, #38bdf8, #1d4ed8); border-radius: 5px 5px 0 0; }
+    .bars { display: flex; align-items: flex-end; gap: 8px; height: 72px; }
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, #38bdf8, #1d4ed8);
+      border-radius: 5px 5px 0 0;
+    }
 
     .shelf {
-      position: absolute; top: 30px; left: 140px; width: 110px;
-      background: #0d182b; border: 1px solid #243b61; border-radius: 10px; padding: 10px;
-      display: flex; flex-direction: column; gap: 8px;
+      position: absolute;
+      top: 24px;
+      left: 36px;
+      width: 112px;
+      background: #0d182b;
+      border: 1px solid #243b61;
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
-    .shelf-row { display: flex; gap: 6px; }
-    .book { width: 14px; height: 22px; border-radius: 3px; }
+    .shelf-row { display: flex; gap: 5px; }
+    .book { width: 14px; height: 20px; border-radius: 3px; }
 
     .zone {
-      position: absolute; border: 1px solid #243b61; background: rgba(13, 24, 43, 0.75);
-      border-radius: 12px; padding: 10px; text-align: center; font-size: 12px; color: #94a3b8;
+      position: absolute;
+      border: 1px solid #243b61;
+      background: rgba(13, 24, 43, 0.82);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
     }
-    .coffee-zone { top: 40px; right: 90px; width: 160px; height: 125px; }
-    .lab-zone { bottom: 24px; right: 50px; width: 250px; height: 145px; border-color: #0f766e; color: #2dd4bf; }
+    .coffee-zone {
+      top: 24px;
+      right: 36px;
+      width: 175px;
+      height: 115px;
+    }
+    .lab-zone {
+      bottom: 22px;
+      right: 36px;
+      width: 245px;
+      height: 135px;
+      border-color: #0f766e;
+      color: #2dd4bf;
+    }
 
     .desk {
-      position: absolute; width: 150px; height: 85px; background: #0d182b;
-      border: 1px solid #243b61; border-radius: 10px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #94a3b8;
+      position: absolute;
+      width: 148px;
+      height: 82px;
+      background: #0d182b;
+      border: 1px solid #243b61;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: #94a3b8;
     }
-    .monitor { width: 44px; height: 28px; border: 2px solid #38bdf8; border-radius: 4px; background: #060b14; }
-    .desk-diar { top: 250px; left: 220px; }
-    .desk-viktor { top: 250px; left: 500px; }
-    .desk-igor { top: 380px; left: 360px; }
+    .monitor {
+      width: 42px;
+      height: 26px;
+      border: 2px solid #38bdf8;
+      border-radius: 4px;
+      background: #060b14;
+    }
+    .desk-diar { top: 205px; left: 210px; }
+    .desk-viktor { top: 205px; left: 480px; }
+    .desk-igor { top: 345px; left: 345px; }
 
     .char {
-      position: absolute; display: flex; flex-direction: column; align-items: center;
-      cursor: pointer; transition: top 0.6s ease, left 0.6s ease; z-index: 5;
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: top 0.55s ease, left 0.55s ease;
+      z-index: 5;
     }
     .bubble {
-      background: #f8fafc; color: #0f172a; font-size: 11px; font-weight: bold;
-      padding: 5px 10px; border-radius: 14px; margin-bottom: 6px; white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 10.5px;
+      font-weight: bold;
+      padding: 4px 9px;
+      border-radius: 12px;
+      margin-bottom: 5px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
     }
-    .head { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; border: 2px solid #fff; }
-    .name-tag { margin-top: 4px; background: #0f172a; border: 1px solid #334155; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; }
+    .head {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      border: 2px solid #fff;
+    }
+    .name-tag {
+      margin-top: 3px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: bold;
+    }
 
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7);
-      align-items: center; justify-content: center; z-index: 50; padding: 16px;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal { width: 100%; max-width: 620px; background: #0d1526; border: 1px solid #26416b; border-radius: 14px; padding: 20px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-btn { background: transparent; color: #94a3b8; border: none; font-size: 20px; cursor: pointer; }
-    .chat-box {
-      height: 300px; overflow-y: auto; background: #070d19; border: 1px solid #1e2d4a;
-      border-radius: 10px; padding: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      background: #0d1526;
+      border: 1px solid #26416b;
+      border-radius: 14px;
+      padding: 20px;
     }
-    .msg { padding: 10px 12px; border-radius: 10px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .chat-box {
+      height: 300px;
+      overflow-y: auto;
+      background: #070d19;
+      border: 1px solid #1e2d4a;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
     .msg.user { background: #1d4ed8; color: #fff; align-self: flex-end; max-width: 85%; }
     .msg.ai { background: #132238; color: #e2e8f0; align-self: flex-start; max-width: 95%; }
     .input-row { display: flex; gap: 8px; }
-    .input-row input { flex: 1; background: #070d19; color: #fff; border: 1px solid #26416b; border-radius: 8px; padding: 10px; }
+    .input-row input {
+      flex: 1;
+      background: #070d19;
+      color: #fff;
+      border: 1px solid #26416b;
+      border-radius: 8px;
+      padding: 10px;
+    }
   </style>
-</head><body>
+</head>  
+<body>
   <div class="app">
     <div class="header-bar">
       <div class="title">Диардың AI Офисі</div>
@@ -186,20 +311,20 @@
 
       <div class="zone lab-zone">ЗЕРТХАНАЛЫҚ АЙМАҚ</div>
 
-      <div class="char" id="char-diar" style="top:280px; left:260px;" onclick="openChat('Диар', 'Бас үйлестіруші')">
-        <div class="bubble" id="b-diar">📊 Тақтадан жоба статусын көрейін</div>
+      <div class="char" id="char-diar" style="top:235px; left:248px;" onclick="openChat('Диар', 'Бас үйлестіруші')">
+        <div class="bubble" id="b-diar">💻 Жұмыс үстелінде отырмын</div>
         <div class="head" style="background:#0284c7;">🤖</div>
         <div class="name-tag">Диар</div>
       </div>
 
-      <div class="char" id="char-viktor" style="top:140px; left:150px;" onclick="openChat('Виктор', 'Әдіскер және дизайн маманы')">
-        <div class="bubble" id="b-viktor">📚 Кітап сөресінен сызба қарайын</div>
+      <div class="char" id="char-viktor" style="top:235px; left:518px;" onclick="openChat('Виктор', 'Әдіскер және дизайн маманы')">
+        <div class="bubble" id="b-viktor">📝 Материал дайындап жатырмын</div>
         <div class="head" style="background:#7c3aed;">🧠</div>
         <div class="name-tag">Виктор</div>
       </div>
 
-      <div class="char" id="char-igor" style="top:410px; left:610px;" onclick="openChat('Игорь', 'Зертхана және техника маманы')">
-        <div class="bubble" id="b-igor">🧪 Зертханада жаңа үлгі сынайын</div>
+      <div class="char" id="char-igor" style="top:375px; left:383px;" onclick="openChat('Игорь', 'Зертхана және техника маманы')">
+        <div class="bubble" id="b-igor">⚙️ Жүйені тексеремін</div>
         <div class="head" style="background:#059669;">⚙️</div>
         <div class="name-tag">Игорь</div>
       </div>
@@ -227,24 +352,24 @@
 
     const positions = {
       work: {
-        diar: { top: '280px', left: '260px', text: '💻 Жұмыс үстелінде отырмын' },
-        viktor: { top: '280px', left: '540px', text: '📝 Материал дайындап жатырмын' },
-        igor: { top: '410px', left: '400px', text: '⚙️ Жүйені тексеремін' }
+        diar: { top: '235px', left: '248px', text: '💻 Жұмыс үстелінде отырмын' },
+        viktor: { top: '235px', left: '518px', text: '📝 Материал дайындап жатырмын' },
+        igor: { top: '375px', left: '383px', text: '⚙️ Жүйені тексеремін' }
       },
       coffee: {
-        diar: { top: '85px', left: '920px', text: '☕ Бір шыны кофе ішіп алайын' },
-        viktor: { top: '85px', left: '840px', text: '☕ Үзіліс жасайық' },
-        igor: { top: '120px', left: '890px', text: '🥐 Кофе ішіп демалайын' }
+        diar: { top: '62px', left: '845px', text: '☕ Бір шыны кофе ішіп алайын' },
+        viktor: { top: '62px', left: '745px', text: '☕ Үзіліс жасайық' },
+        igor: { top: '92px', left: '795px', text: '🥐 Кофе ішіп демалайын' }
       },
       lab: {
-        diar: { top: '380px', left: '780px', text: '🔬 Зертхана нәтижесін қарайын' },
-        viktor: { top: '390px', left: '860px', text: '📐 Формулаларды салыстырайын' },
-        igor: { top: '415px', left: '930px', text: '🧪 Жаңа үлгі сынайын' }
+        diar: { top: '355px', left: '745px', text: '🔬 Зертхана нәтижесін қарайын' },
+        viktor: { top: '365px', left: '825px', text: '📐 Формулаларды салыстырайын' },
+        igor: { top: '390px', left: '895px', text: '🧪 Жаңа үлгі сынайын' }
       },
       rest: {
-        diar: { top: '140px', left: '470px', text: '✨ Азғантай тынығайын' },
-        viktor: { top: '140px', left: '150px', text: '📚 Кітап қарап отырмын' },
-        igor: { top: '430px', left: '120px', text: '🌿 Тынығып алайын' }
+        diar: { top: '145px', left: '475px', text: '✨ Азғантай тынығайын' },
+        viktor: { top: '145px', left: '165px', text: '📚 Кітап қарап отырмын' },
+        igor: { top: '410px', left: '125px', text: '🌿 Тынығып алайын' }
       }
     };
 
@@ -308,14 +433,13 @@
       box.innerHTML += `<div class="msg ai" id="${loadingId}">⏳ Жауап дайындалуда...</div>`;
       box.scrollTop = box.scrollHeight;
 
-      const fullPrompt = `Сен "${currentAgent.name}" (${currentAgent.role}) рөліндегі AI көмекшісің. Қазақ тілінде жауап бер. Пайдаланушының сұрауын қысқаша жоспармен шектемей, толық әрі дайын күйде орындап бер. Сұрау: ${text}`;
-
       const directKey = document.getElementById('apiKeyInput').value.trim();
 
       try {
         let replyText = '';
 
         if (directKey) {
+          const fullPrompt = `Сен "${currentAgent.name}" (${currentAgent.role}) рөліндегі AI көмекшісің. Қазақ тілінде жауап бер. Пайдаланушының сұрауын қысқаша жоспармен шектемей, толық әрі дайын күйде орындап бер. Сұрау: ${text}`;
           const res = await fetch(
             `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(directKey)}`,
             {
