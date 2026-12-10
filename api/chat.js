@@ -1,4 +1,4 @@
-  export default async function handler(req, res) {
+ export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed. Use POST." });
   }
@@ -6,9 +6,9 @@
   try {
     const {
       message = "",
-      agentName = "Айсұлтан",
-      agentRole = "Әдіскер",
-      zone = "Тақта",
+      agentName = "Диар",
+      agentRole = "Презентация және ҚМЖ маманы",
+      zone = "Жұмыс үстелі",
       boardNotes = []
     } = req.body || {};
 
@@ -18,11 +18,15 @@
     }
 
     const geminiKey = process.env.GEMINI_API_KEY;
+    const isPresOrKmj =
+      /презентация|слайд|кмж|қмж|сабақ жоспар|жоспар/i.test(cleanMessage);
+
     const systemPrompt = [
-      `Сен 2D ИИ кеңседе жұмыс істейтін агентсің. Атың: ${agentName}, рөлің: ${agentRole}.`,
-      `Қазіргі аймағың: ${zone}. Кеңседе 3 агент, кофе ішетін демалыс аймағы, кітапхана және тақта бар.`,
-      `Тақтадағы соңғы жазбалар: ${boardNotes.length ? boardNotes.join(" | ") : "әзірге бос"}.`,
-      `Жауапты нақты, пайдалы әрі қысқа етіп қазақ тілінде бер.`
+      `Сен 2D ИИ кеңседегі агентсің. Атың: ${agentName}, рөлің: ${agentRole}.`,
+      `Қазіргі аймағың: ${zone}. Тақтадағы жазбалар: ${boardNotes.length ? boardNotes.join(" | ") : "бос"}.`,
+      agentName === "Диар" || isPresOrKmj
+        ? "Сұралған тақырыпқа сай ҚМЖ (мақсаты, сабақ кезеңдері, тапсырмалар, бағалау) немесе Презентация (слайдтар тізімі мен қысқа мәтіні) құрылымын нақты әрі жүйелі жаз."
+        : "Жауапты нақты және пайдалы етіп қазақ тілінде бер."
     ].join(" ");
 
     if (geminiKey) {
@@ -35,7 +39,7 @@
             contents: [
               {
                 role: "user",
-                parts: [{ text: `${systemPrompt}\n\nҚолданушы сұрағы: ${cleanMessage}` }]
+                parts: [{ text: `${systemPrompt}\n\nТапсырма: ${cleanMessage}` }]
               }
             ]
           })
@@ -46,7 +50,7 @@
         const data = await response.json();
         const replyText =
           data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
-          `${agentName} (${zone}): "${cleanMessage}" бойынша жұмысқа кірістім.`;
+          `${agentName}: "${cleanMessage}" бойынша материал дайындалды.`;
 
         return res.status(200).json({
           reply: replyText,
@@ -57,16 +61,31 @@
       }
     }
 
+    const kmjTemplate = [
+      `📋 ҚМЖ (Сабақ жоспары): "${cleanMessage}"`,
+      `1. Сабақ мақсаты: Тақырыптың негізгі ұғымдарын меңгеру және тәжірибеде қолдану.`,
+      `2. Сабақтың басы (5 мин): Ұйымдастыру, ой қозғау, тақтадағы тірек сөздер.`,
+      `3. Сабақтың ортасы (25 мин): Жаңа материалды түсіндіру, жұптық/топтық тапсырма.`,
+      `4. Сабақтың соңы (10 мин): Қорытынды, кері байланыс, бағалау.`,
+      ``,
+      `📊 Презентация құрылымы (5 слайд):`,
+      `• 1-слайд: Тақырып және оқу мақсаты`,
+      `• 2-слайд: Негізгі теория / анықтама`,
+      `• 3-слайд: Тәжірибелік мысал`,
+      `• 4-слайд: Тапсырма және талқылау`,
+      `• 5-слайд: Қорытынды және үй тапсырмасы`
+    ].join("\n");
+
     const fallbackReplies = {
-      "Айсұлтан": `Тақтаға "${cleanMessage}" тақырыбын бекіттім. Сабақ жоспары мен негізгі қадамдарды бөліп шығайық.`,
-      "Мәдина": `Кітапханадағы дереккөздерді қарап шықтым: "${cleanMessage}" бойынша 3 негізгі тезис пен мысал дайындауға болады.`,
-      "Санжар": `Кофе аймағында қысқа үзіліс жасап, "${cleanMessage}" идеясын практикалық тапсырмаға айналдырдық.`
+      "Диар": kmjTemplate,
+      "Элизар": `Кітапхана деректері бойынша "${cleanMessage}" тақырыбына 3 негізгі дереккөз бен мысал жинақтадым.`,
+      "Виктор": `Кофе аймағында қысқа үзілістен кейін "${cleanMessage}" бойынша белсенді оқыту әдісін ұсынамын.`
     };
 
     return res.status(200).json({
       reply:
         fallbackReplies[agentName] ||
-        `${agentName} (${zone}): "${cleanMessage}" мәселесін қабылдадым.`,
+        `${agentName} (${zone}): "${cleanMessage}" бойынша жауап дайын.`,
       agentName,
       zone,
       mode: "fallback"
@@ -77,4 +96,4 @@
       details: err?.message || "Unknown error"
     });
   }
-}
+} 
