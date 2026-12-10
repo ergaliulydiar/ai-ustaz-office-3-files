@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2D ИИ офис</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      max-width: 600px;
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    h1 { font-size: 22px; margin-bottom: 10px; }
+    p { color: #cbd5e1; margin-bottom: 16px; }
+    .row { display: flex; gap: 8px; }
+    input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+    }
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .reply {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>2D ИИ офис</h1>
+    <p>Сайт сәтті ашылды. Төмендегі өріс арқылы `/api/chat` сұранысын тексеріп көріңіз.</p>
+    <div class="row">
+      <input id="msg" type="text" placeholder="Хабарлама жазыңыз..." />
+      <button onclick="sendMsg()">Жіберу</button>
+    </div>
+    <div id="reply" class="reply">Жауап осында шығады...</div>
+  </div>
+
+  <script>
+    async function sendMsg() {
+      const input = document.getElementById("msg");
+      const replyBox = document.getElementById("reply");
+      const text = input.value.trim();
+      if (!text) return;
+
+      replyBox.textContent = "Жіберілуде...";
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        replyBox.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        replyBox.textContent = "Қате: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
