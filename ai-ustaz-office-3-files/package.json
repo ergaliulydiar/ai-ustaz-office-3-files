@@ -1,6 +1,12 @@
 {
-  "name": "ai-ustaz-office",
-  "private": true,
+  "name": "ai-ustaz-office-2d",
   "version": "1.0.0",
-  "type": "module"
-}
+  "private": true,
+  "description": "2D AI Office with 3 agents, coffee lounge, library, and board",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+} 
