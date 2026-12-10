@@ -1,9 +1,9 @@
- <!DOCTYPE html>
-<html lang="ky">
+<!DOCTYPE html>
+<html lang="kk">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2D ИИ Офис — 3 Агент, Кофе Аймагы, Китепкана, Такта</title>
+  <title>2D ИИ Офис — Диар, Элизар, Виктор</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -35,6 +35,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s;
     }
     button:hover { background: #1d4ed8; }
     button.secondary { background: #334155; }
@@ -42,7 +43,7 @@
     main {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 360px;
       gap: 16px;
       padding: 16px;
     }
@@ -76,7 +77,7 @@
       gap: 12px;
     }
     .panel-title { font-size: 14px; font-weight: 700; color: #93c5fd; }
-    .agent-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .agent-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
     .agent-chip {
       background: #0f172a;
       border: 1px solid #334155;
@@ -92,8 +93,8 @@
     }
     .chat-box {
       flex: 1;
-      min-height: 220px;
-      max-height: 360px;
+      min-height: 240px;
+      max-height: 380px;
       overflow-y: auto;
       background: #0f172a;
       border: 1px solid #334155;
@@ -104,9 +105,14 @@
       gap: 8px;
       font-size: 13px;
     }
-    .msg { padding: 8px 10px; border-radius: 8px; line-height: 1.4; }
+    .msg {
+      padding: 8px 10px;
+      border-radius: 8px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
     .msg.user { background: #1d4ed8; align-self: flex-end; max-width: 88%; }
-    .msg.bot { background: #1e293b; border: 1px solid #334155; align-self: flex-start; max-width: 92%; }
+    .msg.bot { background: #1e293b; border: 1px solid #334155; align-self: flex-start; max-width: 94%; }
     .input-row { display: flex; gap: 8px; }
     input {
       flex: 1;
@@ -121,38 +127,39 @@
 </head>
 <body>
   <header>
-    <h1>2D ИИ Офис — 3 Агент</h1>
+    <h1>2D ИИ Офис — Диар, Элизар, Виктор</h1>
     <div class="controls">
-      <button onclick="sendAgentsTo('Жумуш столу')">Жумушка жөнөтүү</button>
-      <button class="secondary" onclick="sendAgentsTo('Кофе аймагы')">Кофе тыныгуусу</button>
-      <button class="secondary" onclick="sendAgentsTo('Китепкана')">Китепканага</button>
-      <button class="secondary" onclick="sendAgentsTo('Такта')">Такта алдына</button>
+      <button onclick="sendAgentsTo('Жұмыс үстелі')">Жұмысқа жіберу</button>
+      <button class="secondary" onclick="sendAgentsTo('Кофе аймағы')">Кофе үзілісі</button>
+      <button class="secondary" onclick="sendAgentsTo('Кітапхана')">Кітапханаға</button>
+      <button class="secondary" onclick="sendAgentsTo('Тақта')">Тақта алдына</button>
     </div>
-  </header><main>
+  </header>
+<main>
     <div class="canvas-wrap">
       <canvas id="officeCanvas" width="920" height="540"></canvas>
     </div>
 
     <aside>
       <div>
-        <div class="panel-title">Агентти тандаңыз</div>
+        <div class="panel-title">Агентті таңдаңыз</div>
         <div class="agent-list" id="agentList"></div>
       </div>
 
       <div>
-        <div class="panel-title">Тактага жазуу кошуу</div>
+        <div class="panel-title">Тақтаға жазба қосу</div>
         <div class="input-row" style="margin-top: 6px;">
-          <input id="boardInput" type="text" placeholder="Мисалы: Жаңы сабак планы" />
-          <button onclick="addBoardNote()">Кошуу</button>
+          <input id="boardInput" type="text" placeholder="Мысалы: Ашық сабақ тақырыбы" onkeydown="if(event.key==='Enter') addBoardNote()" />
+          <button onclick="addBoardNote()">Қосу</button>
         </div>
       </div>
 
       <div style="display:flex; flex-direction:column; flex:1; gap:6px;">
-        <div class="panel-title">Агент менен сүйлөшүү</div>
+        <div class="panel-title">Агентпен сөйлесу (ҚМЖ / Презентация)</div>
         <div class="chat-box" id="chatBox"></div>
         <div class="input-row">
-          <input id="chatInput" type="text" placeholder="Агентке суроо жазыңыз..." onkeydown="if(event.key==='Enter') sendChat()" />
-          <button onclick="sendChat()">Жөнөтүү</button>
+          <input id="chatInput" type="text" placeholder="Тақырып жазыңыз..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button onclick="sendChat()">Жіберу</button>
         </div>
       </div>
     </aside>
@@ -163,51 +170,51 @@
     const ctx = canvas.getContext("2d");
 
     const zones = {
-      "Такта": { x: 240, y: 24, w: 440, h: 110, color: "#fef3c7", border: "#d97706" },
-      "Жумуш столу": { x: 30, y: 170, w: 470, h: 340, color: "#e0f2fe", border: "#0284c7" },
-      "Китепкана": { x: 530, y: 170, w: 360, h: 165, color: "#ede9fe", border: "#7c3aed" },
-      "Кофе аймагы": { x: 530, y: 355, w: 360, h: 155, color: "#ffedd5", border: "#ea580c" }
+      "Тақта": { x: 240, y: 24, w: 440, h: 110, color: "#fef3c7", border: "#d97706" },
+      "Жұмыс үстелі": { x: 30, y: 170, w: 470, h: 340, color: "#e0f2fe", border: "#0284c7" },
+      "Кітапхана": { x: 530, y: 170, w: 360, h: 165, color: "#ede9fe", border: "#7c3aed" },
+      "Кофе аймағы": { x: 530, y: 355, w: 360, h: 155, color: "#ffedd5", border: "#ea580c" }
     };
 
     const boardNotes = [
-      "1. 2D офис картасы даяр",
-      "2. 3 агент: Усулчу, Изилдөөчү, Коуч",
-      "3. Кофе тыныгуусу жана китепкана"
+      "1. Диар: ҚМЖ және презентация дайындау",
+      "2. Элизар: Кітапханадан деректер жинау",
+      "3. Виктор: Кофе үзілісі және талқылау"
     ];
 
     const agents = [
       {
         id: "a1",
-        name: "Айсултан",
-        role: "Усулчу",
+        name: "Диар",
+        role: "ҚМЖ & Слайд",
         color: "#2563eb",
         x: 130,
         y: 260,
         targetX: 130,
         targetY: 260,
-        zone: "Жумуш столу"
+        zone: "Жұмыс үстелі"
       },
       {
         id: "a2",
-        name: "Мәдина",
-        role: "Изилдөөчү",
+        name: "Элизар",
+        role: "Зерттеуші",
         color: "#7c3aed",
         x: 640,
         y: 255,
         targetX: 640,
         targetY: 255,
-        zone: "Китепкана"
+        zone: "Кітапхана"
       },
       {
         id: "a3",
-        name: "Санжар",
+        name: "Виктор",
         role: "Коуч",
         color: "#ea580c",
         x: 640,
         y: 430,
         targetX: 640,
         targetY: 430,
-        zone: "Кофе аймагы"
+        zone: "Кофе аймағы"
       }
     ];
 
@@ -261,7 +268,7 @@
       input.value = "";
 
       const agent = agents.find((a) => a.id === selectedAgentId) || agents[0];
-      appendMessage(`${text}`, "user");
+      appendMessage(text, "user");
 
       try {
         const res = await fetch("/api/chat", {
@@ -276,16 +283,16 @@
           })
         });
         const data = await res.json();
-        appendMessage(`${agent.name}: ${data.reply || "Жооп алынды."}`, "bot");
+        appendMessage(`${agent.name}: ${data.reply || "Жауап алынды."}`, "bot");
       } catch {
-        appendMessage(`${agent.name}: Байланыш убактылуу үзүлдү, кайра аракет кылыңыз.`, "bot");
+        appendMessage(`${agent.name}: Байланыс уақытша үзілді, қайта көріңіз.`, "bot");
       }
     }
 
     function drawRoom() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Полдун тору (2D текстура)
+      // Еден торы (2D текстура)
       ctx.fillStyle = "#f1f5f9";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.strokeStyle = "#e2e8f0";
@@ -297,7 +304,7 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
       }
 
-      // Аймактарды чийүү
+      // Аймақтарды сызу
       Object.entries(zones).forEach(([name, z]) => {
         ctx.fillStyle = z.color;
         ctx.strokeStyle = z.border;
@@ -312,27 +319,27 @@
         ctx.fillText(name, z.x + 14, z.y + 24);
       });
 
-      // Тактадагы жазуулар
+      // Тақтадағы жазбалар
       ctx.fillStyle = "#78350f";
       ctx.font = "13px system-ui";
       boardNotes.forEach((note, i) => {
-        ctx.fillText(note, zones["Такта"].x + 18, zones["Такта"].y + 48 + i * 20);
+        ctx.fillText(note, zones["Тақта"].x + 18, zones["Тақта"].y + 48 + i * 20);
       });
 
-      // Жумуш столдору
+      // Жұмыс үстелдері
       ctx.fillStyle = "#93c5fd";
       ctx.fillRect(75, 225, 110, 55);
       ctx.fillRect(215, 225, 110, 55);
       ctx.fillRect(355, 225, 110, 55);
 
-      // Китепкана текчелери
+      // Кітапхана сөрелері
       const bookColors = ["#ef4444", "#10b981", "#3b82f6", "#f59e0b", "#8b5cf6"];
       for (let i = 0; i < 8; i++) {
         ctx.fillStyle = bookColors[i % bookColors.length];
         ctx.fillRect(555 + i * 22, 205, 16, 36);
       }
 
-      // Кофе аймагындагы стол жана кофе чынысы
+      // Кофе аймағындағы үстел мен кофе шыныаяғы
       ctx.fillStyle = "#fdba74";
       ctx.beginPath();
       ctx.arc(640, 425, 28, 0, Math.PI * 2);
@@ -342,7 +349,7 @@
       ctx.arc(640, 425, 8, 0, Math.PI * 2);
       ctx.fill();
 
-      // 3 агентти жылдыруу жана чийүү
+      // 3 агентті қозғалту және сызу
       agents.forEach((a) => {
         a.x += (a.targetX - a.x) * 0.08;
         a.y += (a.targetY - a.y) * 0.08;
@@ -369,7 +376,7 @@
     }
 
     renderAgentChips();
-    appendMessage("Салам! Мен Айсултан. Такта, китепкана же кофе аймагы боюнча жардам бере алам.", "bot");
+    appendMessage("Сәлем! Мен Диар. Сабақ тақырыбын жазсаңыз, ҚМЖ мен презентация жоспарын дайындап беремін.", "bot");
     drawRoom();
   </script>
 </body>
