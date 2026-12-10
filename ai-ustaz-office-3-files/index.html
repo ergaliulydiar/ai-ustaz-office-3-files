@@ -1,484 +1,376 @@
- 
-     
-      <!DOCTYPE html>
-<html lang="kk">
+ <!DOCTYPE html>
+<html lang="ky">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Диардың AI Офисі</title>
+  <title>2D ИИ Офис — 3 Агент, Кофе Аймагы, Китепкана, Такта</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #070d19;
-      color: #e6edf3;
-      font-family: Arial, sans-serif;
-      padding: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .app { max-width: 1140px; margin: 0 auto; }
-    .header-bar {
-      background: #0d1526;
-      border: 1px solid #1e2d4a;
-      border-radius: 12px;
-      padding: 12px 16px;
+    header {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .title {
-      font-size: 18px;
-      font-weight: bold;
-      color: #60a5fa;
-      margin-right: auto;
-    }
-    .btn {
-      background: #132238;
-      color: #dbeafe;
-      border: 1px solid #26416b;
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12.5px;
-      transition: background 0.2s ease;
-    }
-    .btn:hover { background: #1c3252; }
-    .btn.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
-    .btn.green { background: #15803d; border-color: #22c55e; color: #fff; }
-
-    .key-row { display: none; }
-
-    .office-map {
-      position: relative;
-      width: 100%;
-      height: 500px;
-      background-color: #091120;
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-      background-size: 36px 36px;
-      border: 1px solid #1e2d4a;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-    .status-board {
-      position: absolute;
-      top: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 300px;
-      background: #0d182b;
-      border: 1px solid #243b61;
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .status-top {
-      display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
-      color: #94a3b8;
-      margin-bottom: 10px;
+      gap: 12px;
     }
-    .live { color: #34d399; font-weight: bold; }
-    .bars { display: flex; align-items: flex-end; gap: 8px; height: 72px; }
-    .bar {
-      flex: 1;
-      background: linear-gradient(180deg, #38bdf8, #1d4ed8);
-      border-radius: 5px 5px 0 0;
-    }
-
-    .shelf {
-      position: absolute;
-      top: 24px;
-      left: 36px;
-      width: 112px;
-      background: #0d182b;
-      border: 1px solid #243b61;
-      border-radius: 10px;
-      padding: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .shelf-row { display: flex; gap: 5px; }
-    .book { width: 14px; height: 20px; border-radius: 3px; }
-
-    .zone {
-      position: absolute;
-      border: 1px solid #243b61;
-      background: rgba(13, 24, 43, 0.82);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-      font-size: 12px;
-      color: #94a3b8;
-    }
-    .coffee-zone {
-      top: 24px;
-      right: 36px;
-      width: 175px;
-      height: 115px;
-    }
-    .lab-zone {
-      bottom: 22px;
-      right: 36px;
-      width: 245px;
-      height: 135px;
-      border-color: #0f766e;
-      color: #2dd4bf;
-    }
-
-    .desk {
-      position: absolute;
-      width: 148px;
-      height: 82px;
-      background: #0d182b;
-      border: 1px solid #243b61;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-size: 11.5px;
-      color: #94a3b8;
-    }
-    .monitor {
-      width: 42px;
-      height: 26px;
-      border: 2px solid #38bdf8;
-      border-radius: 4px;
-      background: #060b14;
-    }
-    .desk-diar { top: 205px; left: 210px; }
-    .desk-viktor { top: 205px; left: 480px; }
-    .desk-igor { top: 345px; left: 345px; }
-
-    .char {
-      position: absolute;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    header h1 { font-size: 18px; font-weight: 700; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      transition: top 0.55s ease, left 0.55s ease;
-      z-index: 5;
     }
-    .bubble {
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 10.5px;
-      font-weight: bold;
-      padding: 4px 9px;
-      border-radius: 12px;
-      margin-bottom: 5px;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-    }
-    .head {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      border: 2px solid #fff;
-    }
-    .name-tag {
-      margin-top: 3px;
-      background: #0f172a;
-      border: 1px solid #334155;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: bold;
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
+    button:hover { background: #1d4ed8; }
+    button.secondary { background: #334155; }
+    button.secondary:hover { background: #475569; }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 16px;
       padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 620px;
-      background: #0d1526;
-      border: 1px solid #26416b;
-      border-radius: 14px;
-      padding: 20px;
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .close-btn {
-      background: transparent;
-      color: #94a3b8;
-      border: none;
-      font-size: 20px;
-      cursor: pointer;
-    }
-    .chat-box {
-      height: 300px;
-      overflow-y: auto;
-      background: #070d19;
-      border: 1px solid #1e2d4a;
-      border-radius: 10px;
+    .canvas-wrap {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
       padding: 12px;
-      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    canvas {
+      width: 100%;
+      max-width: 920px;
+      height: auto;
+      border-radius: 8px;
+      background: #f8fafc;
+      display: block;
+    }
+    aside {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .msg {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 14px;
-      line-height: 1.45;
-      white-space: pre-wrap;
+    .panel-title { font-size: 14px; font-weight: 700; color: #93c5fd; }
+    .agent-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .agent-chip {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12px;
+      cursor: pointer;
     }
-    .msg.user { background: #1d4ed8; color: #fff; align-self: flex-end; max-width: 85%; }
-    .msg.ai { background: #132238; color: #e2e8f0; align-self: flex-start; max-width: 95%; }
-    .input-row { display: flex; gap: 8px; }
-    .input-row input {
+    .agent-chip.active {
+      border-color: #38bdf8;
+      background: #172554;
+    }
+    .chat-box {
       flex: 1;
-      background: #070d19;
-      color: #fff;
-      border: 1px solid #26416b;
+      min-height: 220px;
+      max-height: 360px;
+      overflow-y: auto;
+      background: #0f172a;
+      border: 1px solid #334155;
       border-radius: 8px;
       padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .msg { padding: 8px 10px; border-radius: 8px; line-height: 1.4; }
+    .msg.user { background: #1d4ed8; align-self: flex-end; max-width: 88%; }
+    .msg.bot { background: #1e293b; border: 1px solid #334155; align-self: flex-start; max-width: 92%; }
+    .input-row { display: flex; gap: 8px; }
+    input {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #475569;
+      color: #fff;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 13px;
     }
   </style>
-</head>  
+</head>
 <body>
-  <div class="app">
-    <div class="header-bar">
-      <div class="title">Диардың AI Офисі</div>
-      <button class="btn active" onclick="setMode('work', this)">💻 Жұмыс</button>
-      <button class="btn" onclick="setMode('coffee', this)">☕ Кофе аймаққа</button>
-      <button class="btn" onclick="setMode('lab', this)">🔬 Зертханалық жұмыс</button>
-      <button class="btn" onclick="setMode('rest', this)">🚗 Демалу</button>
-      <button class="btn green" id="autoBtn" onclick="toggleAuto()">✨ Авто-қозғалыс: Қосулы</button>
+  <header>
+    <h1>2D ИИ Офис — 3 Агент</h1>
+    <div class="controls">
+      <button onclick="sendAgentsTo('Жумуш столу')">Жумушка жөнөтүү</button>
+      <button class="secondary" onclick="sendAgentsTo('Кофе аймагы')">Кофе тыныгуусу</button>
+      <button class="secondary" onclick="sendAgentsTo('Китепкана')">Китепканага</button>
+      <button class="secondary" onclick="sendAgentsTo('Такта')">Такта алдына</button>
+    </div>
+  </header><main>
+    <div class="canvas-wrap">
+      <canvas id="officeCanvas" width="920" height="540"></canvas>
     </div>
 
-    <div class="key-row">
-      <label for="apiKeyInput" style="font-size:13px; color:#94a3b8;">Gemini API Key:</label>
-      <input id="apiKeyInput" type="password" placeholder="AIza... кілтін енгізіңіз (немесе Vercel-дегі GEMINI_API_KEY қолданылады)" />
-    </div>
+    <aside>
+      <div>
+        <div class="panel-title">Агентти тандаңыз</div>
+        <div class="agent-list" id="agentList"></div>
+      </div>
 
-    <div class="office-map" id="map">
-      <div class="shelf">
-        <div class="shelf-row">
-          <div class="book" style="background:#38bdf8"></div>
-          <div class="book" style="background:#f472b6"></div>
-          <div class="book" style="background:#c084fc"></div>
-          <div class="book" style="background:#34d399"></div>
-        </div>
-        <div class="shelf-row">
-          <div class="book" style="background:#facc15"></div>
-          <div class="book" style="background:#fb923c"></div>
-          <div class="book" style="background:#60a5fa"></div>
+      <div>
+        <div class="panel-title">Тактага жазуу кошуу</div>
+        <div class="input-row" style="margin-top: 6px;">
+          <input id="boardInput" type="text" placeholder="Мисалы: Жаңы сабак планы" />
+          <button onclick="addBoardNote()">Кошуу</button>
         </div>
       </div>
 
-      <div class="status-board">
-        <div class="status-top">
-          <span>ЖОБАЛАР СТАТУСЫ</span>
-          <span class="live">● LIVE</span>
-        </div>
-        <div class="bars">
-          <div class="bar" style="height:40%"></div>
-          <div class="bar" style="height:62%"></div>
-          <div class="bar" style="height:48%"></div>
-          <div class="bar" style="height:82%"></div>
-          <div class="bar" style="height:65%"></div>
+      <div style="display:flex; flex-direction:column; flex:1; gap:6px;">
+        <div class="panel-title">Агент менен сүйлөшүү</div>
+        <div class="chat-box" id="chatBox"></div>
+        <div class="input-row">
+          <input id="chatInput" type="text" placeholder="Агентке суроо жазыңыз..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button onclick="sendChat()">Жөнөтүү</button>
         </div>
       </div>
+    </aside>
+  </main>
 
-      <div class="zone coffee-zone">☕ Кофе аймағы</div>
+  <script>
+    const canvas = document.getElementById("officeCanvas");
+    const ctx = canvas.getContext("2d");
 
-      <div class="desk desk-diar"><div class="monitor"></div>Диардың үстелі</div>
-      <div class="desk desk-viktor"><div class="monitor"></div>Виктордың үстелі</div>
-      <div class="desk desk-igor"><div class="monitor"></div>Игорьдың үстелі</div>
-
-      <div class="zone lab-zone">ЗЕРТХАНАЛЫҚ АЙМАҚ</div>
-
-      <div class="char" id="char-diar" style="top:235px; left:248px;" onclick="openChat('Диар', 'Бас үйлестіруші')">
-        <div class="bubble" id="b-diar">💻 Жұмыс үстелінде отырмын</div>
-        <div class="head" style="background:#0284c7;">🤖</div>
-        <div class="name-tag">Диар</div>
-      </div>
-
-      <div class="char" id="char-viktor" style="top:235px; left:518px;" onclick="openChat('Виктор', 'Әдіскер және дизайн маманы')">
-        <div class="bubble" id="b-viktor">📝 Материал дайындап жатырмын</div>
-        <div class="head" style="background:#7c3aed;">🧠</div>
-        <div class="name-tag">Виктор</div>
-      </div>
-
-      <div class="char" id="char-igor" style="top:375px; left:383px;" onclick="openChat('Игорь', 'Зертхана және техника маманы')">
-        <div class="bubble" id="b-igor">⚙️ Жүйені тексеремін</div>
-        <div class="head" style="background:#059669;">⚙️</div>
-        <div class="name-tag">Игорь</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="modal">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <div id="modalRole" style="font-size:11px; color:#60a5fa; font-weight:bold;"></div>
-          <h3 id="modalTitle" style="font-size:20px;"></h3>
-        </div>
-        <button class="close-btn" onclick="closeChat()">✕</button>
-      </div>
-      <div class="chat-box" id="chatBox"></div>
-      <div class="input-row">
-        <input id="promptInput" type="text" placeholder="Тапсырма немесе сұрақ жазыңыз (мысалы: 7-сынып физикаға толық ҚМЖ жаз)..." onkeydown="if(event.key==='Enter') sendPrompt()" />
-        <button class="btn green" onclick="sendPrompt()">Жіберу</button>
-      </div>
-    </div>
-  </div><script>
-    let autoMove = true;
-    let currentAgent = { name: 'Диар', role: 'Бас үйлестіруші' };
-
-    const positions = {
-      work: {
-        diar: { top: '235px', left: '248px', text: '💻 Жұмыс үстелінде отырмын' },
-        viktor: { top: '235px', left: '518px', text: '📝 Материал дайындап жатырмын' },
-        igor: { top: '375px', left: '383px', text: '⚙️ Жүйені тексеремін' }
-      },
-      coffee: {
-        diar: { top: '62px', left: '845px', text: '☕ Бір шыны кофе ішіп алайын' },
-        viktor: { top: '62px', left: '745px', text: '☕ Үзіліс жасайық' },
-        igor: { top: '92px', left: '795px', text: '🥐 Кофе ішіп демалайын' }
-      },
-      lab: {
-        diar: { top: '355px', left: '745px', text: '🔬 Зертхана нәтижесін қарайын' },
-        viktor: { top: '365px', left: '825px', text: '📐 Формулаларды салыстырайын' },
-        igor: { top: '390px', left: '895px', text: '🧪 Жаңа үлгі сынайын' }
-      },
-      rest: {
-        diar: { top: '145px', left: '475px', text: '✨ Азғантай тынығайын' },
-        viktor: { top: '145px', left: '165px', text: '📚 Кітап қарап отырмын' },
-        igor: { top: '410px', left: '125px', text: '🌿 Тынығып алайын' }
-      }
+    const zones = {
+      "Такта": { x: 240, y: 24, w: 440, h: 110, color: "#fef3c7", border: "#d97706" },
+      "Жумуш столу": { x: 30, y: 170, w: 470, h: 340, color: "#e0f2fe", border: "#0284c7" },
+      "Китепкана": { x: 530, y: 170, w: 360, h: 165, color: "#ede9fe", border: "#7c3aed" },
+      "Кофе аймагы": { x: 530, y: 355, w: 360, h: 155, color: "#ffedd5", border: "#ea580c" }
     };
 
-    function setMode(mode, btn) {
-      document.querySelectorAll('.header-bar .btn').forEach(b => {
-        if (!b.id) b.classList.remove('active');
+    const boardNotes = [
+      "1. 2D офис картасы даяр",
+      "2. 3 агент: Усулчу, Изилдөөчү, Коуч",
+      "3. Кофе тыныгуусу жана китепкана"
+    ];
+
+    const agents = [
+      {
+        id: "a1",
+        name: "Айсултан",
+        role: "Усулчу",
+        color: "#2563eb",
+        x: 130,
+        y: 260,
+        targetX: 130,
+        targetY: 260,
+        zone: "Жумуш столу"
+      },
+      {
+        id: "a2",
+        name: "Мәдина",
+        role: "Изилдөөчү",
+        color: "#7c3aed",
+        x: 640,
+        y: 255,
+        targetX: 640,
+        targetY: 255,
+        zone: "Китепкана"
+      },
+      {
+        id: "a3",
+        name: "Санжар",
+        role: "Коуч",
+        color: "#ea580c",
+        x: 640,
+        y: 430,
+        targetX: 640,
+        targetY: 430,
+        zone: "Кофе аймагы"
+      }
+    ];
+
+    let selectedAgentId = agents[0].id;function renderAgentChips() {
+      const wrap = document.getElementById("agentList");
+      wrap.innerHTML = "";
+      agents.forEach((a) => {
+        const div = document.createElement("div");
+        div.className = "agent-chip" + (a.id === selectedAgentId ? " active" : "");
+        div.innerHTML = `<strong>${a.name}</strong><br><span style="color:#94a3b8">${a.role}</span>`;
+        div.onclick = () => {
+          selectedAgentId = a.id;
+          renderAgentChips();
+        };
+        wrap.appendChild(div);
       });
-      if (btn) btn.classList.add('active');
-      applyPositions(mode);
     }
 
-    function applyPositions(mode) {
-      const p = positions[mode] || positions.work;
-      ['diar', 'viktor', 'igor'].forEach(who => {
-        const el = document.getElementById('char-' + who);
-        const b = document.getElementById('b-' + who);
-        el.style.top = p[who].top;
-        el.style.left = p[who].left;
-        b.textContent = p[who].text;
+    function appendMessage(text, sender = "bot") {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.className = "msg " + sender;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendAgentsTo(zoneName) {
+      const z = zones[zoneName];
+      if (!z) return;
+      agents.forEach((a, idx) => {
+        a.zone = zoneName;
+        a.targetX = z.x + 80 + idx * 95;
+        a.targetY = z.y + z.h - 45;
       });
     }
 
-    function toggleAuto() {
-      autoMove = !autoMove;
-      const btn = document.getElementById('autoBtn');
-      btn.textContent = autoMove ? '✨ Авто-қозғалыс: Қосулы' : '⏸ Авто-қозғалыс: Өшірулі';
+    function addBoardNote() {
+      const input = document.getElementById("boardInput");
+      const val = input.value.trim();
+      if (!val) return;
+      boardNotes.push(`${boardNotes.length + 1}. ${val}`);
+      if (boardNotes.length > 4) boardNotes.shift();
+      input.value = "";
     }
 
-    const modesList = ['work', 'coffee', 'lab', 'rest'];
-    let idx = 0;
-    setInterval(() => {
-      if (!autoMove) return;
-      idx = (idx + 1) % modesList.length;
-      applyPositions(modesList[idx]);
-    }, 5000);
-
-    function openChat(name, role) {
-      currentAgent = { name, role };
-      document.getElementById('modalRole').textContent = role.toUpperCase();
-      document.getElementById('modalTitle').textContent = name;
-      const box = document.getElementById('chatBox');
-      box.innerHTML = `<div class="msg ai">Сәлем! Мен <b>${name}</b> (${role}). Қандай тапсырма орындайын? Тек жоспар емес, нақты толық нәтиже жазып беремін.</div>`;
-      document.getElementById('modal').classList.add('open');
-      document.getElementById('promptInput').focus();
-    }
-
-    function closeChat() {
-      document.getElementById('modal').classList.remove('open');
-    }
-
-    async function sendPrompt() {
-      const input = document.getElementById('promptInput');
+    async function sendChat() {
+      const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text) return;
+      input.value = "";
 
-      const box = document.getElementById('chatBox');
-      box.innerHTML += `<div class="msg user">${escapeHtml(text)}</div>`;
-      input.value = '';
-
-      const loadingId = 'loading-' + Date.now();
-      box.innerHTML += `<div class="msg ai" id="${loadingId}">⏳ Жауап дайындалуда...</div>`;
-      box.scrollTop = box.scrollHeight;
-
-      const directKey = document.getElementById('apiKeyInput').value.trim();
+      const agent = agents.find((a) => a.id === selectedAgentId) || agents[0];
+      appendMessage(`${text}`, "user");
 
       try {
-        let replyText = '';
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            agentName: agent.name,
+            agentRole: agent.role,
+            zone: agent.zone,
+            boardNotes
+          })
+        });
+        const data = await res.json();
+        appendMessage(`${agent.name}: ${data.reply || "Жооп алынды."}`, "bot");
+      } catch {
+        appendMessage(`${agent.name}: Байланыш убактылуу үзүлдү, кайра аракет кылыңыз.`, "bot");
+      }
+    }
 
-        if (directKey) {
-          const fullPrompt = `Сен "${currentAgent.name}" (${currentAgent.role}) рөліндегі AI көмекшісің. Қазақ тілінде жауап бер. Пайдаланушының сұрауын қысқаша жоспармен шектемей, толық әрі дайын күйде орындап бер. Сұрау: ${text}`;
-          const res = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(directKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: fullPrompt }] }]
-              })
-            }
-          );
-          const data = await res.json();
-          if (data.error) throw new Error(data.error.message);
-          replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Жауап бос болды.';
-        } else {
-          const res = await fetch('/api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: text, role: `${currentAgent.name} — ${currentAgent.role}` })
-          });
-          const data = await res.json();
-          if (!res.ok || data.error) throw new Error(data.error || 'Сервер қатесі');
-          replyText = data.reply || 'Жауап алынбады.';
-        }
+    function drawRoom() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        document.getElementById(loadingId).innerHTML = formatReply(replyText);
-      } catch (err) {
-        document.getElementById(loadingId).textContent = '❌ Қате: ' + err.message;
+      // Полдун тору (2D текстура)
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < canvas.width; x += 30) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 0; y < canvas.height; y += 30) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
       }
 
-      box.scrollTop = box.scrollHeight;
+      // Аймактарды чийүү
+      Object.entries(zones).forEach(([name, z]) => {
+        ctx.fillStyle = z.color;
+        ctx.strokeStyle = z.border;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(z.x, z.y, z.w, z.h, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 14px system-ui";
+        ctx.fillText(name, z.x + 14, z.y + 24);
+      });
+
+      // Тактадагы жазуулар
+      ctx.fillStyle = "#78350f";
+      ctx.font = "13px system-ui";
+      boardNotes.forEach((note, i) => {
+        ctx.fillText(note, zones["Такта"].x + 18, zones["Такта"].y + 48 + i * 20);
+      });
+
+      // Жумуш столдору
+      ctx.fillStyle = "#93c5fd";
+      ctx.fillRect(75, 225, 110, 55);
+      ctx.fillRect(215, 225, 110, 55);
+      ctx.fillRect(355, 225, 110, 55);
+
+      // Китепкана текчелери
+      const bookColors = ["#ef4444", "#10b981", "#3b82f6", "#f59e0b", "#8b5cf6"];
+      for (let i = 0; i < 8; i++) {
+        ctx.fillStyle = bookColors[i % bookColors.length];
+        ctx.fillRect(555 + i * 22, 205, 16, 36);
+      }
+
+      // Кофе аймагындагы стол жана кофе чынысы
+      ctx.fillStyle = "#fdba74";
+      ctx.beginPath();
+      ctx.arc(640, 425, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#7c2d12";
+      ctx.beginPath();
+      ctx.arc(640, 425, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3 агентти жылдыруу жана чийүү
+      agents.forEach((a) => {
+        a.x += (a.targetX - a.x) * 0.08;
+        a.y += (a.targetY - a.y) * 0.08;
+
+        ctx.fillStyle = a.color;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (a.id === selectedAgentId) {
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 12px system-ui";
+        ctx.textAlign = "center";
+        ctx.fillText(a.name, a.x, a.y + 32);
+        ctx.textAlign = "left";
+      });
+
+      requestAnimationFrame(drawRoom);
     }
 
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function formatReply(str) {
-      return escapeHtml(str).replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
-    }
+    renderAgentChips();
+    appendMessage("Салам! Мен Айсултан. Такта, китепкана же кофе аймагы боюнча жардам бере алам.", "bot");
+    drawRoom();
   </script>
 </body>
 </html>
