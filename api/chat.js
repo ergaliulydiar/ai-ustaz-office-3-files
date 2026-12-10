@@ -1,64 +1,80 @@
   export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Тек POST сұранысы қабылданады' });
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed. Use POST." });
   }
-
-  const { prompt, role } = req.body || {};
-
-  if (!prompt || typeof prompt !== 'string') {
-    return res.status(400).json({ error: 'Сұрау мәтіні (prompt) бос болмауы керек' });
-  }
-
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return res.status(500).json({ error: 'Vercel-де GEMINI_API_KEY орнатылмаған' });
-  }
-
-  const systemRole = role || 'AI көмекші';
-  const fullText = `Сен — "${systemRole}" рөліндегі тапсырманы ӨЗІ ТІКЕЛЕЙ ОРЫНДАП БЕРЕТІН нақты ИИ-агентсің.
-
-НЕГІЗГІ ТАЛАПТАР:
-1. Ешқашан құр жоспар немесе «1-бөлім, 2-бөлім» деп бөлімдер тізімін ғана жазба. Пайдаланушының тапсырмасын толық орындап, дайын нәтижені (толық дайын ҚМЖ, дайын дизайн/макет сипаттамасы мен түстері, дайын мәтін немесе нақты қадамдар) бірден шығар.
-2. Егер сұраныс тым қысқа немесе жалпы болса (мысалы, «жұмыс жаса»), жалпылама жоспар құрмай, бірден толық дайын үлгі-нәтиже беріп, соңында қандай нақты тақырыпқа қайта жасап берейін деп сұра.
-3. «ҚМЖ жасау» сұранысына — сабақ мақсаты, уақыт кестесі (кезеңдерімен), мұғалім мен оқушы әрекеті, тапсырмалар мен бағалау дескрипторлары толық жазылған ДАЙЫН ҚМЖ бер.
-4. «Дизайн және сызба әзірлеу» сұранысына — нақты түс кодтары (HEX), блоктардың орналасу реті, экрандағы дайын мәтіндер және құрылымдық сызба/макетті толық сипаттап бер.
-5. «Техникалық жоспар құру» сұранысына — нақты орындалатын қадамдар, кіріс/шығыс деректері, құралдар және соңғы нәтиже жазылған ДАЙЫН құжат бер.
-6. Жауапты әрдайым таза, түсінікті қазақ тілінде жаз.
-
-Пайдаланушы тапсырмасы: ${prompt}`;
 
   try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [{ text: fullText }]
-            }
-          ]
-        })
-      }
-    );
+    const {
+      message = "",
+      agentName = "Айсұлтан",
+      agentRole = "Әдіскер",
+      zone = "Тақта",
+      boardNotes = []
+    } = req.body || {};
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      return res.status(response.status).json({
-        error: data.error?.message || 'Gemini API қатесі'
-      });
+    const cleanMessage = String(message).trim();
+    if (!cleanMessage) {
+      return res.status(400).json({ error: "Хабарлама бос болмауы керек." });
     }
 
-    const reply =
-      data.candidates?.[0]?.content?.parts?.[0]?.text ||
-      'Жауап алу мүмкін болмады.';
+    const geminiKey = process.env.GEMINI_API_KEY;
+    const systemPrompt = [
+      `Сен 2D ИИ кеңседе жұмыс істейтін агентсің. Атың: ${agentName}, рөлің: ${agentRole}.`,
+      `Қазіргі аймағың: ${zone}. Кеңседе 3 агент, кофе ішетін демалыс аймағы, кітапхана және тақта бар.`,
+      `Тақтадағы соңғы жазбалар: ${boardNotes.length ? boardNotes.join(" | ") : "әзірге бос"}.`,
+      `Жауапты нақты, пайдалы әрі қысқа етіп қазақ тілінде бер.`
+    ].join(" ");
 
-    return res.status(200).json({ reply });
-  } catch (error) {
+    if (geminiKey) {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [{ text: `${systemPrompt}\n\nҚолданушы сұрағы: ${cleanMessage}` }]
+              }
+            ]
+          })
+        }
+      );
+
+      if (response.ok) {
+        const data = await response.json();
+        const replyText =
+          data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() ||
+          `${agentName} (${zone}): "${cleanMessage}" бойынша жұмысқа кірістім.`;
+
+        return res.status(200).json({
+          reply: replyText,
+          agentName,
+          zone,
+          mode: "gemini"
+        });
+      }
+    }
+
+    const fallbackReplies = {
+      "Айсұлтан": `Тақтаға "${cleanMessage}" тақырыбын бекіттім. Сабақ жоспары мен негізгі қадамдарды бөліп шығайық.`,
+      "Мәдина": `Кітапханадағы дереккөздерді қарап шықтым: "${cleanMessage}" бойынша 3 негізгі тезис пен мысал дайындауға болады.`,
+      "Санжар": `Кофе аймағында қысқа үзіліс жасап, "${cleanMessage}" идеясын практикалық тапсырмаға айналдырдық.`
+    };
+
+    return res.status(200).json({
+      reply:
+        fallbackReplies[agentName] ||
+        `${agentName} (${zone}): "${cleanMessage}" мәселесін қабылдадым.`,
+      agentName,
+      zone,
+      mode: "fallback"
+    });
+  } catch (err) {
     return res.status(500).json({
-      error: 'Сервер қатесі: ' + error.message
+      error: "Серверде қате шықты",
+      details: err?.message || "Unknown error"
     });
   }
 }
