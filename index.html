@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="kk">
 <head>
   <meta charset="UTF-8" />
@@ -210,7 +210,7 @@
     .cabinet-stage {
       position: relative;
       width: 100%;
-      height: 500px;
+      height: 540px;
       background:
         linear-gradient(to right, rgba(59,130,246,0.08) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(59,130,246,0.08) 1px, transparent 1px),
@@ -224,7 +224,7 @@
       position: absolute;
       border-radius: 12px;
       border: 1px solid rgba(96, 165, 250, 0.35);
-      background: rgba(15, 29, 58, 0.85);
+      background: rgba(15, 29, 58, 0.9);
       color: #cbd5e1;
       font-size: 11px;
       display: flex;
@@ -234,44 +234,134 @@
       text-align: center;
       padding: 8px;
       user-select: none;
+      z-index: 2;
     }
     .prop-board {
-      top: 20px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: 280px;
-      height: 62px;
+      width: 260px;
+      height: 54px;
       border-color: #38bdf8;
-      background: rgba(12, 33, 66, 0.92);
+      background: rgba(12, 33, 66, 0.95);
     }
     .prop-shelf {
-      top: 20px;
-      right: 22px;
-      width: 185px;
-      height: 68px;
+      top: 16px;
+      right: 18px;
+      width: 175px;
+      height: 60px;
     }
     .shelf-bars {
       display: flex;
       gap: 3px;
-      margin-top: 6px;
+      margin-top: 5px;
     }
     .shelf-bars span {
       width: 7px;
-      height: 18px;
+      height: 16px;
       border-radius: 2px;
     }
-    .prop-coffee {
-      bottom: 20px;
-      left: 22px;
-      width: 155px;
-      height: 70px;
-      border-style: dashed;
-    }
-    .prop-studio {
-      bottom: 20px;
-      right: 22px;
-      width: 185px;
+
+    /* 2D Workstations (Desk + Chair + PC Monitor) */
+    .workstation-2d {
+      position: absolute;
+      width: 124px;
       height: 76px;
+      border-radius: 12px;
+      background: rgba(19, 35, 68, 0.92);
+      border: 1px solid #35588e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      z-index: 3;
+      user-select: none;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .pc-screen {
+      width: 34px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      border: 2px solid #94a3b8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+    }
+    .pc-stand {
+      width: 10px;
+      height: 4px;
+      background: #94a3b8;
+      border-radius: 2px;
+      margin-top: -3px;
+    }
+    .desk-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #cbd5e1;
+      letter-spacing: 0.3px;
+    }
+
+    /* 2D Coffee Zone with Coffee Machine */
+    .prop-coffee {
+      bottom: 16px;
+      left: 18px;
+      width: 182px;
+      height: 86px;
+      border-color: #f59e0b;
+      background: rgba(34, 24, 12, 0.92);
+      flex-direction: row;
+      gap: 10px;
+      padding: 8px 12px;
+    }
+    .coffee-machine-2d {
+      width: 34px;
+      height: 46px;
+      border-radius: 8px 8px 4px 4px;
+      background: linear-gradient(180deg, #334155, #1e293b);
+      border: 1.5px solid #fbbf24;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .cm-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    .cm-cup {
+      width: 12px;
+      height: 10px;
+      border-radius: 2px;
+      background: #f8fafc;
+      border-bottom: 2px solid #d97706;
+    }
+
+    /* 2D Design Studio Zone */
+    .prop-studio {
+      bottom: 16px;
+      right: 18px;
+      width: 196px;
+      height: 86px;
+      border-color: #c084fc;
+      background: rgba(30, 18, 48, 0.92);
+      flex-direction: row;
+      gap: 10px;
+      padding: 8px 12px;
+    }
+    .studio-easel-2d {
+      width: 38px;
+      height: 46px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border: 1.5px solid #e9d5ff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
     }
 
     .agent-sprite {
@@ -283,30 +373,29 @@
       align-items: center;
       cursor: pointer;
       z-index: 10;
-      transition: filter 0.2s;
     }
     .agent-sprite:hover .sprite-body {
       transform: scale(1.08);
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
     }
     .sprite-body {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       color: #fff;
-      border: 2px solid rgba(255,255,255,0.65);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+      border: 2px solid rgba(255,255,255,0.75);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
       transition: transform 0.15s, box-shadow 0.15s;
     }
     .sprite-name {
-      margin-top: 5px;
+      margin-top: 4px;
       padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(10, 19, 38, 0.92);
+      background: rgba(10, 19, 38, 0.94);
       border: 1px solid #35568c;
       font-size: 11px;
       font-weight: 700;
@@ -317,7 +406,7 @@
       font-size: 10px;
       color: #93c5fd;
       text-align: center;
-      margin-top: 2px;
+      margin-top: 1px;
       text-shadow: 0 1px 4px #000;
     }
 
@@ -474,7 +563,7 @@
     @media (max-width: 860px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; }
-      .cabinet-stage { height: 640px; }
+      .cabinet-stage { height: 740px; }
       .slide-card, .slideshow-stage { grid-template-columns: 1fr; }
     }
   </style>
@@ -565,10 +654,10 @@
       <div class="hero">
         <div>
           <h1>Интерактивті 2D ИИ Офисі</h1>
-          <p>Агенттер кабинет ішінде еркін әрі бір-біріне соқтығыспай қозғалады. Кез келген агентті басып, толық мәліметін көріңіз.</p>
+          <p>Әр агенттің өз үстелі мен компьютері бар. Кофе машинасы мен дизайн студиясына барып қайтады, бірақ бір-біріне соқтығыспайды.</p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn" onclick="returnAgentsHome()">🏠 Өз орындарына жинау</button>
+          <button class="btn" onclick="returnAgentsHome()">🖥️ Үстелдеріне қайтару</button>
           <button class="btn btn-primary" onclick="openTabByName('tasks')">+ Тапсырма жіберу</button>
         </div>
       </div>
@@ -592,16 +681,53 @@
           </div>
         </div>
 
+        <!-- 4 Workstations with PC -->
+        <div class="workstation-2d" id="desk-diar" style="left:22%;top:35%;transform:translate(-50%,-50%);">
+          <div class="pc-screen"></div>
+          <div class="pc-stand"></div>
+          <div class="desk-label">ДИАР • ПК</div>
+        </div>
+
+        <div class="workstation-2d" id="desk-abdullah" style="left:78%;top:35%;transform:translate(-50%,-50%);">
+          <div class="pc-screen" style="background:linear-gradient(135deg,#10b981,#0d9488);"></div>
+          <div class="pc-stand"></div>
+          <div class="desk-label">АБДУЛЛАХ • ПК</div>
+        </div>
+
+        <div class="workstation-2d" id="desk-doc" style="left:32%;top:64%;transform:translate(-50%,-50%);">
+          <div class="pc-screen" style="background:linear-gradient(135deg,#f59e0b,#ea580c);"></div>
+          <div class="pc-stand"></div>
+          <div class="desk-label">ВИКТОР • ПК</div>
+        </div>
+
+        <div class="workstation-2d" id="desk-media" style="left:68%;top:64%;transform:translate(-50%,-50%);">
+          <div class="pc-screen" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);"></div>
+          <div class="pc-stand"></div>
+          <div class="desk-label">ЖАНДОС • ПК</div>
+        </div>
+
+        <!-- 2D Coffee Zone + Coffee Machine -->
         <div class="room-prop prop-coffee">
-          <strong style="color:#fcd34d;">☕ КОФЕ-АЙМАҚ</strong>
-          <span>Дем алу нүктесі</span>
+          <div class="coffee-machine-2d">
+            <div class="cm-led"></div>
+            <div class="cm-cup"></div>
+          </div>
+          <div style="text-align:left;">
+            <strong style="color:#fcd34d;font-size:11px;">КОФЕ-АЙМАҚ</strong>
+            <div style="font-size:10px;color:#fde68a;">Кофе машинасы</div>
+          </div>
         </div>
 
+        <!-- 2D Design & Studio Zone -->
         <div class="room-prop prop-studio">
-          <strong style="color:#c084fc;">🎨 ДИЗАЙН &amp; СТУДИЯ</strong>
-          <span>.pptx &amp; .html аймағы</span>
+          <div class="studio-easel-2d">🎨</div>
+          <div style="text-align:left;">
+            <strong style="color:#e9d5ff;font-size:11px;">ДИЗАЙН СТУДИЯ</strong>
+            <div style="font-size:10px;color:#d8b4fe;">2D .pptx &amp; .html</div>
+          </div>
         </div>
 
+        <!-- Agent Sprites -->
         <div class="agent-sprite" id="sprite-diar" onclick="selectAgentDetails('diar')">
           <div class="sprite-body" style="background:linear-gradient(135deg,#2563eb,#7c3aed);">Д</div>
           <div class="sprite-name">Диар</div>
@@ -637,7 +763,7 @@
         </div>
         <div style="text-align:right;">
           <span class="badge" id="detail-status">Күйі: Дайын</span>
-          <div id="detail-activity" style="font-size:12px;color:#cbd5e1;margin-top:6px;">Кабинетте жүр</div>
+          <div id="detail-activity" style="font-size:12px;color:#cbd5e1;margin-top:6px;">Өз үстелінде</div>
         </div>
       </div>
     </section>
@@ -770,68 +896,68 @@
     let currentSlideIdx = 0;
     let movementEnabled = true;
     let selectedAgentKey = "diar";
-    let historyItems = JSON.parse(localStorage.getItem("ai_office_4_v5_history") || "[]");
+    let historyItems = JSON.parse(localStorage.getItem("ai_office_4_v6_history") || "[]");
 
     const AGENTS_META = {
       diar: {
         name: "Диар — Офис басшысы",
         role: "Үйлестіру және басқару",
         desc: "Тапсырмаларды қабылдап, Виктор мен Жандосқа бағыттайды, Абдуллахтың тексеруінен кейін нәтижені қорытындылайды.",
-        homeX: 0.28,
-        homeY: 0.42,
+        deskRx: 0.22,
+        deskRy: 0.45,
         status: "Дайын",
-        activity: "Басқару аймағында"
+        activity: "Өз үстелінде (ПК)"
       },
       abdullah: {
         name: "Абдуллах — Тексеруші маман",
         role: "Сапа бақылау бөлімі",
         desc: "Әр дайындалған презентацияны, ҚМЖ-ны, ойынды немесе құжатты тексеріп, нақты түзету мен баға береді.",
-        homeX: 0.72,
-        homeY: 0.42,
+        deskRx: 0.78,
+        deskRy: 0.45,
         status: "Дайын",
-        activity: "Тексеру аймағында"
+        activity: "Өз үстелінде (ПК)"
       },
       doc: {
         name: "Виктор — ҚМЖ және Құжат маманы",
         role: "Әдістеме және құжаттама",
         desc: "Қысқа мерзімді сабақ жоспарларын (ҚМЖ) және ресми құжаттарды құрылымдап жазып, .doc форматына дайындайды.",
-        homeX: 0.34,
-        homeY: 0.72,
+        deskRx: 0.32,
+        deskRy: 0.74,
         status: "Дайын",
-        activity: "Әдістеме үстелінде"
+        activity: "Өз үстелінде (ПК)"
       },
       media: {
         name: "Жандос — Ақылды Презентация & Ойын маманы",
         role: "Дизайн, слайд және ойын",
         desc: "Тақырыпқа сай түстер мен көрнекі суреттерді өзі таңдап, безендірілген .pptx презентация және .html ойын жасайды.",
-        homeX: 0.66,
-        homeY: 0.72,
+        deskRx: 0.68,
+        deskRy: 0.74,
         status: "Дайын",
-        activity: "Дизайн студиясында"
+        activity: "Өз үстелінде (ПК)"
       }
     };
 
     const agentRuntime = {
-      diar: { x: 180, y: 200, vx: 0.45, vy: 0.35, targetX: 180, targetY: 200 },
-      abdullah: { x: 460, y: 200, vx: -0.4, vy: 0.3, targetX: 460, targetY: 200 },
-      doc: { x: 240, y: 340, vx: 0.38, vy: -0.32, targetX: 240, targetY: 340 },
-      media: { x: 420, y: 340, vx: -0.42, vy: -0.28, targetX: 420, targetY: 340 }
+      diar: { x: 180, y: 220, targetX: 180, targetY: 220, dwellUntil: 0 },
+      abdullah: { x: 520, y: 220, targetX: 520, targetY: 220, dwellUntil: 0 },
+      doc: { x: 250, y: 360, targetX: 250, targetY: 360, dwellUntil: 0 },
+      media: { x: 460, y: 360, targetX: 460, targetY: 360, dwellUntil: 0 }
     };
 
-    const WAYPOINTS = [
-      { label: "Орталық үстел", rx: 0.5, ry: 0.42 },
-      { label: "Кітап сөресі маңы", rx: 0.78, ry: 0.24 },
-      { label: "Интерактивті тақта алды", rx: 0.5, ry: 0.24 },
-      { label: "Кофе-аймақ", rx: 0.2, ry: 0.78 },
-      { label: "Дизайн & студия", rx: 0.78, ry: 0.76 },
-      { label: "Сол жақ жұмыс нүктесі", rx: 0.25, ry: 0.52 },
-      { label: "Оң жақ жұмыс нүктесі", rx: 0.75, ry: 0.52 }
-    ];
+    function getSpotsForAgent(key, w, h) {
+      const m = AGENTS_META[key];
+      return [
+        { label: "Өз үстелі (ПК)", x: m.deskRx * w, y: m.deskRy * h },
+        { label: "Кофе машинасы жаны", x: 0.25 * w, y: h - 108 },
+        { label: "Дизайн студиясы жаны", x: 0.75 * w, y: h - 108 },
+        { label: "Интерактивті тақта алды", x: 0.5 * w, y: 112 }
+      ];
+    }
 
     function clampToStage(x, y, w, h) {
       const padX = 56;
-      const topBound = 104;
-      const botBound = Math.max(topBound + 80, h - 102);
+      const topBound = 98;
+      const botBound = Math.max(topBound + 90, h - 104);
       return {
         x: Math.max(padX, Math.min(w - padX, x)),
         y: Math.max(topBound, Math.min(botBound, y))
@@ -843,15 +969,16 @@
       if (!stage) return;
       const rect = stage.getBoundingClientRect();
       const w = rect.width || 760;
-      const h = rect.height || 500;
+      const h = rect.height || 540;
 
       Object.keys(agentRuntime).forEach(key => {
-        const meta = AGENTS_META[key];
-        const pt = clampToStage(meta.homeX * w, meta.homeY * h, w, h);
+        const m = AGENTS_META[key];
+        const pt = clampToStage(m.deskRx * w, m.deskRy * h, w, h);
         agentRuntime[key].x = pt.x;
         agentRuntime[key].y = pt.y;
         agentRuntime[key].targetX = pt.x;
         agentRuntime[key].targetY = pt.y;
+        agentRuntime[key].dwellUntil = Date.now() + 2500;
         applySpritePosition(key, pt.x, pt.y);
       });
     }
@@ -864,39 +991,38 @@
       }
     }
 
-    function pickFreeTarget(key, w, h) {
-      const candidateWP = WAYPOINTS[Math.floor(Math.random() * WAYPOINTS.length)];
-      let tx = candidateWP.rx * w + (Math.random() * 40 - 20);
-      let ty = candidateWP.ry * h + (Math.random() * 36 - 18);
+    function chooseNextSpot(key, w, h) {
+      const spots = getSpotsForAgent(key, w, h);
+      const chosen = spots[Math.floor(Math.random() * spots.length)];
+      let tx = chosen.x + (Math.random() * 24 - 12);
+      let ty = chosen.y + (Math.random() * 18 - 9);
 
-      // Keep clear of other agents' target/current positions (min distance 115px)
       for (const otherKey of Object.keys(agentRuntime)) {
         if (otherKey === key) continue;
         const o = agentRuntime[otherKey];
-        const distCurr = Math.hypot(tx - o.x, ty - o.y);
-        const distTarg = Math.hypot(tx - o.targetX, ty - o.targetY);
-        if (distCurr < 115 || distTarg < 115) {
-          tx = Math.max(70, Math.min(w - 70, tx + (tx < w / 2 ? 95 : -95)));
-          ty = Math.max(115, Math.min(h - 115, ty + (ty < h / 2 ? 75 : -75)));
+        if (Math.hypot(tx - o.x, ty - o.y) < 110 || Math.hypot(tx - o.targetX, ty - o.targetY) < 110) {
+          tx = Math.max(70, Math.min(w - 70, tx + (tx < w / 2 ? 85 : -85)));
         }
       }
 
       const clamped = clampToStage(tx, ty, w, h);
       agentRuntime[key].targetX = clamped.x;
       agentRuntime[key].targetY = clamped.y;
-      AGENTS_META[key].activity = `${candidateWP.label} бағытында`;
+      AGENTS_META[key].activity = chosen.label;
       if (selectedAgentKey === key) updateAgentDetailPanel(key);
     }
 
     function stepAgents() {
       const stage = document.getElementById("cabinet-stage");
       const tabVisible = document.getElementById("tab-office2d")?.classList.contains("active");
+      const now = Date.now();
+
       if (stage && tabVisible && movementEnabled) {
         const rect = stage.getBoundingClientRect();
         const w = rect.width || 760;
-        const h = rect.height || 500;
+        const h = rect.height || 540;
         const keys = Object.keys(agentRuntime);
-        const minSep = 98; // Strict separation so no agent overlaps another's spot
+        const minSep = 96;
 
         for (const key of keys) {
           const st = agentRuntime[key];
@@ -904,15 +1030,19 @@
           const dy = st.targetY - st.y;
           const dist = Math.hypot(dx, dy);
 
-          if (dist < 10) {
-            pickFreeTarget(key, w, h);
+          if (dist < 8) {
+            if (!st.dwellUntil) {
+              st.dwellUntil = now + 2200 + Math.random() * 1800;
+            } else if (now >= st.dwellUntil) {
+              st.dwellUntil = 0;
+              chooseNextSpot(key, w, h);
+            }
           } else {
-            const speed = 0.85;
+            const speed = 0.78;
             st.x += (dx / dist) * speed;
             st.y += (dy / dist) * speed;
           }
 
-          // Repulsion force so agents never step onto another agent's spot
           for (const otherKey of keys) {
             if (otherKey === key) continue;
             const o = agentRuntime[otherKey];
@@ -946,7 +1076,7 @@
     function returnAgentsHome() {
       initAgentPositions();
       Object.keys(AGENTS_META).forEach(k => {
-        AGENTS_META[k].activity = "Өз жұмыс орнында";
+        AGENTS_META[k].activity = "Өз үстелінде (ПК)";
       });
       updateAgentDetailPanel(selectedAgentKey);
     }
@@ -1673,7 +1803,7 @@
       };
 
       historyItems.unshift(lastResult);
-      localStorage.setItem("ai_office_4_v5_history", JSON.stringify(historyItems.slice(0, 40)));
+      localStorage.setItem("ai_office_4_v6_history", JSON.stringify(historyItems.slice(0, 40)));
       renderStatsAndHistory();
 
       setAgentState("diar", "Дайын", "Нәтижені қабылдады");
@@ -1786,7 +1916,7 @@
 
     function clearHistory() {
       historyItems = [];
-      localStorage.removeItem("ai_office_4_v5_history");
+      localStorage.removeItem("ai_office_4_v6_history");
       renderStatsAndHistory();
     }
 
