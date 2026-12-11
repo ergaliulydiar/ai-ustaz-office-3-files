@@ -311,40 +311,48 @@
       overflow-y: auto;
     }
 
-    /* Slide Cards */
     .slides-grid {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      max-height: 460px;
+      gap: 14px;
+      max-height: 480px;
       overflow-y: auto;
     }
     .slide-card {
-      background: linear-gradient(135deg, #10203e, #0b1529);
-      border: 1px solid #2b4575;
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.14);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 14px;
+      align-items: center;
     }
     .slide-num {
       font-size: 11px;
-      color: var(--accent-2);
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.8px;
+      opacity: 0.85;
       margin-bottom: 4px;
     }
-    .slide-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #fff; }
-    .slide-bullets { padding-left: 18px; font-size: 13px; color: #e2e8f0; line-height: 1.55; }
-    .slide-visual {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.1);
-      border-radius: 8px;
-      padding: 7px 10px;
+    .slide-title { font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+    .slide-bullets { padding-left: 18px; font-size: 13px; line-height: 1.55; }
+    .slide-art-box {
+      border-radius: 12px;
+      padding: 10px;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .slide-visual-cap {
+      font-size: 11px;
+      opacity: 0.9;
     }
 
-    /* Slideshow Modal */
     .slideshow-modal {
       position: fixed;
       inset: 0;
@@ -358,15 +366,15 @@
     .slideshow-modal.open { display: flex; }
     .slideshow-stage {
       width: 100%;
-      max-width: 860px;
-      aspect-ratio: 16 / 9;
-      background: linear-gradient(135deg, #13254a, #0b1426);
-      border: 1px solid #355691;
+      max-width: 900px;
+      min-height: 440px;
       border-radius: 18px;
-      padding: 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,0.18);
     }
     .slideshow-controls {
       display: flex;
@@ -403,8 +411,7 @@
     @media (max-width: 860px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; }
-      .office-2d { grid-template-columns: 1fr; }
-      .slideshow-stage { aspect-ratio: auto; min-height: 360px; }
+      .office-2d, .slide-card, .slideshow-stage { grid-template-columns: 1fr; }
     }
   </style>
 </head><body>
@@ -547,15 +554,15 @@
           <div class="zone-top">
             <div>
               <strong>Жандос</strong>
-              <div style="font-size:12px;color:var(--muted);">Презентация және Ойын маманы • Шығармашылық студия</div>
+              <div style="font-size:12px;color:var(--muted);">Ақылды Презентация & Ойын Агенті</div>
             </div>
             <span class="badge" id="badge-media">Дайын</span>
           </div>
           <div class="desk">
             <div class="avatar" style="background:linear-gradient(135deg,#db2777,#9333ea);">Ж</div>
-            <div style="font-size:12px;color:var(--muted);">Нақты слайд-презентация (.pptx) және ойындар (.html) жасайды.</div>
+            <div style="font-size:12px;color:var(--muted);">Дизайн мен суреттерді өзі таңдап, .pptx презентация және ойын жасайды.</div>
           </div>
-          <div class="desk-bubble" id="bubble-media">Жандос презентация мен ойын құрастыруға дайын.</div>
+          <div class="desk-bubble" id="bubble-media">Жандос тақырыпқа сай ең үздік дизайн мен суреттерді таңдауға дайын.</div>
         </div>
       </div>
     </section>
@@ -564,7 +571,7 @@
       <div class="hero">
         <div>
           <h1>AI Тапсырмалар Орталығы</h1>
-          <p>Әр түр өзіне сай бөлек дайындалады: Презентация — .pptx слайдтар, ҚМЖ/Құжат — .doc, Ойын — .html.</p>
+          <p>Жандос тақырыпқа ең сай дизайнды өзі таңдап, әр слайдқа сурет пен безендіру қосып `.pptx` жасайды.</p>
         </div>
       </div>
 
@@ -586,7 +593,7 @@
           <label for="task-agent">Жауапты маман</label>
           <select id="task-agent">
             <option value="auto">Автоматты таңдау (Диар бөледі)</option>
-            <option value="Жандос">Жандос — Презентация және Ойын маманы</option>
+            <option value="Жандос">Жандос — Ақылды Презентация және Ойын маманы</option>
             <option value="Виктор">Виктор — ҚМЖ және Құжат маманы</option>
             <option value="Диар">Диар — Офис басшысы</option>
           </select>
@@ -595,7 +602,7 @@
           <textarea id="task-desc" placeholder="Мысалы: 6 слайдтан тұратын көрнекі презентация, 7-сынып..."></textarea>
 
           <button id="run-btn" class="btn btn-primary" style="width:100%;" onclick="runTask()">
-            ⚡ Тапсырманы орындау және Абдуллахқа тексерту
+            ⚡ Ақылды дизайнмен жасау және Абдуллахқа тексерту
           </button>
         </div>
 
@@ -648,9 +655,9 @@
           </p>
         </div>
         <div class="card">
-          <h3>4. Жандос — Презентация және Ойын маманы</h3>
+          <h3>4. Жандос — Ақылды Презентация және Ойын маманы</h3>
           <p style="color:var(--muted);font-size:13px;margin-top:8px;">
-            Тек слайд-презентация (.pptx) немесе ойын (.html) дайындайды, ҚМЖ-мен шатастырмайды.
+            Тақырыпқа ең сай түс схемасын өзі таңдап, көрнекі суреттермен безендірілген `.pptx` немесе `.html` ойын жасайды.
           </p>
         </div>
       </div>
@@ -669,7 +676,7 @@
   </div>
 
   <div id="slideshow-modal" class="slideshow-modal">
-    <div style="width:100%;max-width:860px;">
+    <div style="width:100%;max-width:900px;">
       <div id="slideshow-stage" class="slideshow-stage"></div>
       <div class="slideshow-controls">
         <button class="btn" onclick="prevSlide()">← Алдыңғы слайд</button>
@@ -684,8 +691,9 @@
     let selectedType = "Презентация";
     let lastResult = null;
     let parsedSlides = [];
+    let currentTheme = null;
     let currentSlideIdx = 0;
-    let historyItems = JSON.parse(localStorage.getItem("ai_office_4_v3_history") || "[]");
+    let historyItems = JSON.parse(localStorage.getItem("ai_office_4_v4_history") || "[]");
 
     document.querySelectorAll("#type-chips .chip").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -699,7 +707,7 @@
     function updateExportButtonLabel() {
       const exportBtn = document.getElementById("export-btn");
       if (selectedType === "Презентация") {
-        exportBtn.textContent = "⬇️ Презентацияны жүктеу (.pptx)";
+        exportBtn.textContent = "⬇️ Дизайнды .pptx жүктеу";
       } else if (selectedType === "Ойын") {
         exportBtn.textContent = "⬇️ Ойынды жүктеу (.html)";
       } else {
@@ -748,8 +756,131 @@
       return "Диар";
     }
 
+    function pickSmartTheme(title, desc) {
+      const text = `${title || ""} ${desc || ""}`.toLowerCase();
+      if (/табиғат|экология|орман|жануар|өсімдік|биология|география|су|жер|ауа/.test(text)) {
+        return {
+          name: "Эко-Жасыл",
+          bgHex: "0F2E24",
+          cardHex: "194537",
+          accentHex: "34D399",
+          textHex: "F0FDF4",
+          subHex: "A7F3D0",
+          cssBg: "linear-gradient(135deg, #0d2b22, #153e32)",
+          fg: "#f0fdf4",
+          accentCss: "#34d399",
+          kind: "nature"
+        };
+      }
+      if (/физика|химия|математика|информатика|ғылым|техника|ғарыш|энергия|ток|атом/.test(text)) {
+        return {
+          name: "Ғылым-Неон",
+          bgHex: "0B1936",
+          cardHex: "132954",
+          accentHex: "38BDF8",
+          textHex: "F0F9FF",
+          subHex: "BAE6FD",
+          cssBg: "linear-gradient(135deg, #0b1936, #132954)",
+          fg: "#f0f9ff",
+          accentCss: "#38bdf8",
+          kind: "science"
+        };
+      }
+      if (/тарих|әдебиет|мәдениет|қазақ|хандық|батыр|ұлт|тіл|руханият/.test(text)) {
+        return {
+          name: "Алтын-Классика",
+          bgHex: "2A1B12",
+          cardHex: "3E281B",
+          accentHex: "FBBF24",
+          textHex: "FFFBEB",
+          subHex: "FDE68A",
+          cssBg: "linear-gradient(135deg, #2a1b12, #3e281b)",
+          fg: "#fffbeb",
+          accentCss: "#fbbf24",
+          kind: "heritage"
+        };
+      }
+      return {
+        name: "Премиум-Индиго",
+        bgHex: "111836",
+        cardHex: "1B2652",
+        accentHex: "818CF8",
+        textHex: "EEF2FF",
+        subHex: "C7D2FE",
+        cssBg: "linear-gradient(135deg, #111836, #1b2652)",
+        fg: "#eef2ff",
+        accentCss: "#818cf8",
+        kind: "modern"
+      };
+    }
+
+    function buildIllustrationSvg(kind, accentCss, idx) {
+      if (kind === "nature" || idx % 4 === 0) {
+        return `<svg viewBox="0 0 180 120" width="170" height="115" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="135" cy="30" r="16" fill="${accentCss}" opacity="0.35"/>
+          <path d="M20 98 Q90 65 160 98 L160 112 L20 112 Z" fill="${accentCss}" opacity="0.25"/>
+          <rect x="74" y="64" width="10" height="34" rx="4" fill="#d97706"/>
+          <circle cx="79" cy="52" r="22" fill="${accentCss}"/>
+          <circle cx="62" cy="58" r="15" fill="${accentCss}" opacity="0.8"/>
+          <circle cx="96" cy="58" r="15" fill="${accentCss}" opacity="0.8"/>
+        </svg>`;
+      }
+      if (kind === "science" || idx % 4 === 1) {
+        return `<svg viewBox="0 0 180 120" width="170" height="115" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="90" cy="60" rx="54" ry="20" transform="rotate(-25 90 60)" fill="none" stroke="${accentCss}" stroke-width="3"/>
+          <ellipse cx="90" cy="60" rx="54" ry="20" transform="rotate(25 90 60)" fill="none" stroke="${accentCss}" stroke-width="3" opacity="0.7"/>
+          <circle cx="90" cy="60" r="10" fill="${accentCss}"/>
+        </svg>`;
+      }
+      if (kind === "heritage" || idx % 4 === 2) {
+        return `<svg viewBox="0 0 180 120" width="170" height="115" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="90,16 104,45 136,49 112,71 118,103 90,87 62,103 68,71 44,49 76,45" fill="${accentCss}" opacity="0.85"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 180 120" width="170" height="115" xmlns="http://www.w3.org/2000/svg">
+        <rect x="25" y="24" width="130" height="72" rx="10" fill="none" stroke="${accentCss}" stroke-width="3"/>
+        <rect x="40" y="72" width="16" height="14" fill="${accentCss}" opacity="0.5"/>
+        <rect x="66" y="56" width="16" height="30" fill="${accentCss}" opacity="0.75"/>
+        <rect x="92" y="42" width="16" height="44" fill="${accentCss}"/>
+      </svg>`;
+    }
+
+    // Render SVG onto a high-res PNG data URL so PowerPoint embeds a real raster picture
+    function svgToPngDataUrl(svgString, width = 420, height = 280) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(null);
+        };
+        img.src = url;
+      });
+    }
+
+    function dataUrlToBytes(dataUrl) {
+      const base64 = dataUrl.split(",")[1] || "";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
     function parseSlidesFromText(text, fallbackTitle) {
-      const clean = text.replace(/\*\*/g, "").replace(/^#+\s*/gm, "");
+      const clean = text
+        .replace(/\*\*/g, "")
+        .replace(/^#+\s*/gm, "")
+        .replace(/көрнекілік:\s*көрнекілік:\s*/gi, "Көрнекілік: ");
       const blocks = clean.split(/(?=\d+-слайд\s*:|\d+-слайд\s*—|\d+-слайд\s*-|Слайд\s*\d+\s*:)/i);
       const slides = [];
 
@@ -762,9 +893,9 @@
         let visual = "";
 
         for (let i = 1; i < lines.length; i++) {
-          const line = lines[i].replace(/^[-•*]\s*/, "");
-          if (/көрнекі|сурет|дизайн|визуал/i.test(line)) {
-            visual = line;
+          const line = lines[i].replace(/^[-•*]\s*/, "").replace(/^көрнекілік:\s*көрнекілік:\s*/i, "Көрнекілік: ");
+          if (/^көрнекілік|^сурет|^дизайн|^визуал/i.test(line)) {
+            visual = line.replace(/^көрнекілік:\s*/i, "");
           } else {
             bullets.push(line);
           }
@@ -774,7 +905,7 @@
           slides.push({
             heading: firstLine,
             bullets: bullets.length ? bullets : [fallbackTitle],
-            visual
+            visual: visual || "Тақырыпқа сай көрнекі иллюстрация"
           });
         }
       }
@@ -784,28 +915,33 @@
         slides.push({
           heading: `1-слайд: ${fallbackTitle}`,
           bullets: lines.slice(0, 5),
-          visual: "Тақырыпқа сай иллюстрация және инфографика"
+          visual: "Тақырыпқа сай көрнекі иллюстрация"
         });
       }
       return slides;
     }
 
-    function renderSlidesCards(slides) {
+    function renderSlidesCards(slides, theme) {
       const container = document.getElementById("slides-view");
       container.innerHTML = slides.map((s, idx) => `
-        <div class="slide-card">
-          <div class="slide-num">Слайд ${idx + 1}</div>
-          <div class="slide-title">${escapeHtml(s.heading)}</div>
-          <ul class="slide-bullets">
-            ${s.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
-          </ul>
-          ${s.visual ? `<div class="slide-visual">🎨 ${escapeHtml(s.visual)}</div>` : ""}
+        <div class="slide-card" style="background:${theme.cssBg};color:${theme.fg};">
+          <div>
+            <div class="slide-num" style="color:${theme.accentCss};">Слайд ${idx + 1} • ${escapeHtml(theme.name)}</div>
+            <div class="slide-title">${escapeHtml(s.heading)}</div>
+            <ul class="slide-bullets">
+              ${s.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="slide-art-box">
+            ${buildIllustrationSvg(theme.kind, theme.accentCss, idx)}
+            <div class="slide-visual-cap">${escapeHtml(s.visual)}</div>
+          </div>
         </div>
       `).join("");
     }
 
     function openSlideshow() {
-      if (!parsedSlides.length) return;
+      if (!parsedSlides.length || !currentTheme) return;
       currentSlideIdx = 0;
       renderSlideshowStage();
       document.getElementById("slideshow-modal").classList.add("open");
@@ -817,16 +953,22 @@
 
     function renderSlideshowStage() {
       const s = parsedSlides[currentSlideIdx];
+      const stage = document.getElementById("slideshow-stage");
+      stage.style.background = currentTheme.cssBg;
+      stage.style.color = currentTheme.fg;
       document.getElementById("slide-counter").textContent = `${currentSlideIdx + 1} / ${parsedSlides.length}`;
-      document.getElementById("slideshow-stage").innerHTML = `
+      stage.innerHTML = `
         <div>
-          <div class="slide-num" style="font-size:13px;">СЛАЙД ${currentSlideIdx + 1}</div>
-          <h2 style="font-size:26px;margin-top:6px;color:#fff;">${escapeHtml(s.heading)}</h2>
-          <ul style="margin-top:18px;padding-left:24px;font-size:17px;line-height:1.7;color:#e2e8f0;">
+          <div class="slide-num" style="font-size:13px;color:${currentTheme.accentCss};">СЛАЙД ${currentSlideIdx + 1}</div>
+          <h2 style="font-size:26px;margin-top:6px;">${escapeHtml(s.heading)}</h2>
+          <ul style="margin-top:18px;padding-left:24px;font-size:17px;line-height:1.7;">
             ${s.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
           </ul>
         </div>
-        ${s.visual ? `<div class="slide-visual" style="font-size:14px;">🎨 ${escapeHtml(s.visual)}</div>` : "<div></div>"}
+        <div class="slide-art-box" style="padding:18px;">
+          ${buildIllustrationSvg(currentTheme.kind, currentTheme.accentCss, currentSlideIdx)}
+          <div class="slide-visual-cap" style="font-size:13px;margin-top:8px;">${escapeHtml(s.visual)}</div>
+        </div>
       `;
     }
 
@@ -844,10 +986,16 @@
       }
     }
 
-    // Minimal valid PPTX generator (ZIP + PPTX XML)
-    function createPptxBlob(title, slides) {
+    async function createDesignedPptxBlob(slides, theme) {
       const enc = new TextEncoder();
       const files = [];
+      const slideImages = [];
+
+      for (let i = 0; i < slides.length; i++) {
+        const svg = buildIllustrationSvg(theme.kind, theme.accentCss, i);
+        const pngUrl = await svgToPngDataUrl(svg, 420, 280);
+        slideImages.push(pngUrl ? dataUrlToBytes(pngUrl) : null);
+      }
 
       const escapeXml = str => String(str || "")
         .replace(/&/g, "&amp;")
@@ -861,6 +1009,7 @@
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="png" ContentType="image/png"/>
   <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
   ${slides.map((_, i) => `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join("\n  ")}
 </Types>`)
@@ -875,14 +1024,6 @@
       });
 
       files.push({
-        name: "ppt/_rels/presentation.xml.rels",
-        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  ${slides.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i + 1}.xml"/>`).join("\n  ")}
-</Relationships>`)
-      });
-
-      files.push({
         name: "ppt/presentation.xml",
         data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
@@ -893,29 +1034,114 @@
 </p:presentation>`)
       });
 
+      files.push({
+        name: "ppt/_rels/presentation.xml.rels",
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${slides.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i + 1}.xml"/>`).join("\n  ")}
+</Relationships>`)
+      });
+
       slides.forEach((s, i) => {
-        const bodyLines = [s.heading, ...s.bullets.map(b => "• " + b), s.visual ? "Көрнекілік: " + s.visual : ""].filter(Boolean);
-        const paras = bodyLines.map((line, idx) => `
+        const hasImg = Boolean(slideImages[i]);
+        if (hasImg) {
+          files.push({
+            name: `ppt/media/image${i + 1}.png`,
+            data: slideImages[i]
+          });
+          files.push({
+            name: `ppt/slides/_rels/slide${i + 1}.xml.rels`,
+            data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rImg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image${i + 1}.png"/>
+</Relationships>`)
+          });
+        }
+
+        const bulletParas = s.bullets.slice(0, 5).map(b => `
           <a:p>
+            <a:pPr marL="228600" indent="-228600"/>
             <a:r>
-              <a:rPr lang="kk-KZ" sz="${idx === 0 ? 2800 : 1800}" b="${idx === 0 ? 1 : 0}"/>
-              <a:t>${escapeXml(line.slice(0, 180))}</a:t>
+              <a:rPr lang="kk-KZ" sz="1700"><a:solidFill><a:srgbClr val="${theme.textHex}"/></a:solidFill></a:rPr>
+              <a:t>• ${escapeXml(b.slice(0, 140))}</a:t>
             </a:r>
           </a:p>`).join("");
+
+        const picXml = hasImg ? `
+        <p:pic>
+          <p:nvPicPr>
+            <p:cNvPr id="4" name="Illustration ${i + 1}"/>
+            <p:cNvPicPr/>
+            <p:nvPr/>
+          </p:nvPicPr>
+          <p:blipFill>
+            <a:blip r:embed="rImg1"/>
+            <a:stretch><a:fillRect/></a:stretch>
+          </p:blipFill>
+          <p:spPr>
+            <a:xfrm><a:off x="7772400" y="1600200"/><a:ext cx="3657600" cy="2438400"/></a:xfrm>
+            <a:prstGeom prst="roundRect"><a:avLst/></a:prstGeom>
+          </p:spPr>
+        </p:pic>
+        <p:sp>
+          <p:nvSpPr><p:cNvPr id="5" name="Caption"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+          <p:spPr><a:xfrm><a:off x="7772400" y="4160520"/><a:ext cx="3657600" cy="1143000"/></a:xfrm></p:spPr>
+          <p:txBody>
+            <a:bodyPr wrap="square"/>
+            <a:lstStyle/>
+            <a:p>
+              <a:r>
+                <a:rPr lang="kk-KZ" sz="1300" i="1"><a:solidFill><a:srgbClr val="${theme.subHex}"/></a:solidFill></a:rPr>
+                <a:t>${escapeXml(s.visual.slice(0, 120))}</a:t>
+              </a:r>
+            </a:p>
+          </p:txBody>
+        </p:sp>` : "";
 
         files.push({
           name: `ppt/slides/slide${i + 1}.xml`,
           data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
   <p:cSld>
+    <p:bg>
+      <p:bgPr>
+        <a:solidFill><a:srgbClr val="${theme.bgHex}"/></a:solidFill>
+        <a:effectLst/>
+      </p:bgPr>
+    </p:bg>
     <p:spTree>
       <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
       <p:grpSpPr/>
       <p:sp>
-        <p:nvSpPr><p:cNvPr id="2" name="Content"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
-        <p:spPr><a:xfrm><a:off x="685800" y="571500"/><a:ext cx="10820400" cy="5715000"/></a:xfrm></p:spPr>
-        <p:txBody><a:bodyPr/><a:lstStyle/>${paras}</p:txBody>
+        <p:nvSpPr><p:cNvPr id="2" name="TitleBar"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+        <p:spPr>
+          <a:xfrm><a:off x="571500" y="457200"/><a:ext cx="11049000" cy="800100"/></a:xfrm>
+          <a:solidFill><a:srgbClr val="${theme.cardHex}"/></a:solidFill>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr anchor="ctr"/>
+          <a:lstStyle/>
+          <a:p>
+            <a:r>
+              <a:rPr lang="kk-KZ" sz="2200" b="1"><a:solidFill><a:srgbClr val="${theme.accentHex}"/></a:solidFill></a:rPr>
+              <a:t>  ${escapeXml(s.heading.slice(0, 90))}</a:t>
+            </a:r>
+          </a:p>
+        </p:txBody>
       </p:sp>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="3" name="Bullets"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+        <p:spPr>
+          <a:xfrm><a:off x="571500" y="1524000"/><a:ext cx="6858000" cy="4572000"/></a:xfrm>
+          <a:solidFill><a:srgbClr val="${theme.cardHex}"/></a:solidFill>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square"/>
+          <a:lstStyle/>
+          ${bulletParas}
+        </p:txBody>
+      </p:sp>
+      ${picXml}
     </p:spTree>
   </p:cSld>
 </p:sld>`)
@@ -957,7 +1183,7 @@
         const lv = new DataView(lh.buffer);
         lv.setUint32(0, 0x04034b50, true);
         lv.setUint16(4, 20, true);
-        lv.setUint16(6, 0x0800, true); // UTF-8
+        lv.setUint16(6, 0x0800, true);
         lv.setUint16(8, 0, true);
         lv.setUint32(14, crc, true);
         lv.setUint32(18, dataBytes.length, true);
@@ -1033,26 +1259,27 @@
 </html>`;
     }
 
-    function buildStrictPrompt(type, title, desc, worker) {
+    function buildStrictPrompt(type, title, desc, worker, themeName) {
       const t = title || "Тақырып көрсетілмеген";
       const d = desc || "Нақты әрі сапалы дайында.";
 
       if (type === "Презентация") {
         return `
-Сен Жандос — презентация маманысың. ҚМЖ немесе ресми құжат ЖАЗБА! Тек слайд-презентация құрылымын жаз.
+Сен Жандос — ақылды презентация дизайнерісің. Таңдалған дизайн стилі: ${themeName}.
+ҚМЖ немесе құжат ЖАЗБА! Тек әдемі көрнекі слайд-презентация дайында.
 Тақырыбы: ${t}
 Талаптар: ${d}
 
-Форматты қатаң сақта:
+Форматты қатаң сақта (әрі "Көрнекілік:" сөзін бір рет қана жаз):
 1-слайд: [Слайд тақырыбы]
-- [Негізгі тезис 1]
-- [Негізгі тезис 2]
-Көрнекілік: [Сурет немесе схема ұсынысы]
+- [Қысқа әрі нақты тезис 1]
+- [Қысқа әрі нақты тезис 2]
+Көрнекілік: [Слайдта қандай сурет/графика бейнеленетіні]
 
 2-слайд: [Слайд тақырыбы]
 ... (кемінде 5-6 слайд).
 
-Соңында бөлек жолмен "---АБДУЛЛАХ_ТЕКСЕРУІ---" деп жазып, тексеруші Абдуллахтың презентация сапасына бағасы мен ескертуін жаз.`.trim();
+Соңында бөлек жолмен "---АБДУЛЛАХ_ТЕКСЕРУІ---" деп жазып, тексеруші Абдуллахтың презентация дизайны мен мазмұнына бағасы мен түзетуін жаз.`.trim();
       }
 
       if (type === "ҚМЖ") {
@@ -1096,6 +1323,7 @@
       const desc = document.getElementById("task-desc").value.trim();
       const chosenAgent = document.getElementById("task-agent").value;
       const worker = pickWorker(selectedType, chosenAgent);
+      const smartTheme = pickSmartTheme(title, desc);
 
       if (!title && !desc) {
         alert("Тапсырманың тақырыбын немесе сипаттамасын жазыңыз.");
@@ -1104,17 +1332,17 @@
 
       const btn = document.getElementById("run-btn");
       btn.disabled = true;
-      btn.textContent = "⏳ Мамандар орындап, Абдуллах тексеруде...";
+      btn.textContent = "⏳ Жандос дизайн мен сурет таңдап, Абдуллах тексеруде...";
 
-      setAgentState("diar", "Үйлестіруде", `Диар «${title || selectedType}» (${selectedType}) тапсырмасын ${worker} маманына берді.`, true);
+      setAgentState("diar", "Үйлестіруде", `Диар «${title || selectedType}» тапсырмасын ${worker} маманына берді.`, true);
       if (worker === "Виктор") {
-        setAgentState("doc", "Жұмыс үстінде", `Виктор тек ${selectedType} дайындауда...`, true);
+        setAgentState("doc", "Жұмыс үстінде", `Виктор ${selectedType} дайындауда...`, true);
       } else if (worker === "Жандос") {
-        setAgentState("media", "Жұмыс үстінде", `Жандос тек ${selectedType} дайындауда...`, true);
+        setAgentState("media", "Дизайн жасауда", `Жандос «${smartTheme.name}» стилі мен суреттерін таңдауда...`, true);
       }
       setAgentState("abdullah", "Тексеруге дайын", "Нәтиже түскен соң сапасын тексереді.", true);
 
-      const prompt = buildStrictPrompt(selectedType, title, desc, worker);
+      const prompt = buildStrictPrompt(selectedType, title, desc, worker, smartTheme.name);
 
       let fullText = "";
       try {
@@ -1133,7 +1361,7 @@
       const mainBody = (parts[0] || fullText).trim();
       const reviewBody = (parts[1] || "Абдуллах тексерді: Материал тапсырма түріне сай қаралды.").trim();
 
-      document.getElementById("result-heading").textContent = `${selectedType} — ${title || "Нәтиже"} (${worker})`;
+      document.getElementById("result-heading").textContent = `${selectedType} — ${title || "Нәтиже"} (${worker} • ${smartTheme.name})`;
 
       const slidesView = document.getElementById("slides-view");
       const resultBox = document.getElementById("result-box");
@@ -1141,12 +1369,14 @@
 
       if (selectedType === "Презентация") {
         parsedSlides = parseSlidesFromText(mainBody, title || "Презентация");
-        renderSlidesCards(parsedSlides);
+        currentTheme = smartTheme;
+        renderSlidesCards(parsedSlides, currentTheme);
         slidesView.style.display = "flex";
         resultBox.style.display = "none";
         slideshowBtn.style.display = "inline-block";
       } else {
         parsedSlides = [];
+        currentTheme = null;
         slidesView.style.display = "none";
         resultBox.style.display = "block";
         resultBox.textContent = mainBody;
@@ -1164,6 +1394,7 @@
         type: selectedType,
         title: title || `${selectedType} тапсырмасы`,
         worker,
+        theme: smartTheme,
         body: mainBody,
         slides: parsedSlides,
         review: reviewBody,
@@ -1171,19 +1402,19 @@
       };
 
       historyItems.unshift(lastResult);
-      localStorage.setItem("ai_office_4_v3_history", JSON.stringify(historyItems.slice(0, 40)));
+      localStorage.setItem("ai_office_4_v4_history", JSON.stringify(historyItems.slice(0, 40)));
       renderStatsAndHistory();
 
-      setAgentState("diar", "Дайын", `Диар ${selectedType} нәтижесін қабылдап, Абдуллахқа тексертті.`, false);
-      setAgentState("abdullah", "Тексерілді", `Абдуллах «${lastResult.title}» (${selectedType}) жұмысын тексерді.`, false);
+      setAgentState("diar", "Дайын", `Диар ${smartTheme.name} дизайнындағы нәтижені қабылдады.`, false);
+      setAgentState("abdullah", "Тексерілді", `Абдуллах «${lastResult.title}» жұмысын тексерді.`, false);
       setAgentState("doc", "Дайын", "Виктор ҚМЖ / құжат тапсырмасына дайын.", false);
-      setAgentState("media", "Дайын", "Жандос презентация / ойын тапсырмасына дайын.", false);
+      setAgentState("media", "Дайын", `Жандос «${smartTheme.name}» дизайнымен дайындады.`, false);
 
       btn.disabled = false;
-      btn.textContent = "⚡ Тапсырманы орындау және Абдуллахқа тексерту";
+      btn.textContent = "⚡ Ақылды дизайнмен жасау және Абдуллахқа тексерту";
     }
 
-    function exportCurrentResult() {
+    async function exportCurrentResult() {
       if (!lastResult) return;
       const slug = (lastResult.title || "material")
         .replace(/[^\wа-яА-ЯёЁәіңғүұқөһӘІҢҒҮҰҚӨҺ\s-]/g, "")
@@ -1194,8 +1425,9 @@
         const slidesToExport = lastResult.slides && lastResult.slides.length
           ? lastResult.slides
           : parseSlidesFromText(lastResult.body, lastResult.title);
-        const pptxBlob = createPptxBlob(lastResult.title, slidesToExport);
-        downloadBlob(pptxBlob, `${slug}_prezentatsiya.pptx`);
+        const themeToUse = lastResult.theme || pickSmartTheme(lastResult.title, lastResult.body);
+        const pptxBlob = await createDesignedPptxBlob(slidesToExport, themeToUse);
+        downloadBlob(pptxBlob, `${slug}_design.pptx`);
         return;
       }
 
@@ -1283,7 +1515,7 @@
 
     function clearHistory() {
       historyItems = [];
-      localStorage.removeItem("ai_office_4_v3_history");
+      localStorage.removeItem("ai_office_4_v4_history");
       renderStatsAndHistory();
     }
 
