@@ -5,8 +5,8 @@
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({
-      reply: "GEMINI_API_KEY табылмады. Vercel -> Settings -> Environment Variables бөлүмүнө GEMINI_API_KEY кошуп, Redeploy жасаңыз."
+    return res.status(200).json({
+      reply: "Қате: GEMINI_API_KEY табылмады. Vercel -> Settings -> Environment Variables бөліміне GEMINI_API_KEY қосып, Redeploy жасаңыз."
     });
   }
 
@@ -15,7 +15,7 @@
     const userPrompt = body.prompt || body.message || "";
 
     if (!userPrompt.trim()) {
-      return res.status(400).json({ error: "Prompt is required" });
+      return res.status(200).json({ reply: "Сұраныс мәтіні бос болды." });
     }
 
     const response = await fetch(
@@ -30,13 +30,21 @@
     );
 
     const data = await response.json();
+
+    if (!response.ok) {
+      const errMsg = data?.error?.message || `HTTP ${response.status}`;
+      return res.status(200).json({
+        reply: `Gemini API қатесі: ${errMsg}`
+      });
+    }
+
     const replyText =
       data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "Жооп алу мүмкін болмады.";
+      "Gemini бос жауап қайтарды. Қайта жіберіп көріңіз.";
 
     return res.status(200).json({ reply: replyText });
   } catch (error) {
-    return res.status(500).json({
+    return res.status(200).json({
       reply: `Сервер қатесі: ${error.message}`
     });
   }
