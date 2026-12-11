@@ -1,37 +1,43 @@
 export default async function handler(req, res) {
-  const agent = req.query?.agent || req.body?.agent || 'diar';
-  const message = req.query?.message || req.body?.message || 'Сәлем';
-  const apiKey = (process.env.GROQ_API_KEY || '').replace(/[^a-zA-Z0-9_-]/g, '');
-
-  if (!apiKey) {
-    return res.status(200).json({ reply: "GROQ_API_KEY табылмады." });
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const systemPrompts = {
-    diar: "Сен Диарсың — AI офистің бастығы. Нақты басшылық кеңес беріп, Виктор мен Игорьға тапсырма бөліп, қазақ тілінде жауап бер.",
-    viktor: "Сен Викторсың — КМЖ, жоспарлау және дизайн маманы. Сұралған тақырып бойынша нақты жоспар, құрылым мен дизайн шешімін қазақ тілінде жасап бер.",
-    igor: "Сен Игорьсың — зертхана және жоба шығару маманы. Жобаны іс жүзінде қалай жасау керектігін қадамдап қазақ тілінде жазып бер."
-  };
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({
+      reply: "GEMINI_API_KEY табылмады. Vercel -> Settings -> Environment Variables бөлүмүнө GEMINI_API_KEY кошуп, Redeploy жасаңыз."
+    });
+  }
 
   try {
-    const response = await fetch('https://groq.com', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: 'llama-3.1-8b-instant',
-        messages: [
-          { role: 'system', content: systemPrompts[agent] || systemPrompts.diar },
-          { role: 'user', content: message }
-        ]
-      })
-    });
+    const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
+    const userPrompt = body.prompt || body.message || "";
+
+    if (!userPrompt.trim()) {
+      return res.status(400).json({ error: "Prompt is required" });
+    }
+
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: userPrompt }] }]
+        })
+      }
+    );
 
     const data = await response.json();
-    return res.status(200).json({ reply: data.choices?.[0]?.message?.content || "Жауап алынбады." });
+    const replyText =
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+      "Жооп алу мүмкін болмады.";
+
+    return res.status(200).json({ reply: replyText });
   } catch (error) {
-    return res.status(200).json({ reply: "Қате: " + error.message });
+    return res.status(500).json({
+      reply: `Сервер қатесі: ${error.message}`
+    });
   }
-}
+} 
