@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="kk">
 <head>
   <meta charset="UTF-8" />
@@ -157,17 +157,18 @@
     .hero p { color: var(--muted); font-size: 14px; margin-top: 4px; }
 
     .btn {
-      padding: 10px 16px;
+      padding: 10px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
       transition: 0.15s;
     }
-    .btn:hover { filter: brightness(1.12); }
+    .btn:hover:not(:disabled) { filter: brightness(1.12); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), #1d4ed8);
       border-color: transparent;
@@ -177,6 +178,11 @@
       background: rgba(16, 185, 129, 0.16);
       border-color: rgba(16, 185, 129, 0.45);
       color: #6ee7b7;
+    }
+    .btn-ppt {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
     }
 
     .grid-4 {
@@ -304,6 +310,72 @@
       max-height: 440px;
       overflow-y: auto;
     }
+
+    /* Slide Cards */
+    .slides-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .slide-card {
+      background: linear-gradient(135deg, #10203e, #0b1529);
+      border: 1px solid #2b4575;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .slide-num {
+      font-size: 11px;
+      color: var(--accent-2);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 4px;
+    }
+    .slide-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .slide-bullets { padding-left: 18px; font-size: 13px; color: #e2e8f0; line-height: 1.55; }
+    .slide-visual {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.1);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    /* Slideshow Modal */
+    .slideshow-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+    .slideshow-modal.open { display: flex; }
+    .slideshow-stage {
+      width: 100%;
+      max-width: 860px;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #13254a, #0b1426);
+      border: 1px solid #355691;
+      border-radius: 18px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slideshow-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      gap: 12px;
+    }
+
     .review-box {
       margin-top: 12px;
       background: rgba(16, 185, 129, 0.07);
@@ -332,6 +404,7 @@
       body { flex-direction: column; }
       .sidebar { width: 100%; }
       .office-2d { grid-template-columns: 1fr; }
+      .slideshow-stage { aspect-ratio: auto; min-height: 360px; }
     }
   </style>
 </head><body>
@@ -465,7 +538,7 @@
           </div>
           <div class="desk">
             <div class="avatar" style="background:linear-gradient(135deg,#d97706,#ea580c);">В</div>
-            <div style="font-size:12px;color:var(--muted);">ҚМЖ, сабақ жоспары және құжаттарды дайындайды (Word форматы).</div>
+            <div style="font-size:12px;color:var(--muted);">ҚМЖ және құжаттарды бөлек әрі нақты форматта дайындайды.</div>
           </div>
           <div class="desk-bubble" id="bubble-doc">Виктор ҚМЖ және құжат дайындауға дайын.</div>
         </div>
@@ -480,7 +553,7 @@
           </div>
           <div class="desk">
             <div class="avatar" style="background:linear-gradient(135deg,#db2777,#9333ea);">Ж</div>
-            <div style="font-size:12px;color:var(--muted);">Презентация құрылымын және интерактивті ойындарды жасайды.</div>
+            <div style="font-size:12px;color:var(--muted);">Нақты слайд-презентация (.pptx) және ойындар (.html) жасайды.</div>
           </div>
           <div class="desk-bubble" id="bubble-media">Жандос презентация мен ойын құрастыруға дайын.</div>
         </div>
@@ -491,7 +564,7 @@
       <div class="hero">
         <div>
           <h1>AI Тапсырмалар Орталығы</h1>
-          <p>Тапсырма түрін таңдаңыз — жүйе өзіне сай форматта жасап, түріне қарай файлға экспорттайды.</p>
+          <p>Әр түр өзіне сай бөлек дайындалады: Презентация — .pptx слайдтар, ҚМЖ/Құжат — .doc, Ойын — .html.</p>
         </div>
       </div>
 
@@ -499,27 +572,27 @@
         <div class="card">
           <h3 style="margin-bottom:12px;">Жаңа тапсырма тағайындау</h3>
 
-          <label>Тапсырма түрі (форматы автоматты бейімделеді)</label>
+          <label>Тапсырма түрін таңдаңыз</label>
           <div class="type-chips" id="type-chips">
-            <button type="button" class="chip active" data-type="ҚМЖ">📄 ҚМЖ (Word)</button>
-            <button type="button" class="chip" data-type="Презентация">📊 Презентация (PPT)</button>
-            <button type="button" class="chip" data-type="Ойын">🎮 Интерактивті Ойын (HTML)</button>
-            <button type="button" class="chip" data-type="Құжат">📝 Құжат (Word)</button>
+            <button type="button" class="chip active" data-type="Презентация">📊 Презентация (.pptx)</button>
+            <button type="button" class="chip" data-type="ҚМЖ">📄 ҚМЖ (.doc)</button>
+            <button type="button" class="chip" data-type="Ойын">🎮 Ойын (.html)</button>
+            <button type="button" class="chip" data-type="Құжат">📝 Құжат (.doc)</button>
           </div>
 
           <label for="task-title">Тақырыбы / Атауы</label>
-          <input id="task-title" type="text" placeholder="Мысалы: Ньютон заңдары (8-сынып) немесе Қазақ хандығы" />
+          <input id="task-title" type="text" placeholder="Мысалы: Табиғатты қорғау немесе Ньютон заңдары" />
 
           <label for="task-agent">Жауапты маман</label>
           <select id="task-agent">
             <option value="auto">Автоматты таңдау (Диар бөледі)</option>
-            <option value="Виктор">Виктор — ҚМЖ және Құжат маманы</option>
             <option value="Жандос">Жандос — Презентация және Ойын маманы</option>
+            <option value="Виктор">Виктор — ҚМЖ және Құжат маманы</option>
             <option value="Диар">Диар — Офис басшысы</option>
           </select>
 
-          <label for="task-desc">Толық талаптар</label>
-          <textarea id="task-desc" placeholder="Сынып, уақыт, мақсат, сұрақ саны немесе ойын ережесін жазыңыз..."></textarea>
+          <label for="task-desc">Толық талаптар (слайд саны, сынып, бағыт)</label>
+          <textarea id="task-desc" placeholder="Мысалы: 6 слайдтан тұратын көрнекі презентация, 7-сынып..."></textarea>
 
           <button id="run-btn" class="btn btn-primary" style="width:100%;" onclick="runTask()">
             ⚡ Тапсырманы орындау және Абдуллахқа тексерту
@@ -530,13 +603,17 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
             <h3 id="result-heading">Нәтиже</h3>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="slideshow-btn" class="btn btn-ppt" onclick="openSlideshow()" style="display:none;">
+                ▶️ Слайд-шоу
+              </button>
               <button id="export-btn" class="btn btn-ok" onclick="exportCurrentResult()" disabled>
-                ⬇️ Құжатты жүктеу (.doc)
+                ⬇️ Презентацияны жүктеу (.pptx)
               </button>
               <button class="btn" onclick="copyResult()">Көшіру</button>
             </div>
           </div>
 
+          <div id="slides-view" class="slides-grid" style="display:none;"></div>
           <div id="result-box" class="output-box">Орындалған материал осында көрінеді.</div>
           <div id="review-box" class="review-box" style="display:none;"></div>
         </div>
@@ -555,25 +632,25 @@
         <div class="card">
           <h3>1. Диар — Офис басшысы</h3>
           <p style="color:var(--muted);font-size:13px;margin-top:8px;">
-            Офисті басқарады, тапсырмалардың бағытын айқындайды, мамандардың жұмысын үйлестіреді және қорытынды есеп береді.
+            Тапсырмаларды бөледі, мамандардың жұмысын бақылайды және қорытындылайды.
           </p>
         </div>
         <div class="card">
           <h3>2. Абдуллах — Тексеруші маман</h3>
           <p style="color:var(--muted);font-size:13px;margin-top:8px;">
-            Жұмысшылар дайындаған ҚМЖ, презентация, ойын және құжаттарды тексереді; қателерді көрсетіп, сапасын бағалайды.
+            Әр презентацияны, ҚМЖ-ны, ойынды және құжатты тексеріп, нақты баға мен түзету береді.
           </p>
         </div>
         <div class="card">
           <h3>3. Виктор — ҚМЖ және Құжат маманы</h3>
           <p style="color:var(--muted);font-size:13px;margin-top:8px;">
-            ҚМЖ, сабақ жоспары және құжаттарды құрылымдап жазады (Word форматына бейімделген).
+            Тек ҚМЖ немесе ресми құжат жазады, құжаттарды `.doc` форматына дайындайды.
           </p>
         </div>
         <div class="card">
           <h3>4. Жандос — Презентация және Ойын маманы</h3>
           <p style="color:var(--muted);font-size:13px;margin-top:8px;">
-            Презентация слайдтарының құрылымын және интерактивті ойындарды жасайды.
+            Тек слайд-презентация (.pptx) немесе ойын (.html) дайындайды, ҚМЖ-мен шатастырмайды.
           </p>
         </div>
       </div>
@@ -589,10 +666,26 @@
       </div>
       <div id="history-container"></div>
     </section>
+  </div>
+
+  <div id="slideshow-modal" class="slideshow-modal">
+    <div style="width:100%;max-width:860px;">
+      <div id="slideshow-stage" class="slideshow-stage"></div>
+      <div class="slideshow-controls">
+        <button class="btn" onclick="prevSlide()">← Алдыңғы слайд</button>
+        <div id="slide-counter" style="font-size:13px;color:var(--muted);">1 / 1</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn" onclick="nextSlide()">Келесі слайд →</button>
+          <button class="btn btn-primary" onclick="closeSlideshow()">Жабу</button>
+        </div>
+      </div>
+    </div>
   </div><script>
-    let selectedType = "ҚМЖ";
+    let selectedType = "Презентация";
     let lastResult = null;
-    let historyItems = JSON.parse(localStorage.getItem("ai_office_4_v2_history") || "[]");
+    let parsedSlides = [];
+    let currentSlideIdx = 0;
+    let historyItems = JSON.parse(localStorage.getItem("ai_office_4_v3_history") || "[]");
 
     document.querySelectorAll("#type-chips .chip").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -605,10 +698,10 @@
 
     function updateExportButtonLabel() {
       const exportBtn = document.getElementById("export-btn");
-      if (selectedType === "Ойын") {
+      if (selectedType === "Презентация") {
+        exportBtn.textContent = "⬇️ Презентацияны жүктеу (.pptx)";
+      } else if (selectedType === "Ойын") {
         exportBtn.textContent = "⬇️ Ойынды жүктеу (.html)";
-      } else if (selectedType === "Презентация") {
-        exportBtn.textContent = "⬇️ Презентация мәтінін жүктеу (.doc)";
       } else {
         exportBtn.textContent = "⬇️ Құжатты жүктеу (.doc)";
       }
@@ -655,10 +748,260 @@
       return "Диар";
     }
 
+    function parseSlidesFromText(text, fallbackTitle) {
+      const clean = text.replace(/\*\*/g, "").replace(/^#+\s*/gm, "");
+      const blocks = clean.split(/(?=\d+-слайд\s*:|\d+-слайд\s*—|\d+-слайд\s*-|Слайд\s*\d+\s*:)/i);
+      const slides = [];
+
+      for (const raw of blocks) {
+        const chunk = raw.trim();
+        if (!chunk) continue;
+        const lines = chunk.split("\n").map(l => l.trim()).filter(Boolean);
+        const firstLine = lines[0] || fallbackTitle;
+        const bullets = [];
+        let visual = "";
+
+        for (let i = 1; i < lines.length; i++) {
+          const line = lines[i].replace(/^[-•*]\s*/, "");
+          if (/көрнекі|сурет|дизайн|визуал/i.test(line)) {
+            visual = line;
+          } else {
+            bullets.push(line);
+          }
+        }
+
+        if (bullets.length || /слайд/i.test(firstLine)) {
+          slides.push({
+            heading: firstLine,
+            bullets: bullets.length ? bullets : [fallbackTitle],
+            visual
+          });
+        }
+      }
+
+      if (!slides.length) {
+        const lines = clean.split("\n").map(l => l.trim()).filter(Boolean);
+        slides.push({
+          heading: `1-слайд: ${fallbackTitle}`,
+          bullets: lines.slice(0, 5),
+          visual: "Тақырыпқа сай иллюстрация және инфографика"
+        });
+      }
+      return slides;
+    }
+
+    function renderSlidesCards(slides) {
+      const container = document.getElementById("slides-view");
+      container.innerHTML = slides.map((s, idx) => `
+        <div class="slide-card">
+          <div class="slide-num">Слайд ${idx + 1}</div>
+          <div class="slide-title">${escapeHtml(s.heading)}</div>
+          <ul class="slide-bullets">
+            ${s.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+          </ul>
+          ${s.visual ? `<div class="slide-visual">🎨 ${escapeHtml(s.visual)}</div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function openSlideshow() {
+      if (!parsedSlides.length) return;
+      currentSlideIdx = 0;
+      renderSlideshowStage();
+      document.getElementById("slideshow-modal").classList.add("open");
+    }
+
+    function closeSlideshow() {
+      document.getElementById("slideshow-modal").classList.remove("open");
+    }
+
+    function renderSlideshowStage() {
+      const s = parsedSlides[currentSlideIdx];
+      document.getElementById("slide-counter").textContent = `${currentSlideIdx + 1} / ${parsedSlides.length}`;
+      document.getElementById("slideshow-stage").innerHTML = `
+        <div>
+          <div class="slide-num" style="font-size:13px;">СЛАЙД ${currentSlideIdx + 1}</div>
+          <h2 style="font-size:26px;margin-top:6px;color:#fff;">${escapeHtml(s.heading)}</h2>
+          <ul style="margin-top:18px;padding-left:24px;font-size:17px;line-height:1.7;color:#e2e8f0;">
+            ${s.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}
+          </ul>
+        </div>
+        ${s.visual ? `<div class="slide-visual" style="font-size:14px;">🎨 ${escapeHtml(s.visual)}</div>` : "<div></div>"}
+      `;
+    }
+
+    function nextSlide() {
+      if (currentSlideIdx < parsedSlides.length - 1) {
+        currentSlideIdx++;
+        renderSlideshowStage();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIdx > 0) {
+        currentSlideIdx--;
+        renderSlideshowStage();
+      }
+    }
+
+    // Minimal valid PPTX generator (ZIP + PPTX XML)
+    function createPptxBlob(title, slides) {
+      const enc = new TextEncoder();
+      const files = [];
+
+      const escapeXml = str => String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+      files.push({
+        name: "[Content_Types].xml",
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+  ${slides.map((_, i) => `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`).join("\n  ")}
+</Types>`)
+      });
+
+      files.push({
+        name: "_rels/.rels",
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+</Relationships>`)
+      });
+
+      files.push({
+        name: "ppt/_rels/presentation.xml.rels",
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${slides.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i + 1}.xml"/>`).join("\n  ")}
+</Relationships>`)
+      });
+
+      files.push({
+        name: "ppt/presentation.xml",
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <p:sldIdLst>
+    ${slides.map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${i + 1}"/>`).join("\n    ")}
+  </p:sldIdLst>
+  <p:sldSz cx="12192000" cy="6858000"/>
+</p:presentation>`)
+      });
+
+      slides.forEach((s, i) => {
+        const bodyLines = [s.heading, ...s.bullets.map(b => "• " + b), s.visual ? "Көрнекілік: " + s.visual : ""].filter(Boolean);
+        const paras = bodyLines.map((line, idx) => `
+          <a:p>
+            <a:r>
+              <a:rPr lang="kk-KZ" sz="${idx === 0 ? 2800 : 1800}" b="${idx === 0 ? 1 : 0}"/>
+              <a:t>${escapeXml(line.slice(0, 180))}</a:t>
+            </a:r>
+          </a:p>`).join("");
+
+        files.push({
+          name: `ppt/slides/slide${i + 1}.xml`,
+          data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:spTree>
+      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
+      <p:grpSpPr/>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="2" name="Content"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>
+        <p:spPr><a:xfrm><a:off x="685800" y="571500"/><a:ext cx="10820400" cy="5715000"/></a:xfrm></p:spPr>
+        <p:txBody><a:bodyPr/><a:lstStyle/>${paras}</p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+</p:sld>`)
+        });
+      });
+
+      return buildZipBlob(files);
+    }
+
+    function crc32(bytes) {
+      let c = -1;
+      for (let i = 0; i < bytes.length; i++) {
+        c = (c >>> 8) ^ crcTable[(c ^ bytes[i]) & 0xff];
+      }
+      return (c ^ -1) >>> 0;
+    }
+    const crcTable = (() => {
+      const t = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        t[n] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function buildZipBlob(entries) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.name);
+        const dataBytes = entry.data;
+        const crc = crc32(dataBytes);
+
+        const lh = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(lh.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8
+        lv.setUint16(8, 0, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lh.set(nameBytes, 30);
+
+        localParts.push(lh, dataBytes);
+
+        const ch = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameBytes, 46);
+        centralParts.push(ch);
+
+        offset += lh.length + dataBytes.length;
+      }
+
+      const centralSize = centralParts.reduce((a, b) => a + b.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], {
+        type: "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+      });
+    }
+
     function buildPlayableGameHtml(title, topic, rawText) {
-      const safeTitle = (title || topic || "Интерактивті Ойын").replace(/</g, "&lt;");
-      const safeTopic = (topic || title || "Сабақ тақырыбы").replace(/</g, "&lt;");
-      const safeNotes = (rawText || "").replace(/</g, "&lt;").slice(0, 1200);
+      const safeTitle = escapeHtml(title || topic || "Интерактивті Ойын");
+      const safeTopic = escapeHtml(topic || title || "Сабақ тақырыбы");
+      const safeNotes = escapeHtml((rawText || "").slice(0, 1200));
       return `<!DOCTYPE html>
 <html lang="kk">
 <head>
@@ -690,6 +1033,64 @@
 </html>`;
     }
 
+    function buildStrictPrompt(type, title, desc, worker) {
+      const t = title || "Тақырып көрсетілмеген";
+      const d = desc || "Нақты әрі сапалы дайында.";
+
+      if (type === "Презентация") {
+        return `
+Сен Жандос — презентация маманысың. ҚМЖ немесе ресми құжат ЖАЗБА! Тек слайд-презентация құрылымын жаз.
+Тақырыбы: ${t}
+Талаптар: ${d}
+
+Форматты қатаң сақта:
+1-слайд: [Слайд тақырыбы]
+- [Негізгі тезис 1]
+- [Негізгі тезис 2]
+Көрнекілік: [Сурет немесе схема ұсынысы]
+
+2-слайд: [Слайд тақырыбы]
+... (кемінде 5-6 слайд).
+
+Соңында бөлек жолмен "---АБДУЛЛАХ_ТЕКСЕРУІ---" деп жазып, тексеруші Абдуллахтың презентация сапасына бағасы мен ескертуін жаз.`.trim();
+      }
+
+      if (type === "ҚМЖ") {
+        return `
+Сен Виктор — ҚМЖ маманысың. Презентация немесе ойын ЖАЗБА! Тек Қысқа мерзімді сабақ жоспарын (ҚМЖ) жаз.
+Тақырыбы: ${t}
+Талаптар: ${d}
+
+Құрылымы:
+- Сабақтың тақырыбы мен мақсаты
+- Сабақ барысы (кезеңдері, уақыты, мұғалім мен оқушы әрекеті)
+- Бағалау критерийлері мен дескрипторлар
+
+Соңында бөлек жолмен "---АБДУЛЛАХ_ТЕКСЕРУІ---" деп жазып, тексеруші Абдуллахтың ҚМЖ-ға тексеру қорытындысы мен бағасын жаз.`.trim();
+      }
+
+      if (type === "Ойын") {
+        return `
+Сен Жандос — ойын құрастырушысың. Тек интерактивті сабақ ойынының сценарийі мен сұрақтарын жаз.
+Тақырыбы: ${t}
+Талаптар: ${d}
+
+Құрылымы:
+- Ойын атауы және мақсаты
+- Ойын ережесі мен ұпай жүйесі
+- Деңгейлер / сұрақтар мен жауаптары
+
+Соңында бөлек жолмен "---АБДУЛЛАХ_ТЕКСЕРУІ---" деп жазып, тексеруші Абдуллахтың ойынға тексеру қорытындысы мен бағасын жаз.`.trim();
+      }
+
+      return `
+Сен Виктор — құжат маманысың. Тек ресми құжат мәтінін (кіріспе, негізгі бөлім, қорытынды) жаз.
+Тақырыбы: ${t}
+Талаптар: ${d}
+
+Соңында бөлек жолмен "---АБДУЛЛАХ_ТЕКСЕРУІ---" деп жазып, тексеруші Абдуллахтың құжатқа тексеру қорытындысы мен бағасын жаз.`.trim();
+    }
+
     async function runTask() {
       const title = document.getElementById("task-title").value.trim();
       const desc = document.getElementById("task-desc").value.trim();
@@ -705,63 +1106,56 @@
       btn.disabled = true;
       btn.textContent = "⏳ Мамандар орындап, Абдуллах тексеруде...";
 
-      setAgentState("diar", "Үйлестіруде", `Диар «${title || selectedType}» тапсырмасын ${worker} маманына берді.`, true);
+      setAgentState("diar", "Үйлестіруде", `Диар «${title || selectedType}» (${selectedType}) тапсырмасын ${worker} маманына берді.`, true);
       if (worker === "Виктор") {
-        setAgentState("doc", "Жұмыс үстінде", `Виктор «${title || selectedType}» бойынша материал дайындауда...`, true);
+        setAgentState("doc", "Жұмыс үстінде", `Виктор тек ${selectedType} дайындауда...`, true);
       } else if (worker === "Жандос") {
-        setAgentState("media", "Жұмыс үстінде", `Жандос «${title || selectedType}» бойынша презентация/ойын жасауда...`, true);
+        setAgentState("media", "Жұмыс үстінде", `Жандос тек ${selectedType} дайындауда...`, true);
       }
       setAgentState("abdullah", "Тексеруге дайын", "Нәтиже түскен соң сапасын тексереді.", true);
 
-      const prompt = `
-Сен қазақ тілінде нақты, құрылымды әрі сапалы жауап беретін AI мамансың.
-Тапсырма түрі: ${selectedType}
-Тақырыбы: ${title || "Көрсетілмеген"}
-Толық сипаттама: ${desc || "Толық әрі кәсіби деңгейде дайында."}
-Жауапты орындаушы: ${worker}
-
-Ережелер:
-1) Егер тапсырма түрі "ҚМЖ" болса: сабақтың тақырыбы, мақсаты, сабақ кезеңдері, уақыты және бағалау критерийлерін нақты жаз.
-2) Егер тапсырма түрі "Презентация" болса: әр слайдтың нөмірі, тақырыбы, слайдтағы негізгі тезистер және көрнекілік ұсынысын жаз.
-3) Егер тапсырма түрі "Ойын" болса: ойын атауы, мақсаты, ережесі, деңгейлері/сұрақтары және ұпай есептеу тәртібін жаз.
-4) Егер тапсырма түрі "Құжат" болса: құжат құрылымымен (кіріспе, негізгі бөлім, қорытынды) толық мәтін дайында.
-
-Соңында бөлек блокпен "---АБДУЛЛАХ_ТЕКСЕРУІ---" деп жазып, тексеруші маман Абдуллахтың атынан жұмыстың артықшылығын, ықтимал түзетуді және 10 балдық бағасын жаз.
-`.trim();
+      const prompt = buildStrictPrompt(selectedType, title, desc, worker);
 
       let fullText = "";
       try {
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            prompt,
-            message: prompt,
-            taskType: selectedType,
-            worker
-          })
+          body: JSON.stringify({ prompt, message: prompt, taskType: selectedType, worker })
         });
         const data = await res.json();
-        fullText = data.reply || data.text || data.answer || data.message || JSON.stringify(data, null, 2);
+        fullText = data.reply || data.text || data.answer || data.message || "";
       } catch (err) {
-        fullText =
-          `### ${selectedType}: ${title || "Жаңа тапсырма"}\n` +
-          `Орындаушы: ${worker}\n\n` +
-          `Сипаттама: ${desc || "Стандартты үлгі бойынша дайындалды."}\n\n` +
-          `---АБДУЛЛАХ_ТЕКСЕРУІ---\n` +
-          `Тексеруші Абдуллах: /api/chat қосылымы уақытша қолжетімсіз болды (${err.message}). Баға: 6/10.`;
+        fullText = `Қате: ${err.message}\n---АБДУЛЛАХ_ТЕКСЕРУІ---\nБайланыс қатесіне байланысты тексеру тоқтатылды.`;
       }
 
       const parts = fullText.split("---АБДУЛЛАХ_ТЕКСЕРУІ---");
       const mainBody = (parts[0] || fullText).trim();
-      const reviewBody = (parts[1] || "Абдуллах тексерді: Материал құрылымы қаралды.").trim();
+      const reviewBody = (parts[1] || "Абдуллах тексерді: Материал тапсырма түріне сай қаралды.").trim();
 
       document.getElementById("result-heading").textContent = `${selectedType} — ${title || "Нәтиже"} (${worker})`;
-      document.getElementById("result-box").textContent = mainBody;
+
+      const slidesView = document.getElementById("slides-view");
+      const resultBox = document.getElementById("result-box");
+      const slideshowBtn = document.getElementById("slideshow-btn");
+
+      if (selectedType === "Презентация") {
+        parsedSlides = parseSlidesFromText(mainBody, title || "Презентация");
+        renderSlidesCards(parsedSlides);
+        slidesView.style.display = "flex";
+        resultBox.style.display = "none";
+        slideshowBtn.style.display = "inline-block";
+      } else {
+        parsedSlides = [];
+        slidesView.style.display = "none";
+        resultBox.style.display = "block";
+        resultBox.textContent = mainBody;
+        slideshowBtn.style.display = "none";
+      }
 
       const revEl = document.getElementById("review-box");
       revEl.style.display = "block";
-      revEl.innerHTML = `<strong>🔍 Абдуллах (Тексеруші маман) қорытындысы:</strong><br><div style="margin-top:6px;white-space:pre-wrap;">${reviewBody.replace(/</g, "&lt;")}</div>`;
+      revEl.innerHTML = `<strong>🔍 Абдуллах (Тексеруші маман) қорытындысы:</strong><br><div style="margin-top:6px;white-space:pre-wrap;">${escapeHtml(reviewBody)}</div>`;
 
       document.getElementById("export-btn").disabled = false;
 
@@ -771,18 +1165,19 @@
         title: title || `${selectedType} тапсырмасы`,
         worker,
         body: mainBody,
+        slides: parsedSlides,
         review: reviewBody,
         date: new Date().toLocaleString("kk-KZ")
       };
 
       historyItems.unshift(lastResult);
-      localStorage.setItem("ai_office_4_v2_history", JSON.stringify(historyItems.slice(0, 40)));
+      localStorage.setItem("ai_office_4_v3_history", JSON.stringify(historyItems.slice(0, 40)));
       renderStatsAndHistory();
 
-      setAgentState("diar", "Дайын", `Диар тапсырманы қабылдап, Абдуллахтың тексеруінен өткізді.`, false);
-      setAgentState("abdullah", "Тексерілді", `Абдуллах «${lastResult.title}» жұмысын тексерді.`, false);
-      setAgentState("doc", "Дайын", "Келесі ҚМЖ / құжат тапсырмасына дайын.", false);
-      setAgentState("media", "Дайын", "Келесі презентация / ойын тапсырмасына дайын.", false);
+      setAgentState("diar", "Дайын", `Диар ${selectedType} нәтижесін қабылдап, Абдуллахқа тексертті.`, false);
+      setAgentState("abdullah", "Тексерілді", `Абдуллах «${lastResult.title}» (${selectedType}) жұмысын тексерді.`, false);
+      setAgentState("doc", "Дайын", "Виктор ҚМЖ / құжат тапсырмасына дайын.", false);
+      setAgentState("media", "Дайын", "Жандос презентация / ойын тапсырмасына дайын.", false);
 
       btn.disabled = false;
       btn.textContent = "⚡ Тапсырманы орындау және Абдуллахқа тексерту";
@@ -790,32 +1185,43 @@
 
     function exportCurrentResult() {
       if (!lastResult) return;
-      const slug = (lastResult.title || "material").replace(/[^\wа-яА-ЯёЁәіңғүұқөһӘІҢҒҮҰҚӨҺ\s-]/g, "").trim().replace(/\s+/g, "_") || "material";
+      const slug = (lastResult.title || "material")
+        .replace(/[^\wа-яА-ЯёЁәіңғүұқөһӘІҢҒҮҰҚӨҺ\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "_") || "material";
+
+      if (lastResult.type === "Презентация") {
+        const slidesToExport = lastResult.slides && lastResult.slides.length
+          ? lastResult.slides
+          : parseSlidesFromText(lastResult.body, lastResult.title);
+        const pptxBlob = createPptxBlob(lastResult.title, slidesToExport);
+        downloadBlob(pptxBlob, `${slug}_prezentatsiya.pptx`);
+        return;
+      }
 
       if (lastResult.type === "Ойын") {
         const htmlContent = buildPlayableGameHtml(lastResult.title, lastResult.type, lastResult.body);
-        downloadBlob(htmlContent, `${slug}_oyyn.html`, "text/html;charset=utf-8");
+        downloadBlob(new Blob([htmlContent], { type: "text/html;charset=utf-8" }), `${slug}_oyyn.html`);
         return;
       }
 
       const docHtml = `<!DOCTYPE html>
 <html>
-<head><meta charset="utf-8"><title>${lastResult.title}</title></head>
+<head><meta charset="utf-8"><title>${escapeHtml(lastResult.title)}</title></head>
 <body style="font-family: Calibri, Arial, sans-serif; line-height: 1.5; padding: 24px;">
-  <h2>${lastResult.title}</h2>
-  <p><strong>Түрі:</strong> ${lastResult.type} | <strong>Орындаушы:</strong> ${lastResult.worker} | <strong>Күні:</strong> ${lastResult.date}</p>
+  <h2>${escapeHtml(lastResult.title)}</h2>
+  <p><strong>Түрі:</strong> ${escapeHtml(lastResult.type)} | <strong>Орындаушы:</strong> ${escapeHtml(lastResult.worker)} | <strong>Күні:</strong> ${escapeHtml(lastResult.date)}</p>
   <hr/>
-  <pre style="white-space: pre-wrap; font-family: inherit;">${lastResult.body}</pre>
+  <pre style="white-space: pre-wrap; font-family: inherit;">${escapeHtml(lastResult.body)}</pre>
   <hr/>
   <h3>Абдуллахтың тексеру пікірі</h3>
-  <pre style="white-space: pre-wrap; font-family: inherit;">${lastResult.review}</pre>
+  <pre style="white-space: pre-wrap; font-family: inherit;">${escapeHtml(lastResult.review)}</pre>
 </body>
 </html>`;
-      downloadBlob(docHtml, `${slug}_${lastResult.type}.doc`, "application/msword;charset=utf-8");
+      downloadBlob(new Blob([docHtml], { type: "application/msword;charset=utf-8" }), `${slug}_${lastResult.type}.doc`);
     }
 
-    function downloadBlob(content, filename, mime) {
-      const blob = new Blob([content], { type: mime });
+    function downloadBlob(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -828,6 +1234,13 @@
       if (!lastResult) return;
       navigator.clipboard.writeText(`${lastResult.body}\n\n[Абдуллах тексеруі]\n${lastResult.review}`);
       alert("Нәтиже көшірілді!");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
     function renderStatsAndHistory() {
@@ -846,10 +1259,10 @@
       recentEl.innerHTML = historyItems.slice(0, 3).map(item => `
         <div class="history-item">
           <div class="history-top">
-            <strong>${item.title}</strong>
-            <span class="badge">${item.type} • ${item.worker}</span>
+            <strong>${escapeHtml(item.title)}</strong>
+            <span class="badge">${escapeHtml(item.type)} • ${escapeHtml(item.worker)}</span>
           </div>
-          <div style="font-size:12px;color:var(--muted);">${item.date}</div>
+          <div style="font-size:12px;color:var(--muted);">${escapeHtml(item.date)}</div>
         </div>
       `).join("");
 
@@ -857,20 +1270,20 @@
         <div class="history-item">
           <div class="history-top">
             <div>
-              <strong>${item.title}</strong>
-              <span style="font-size:12px;color:var(--muted);margin-left:8px;">${item.date}</span>
+              <strong>${escapeHtml(item.title)}</strong>
+              <span style="font-size:12px;color:var(--muted);margin-left:8px;">${escapeHtml(item.date)}</span>
             </div>
-            <span class="badge">${item.type} • ${item.worker}</span>
+            <span class="badge">${escapeHtml(item.type)} • ${escapeHtml(item.worker)}</span>
           </div>
-          <div style="white-space:pre-wrap;font-size:13px;margin-top:8px;">${item.body.replace(/</g, "&lt;")}</div>
-          <div class="review-box"><strong>Абдуллах:</strong><br>${item.review.replace(/</g, "&lt;")}</div>
+          <div style="white-space:pre-wrap;font-size:13px;margin-top:8px;">${escapeHtml(item.body)}</div>
+          <div class="review-box"><strong>Абдуллах:</strong><br>${escapeHtml(item.review)}</div>
         </div>
       `).join("");
     }
 
     function clearHistory() {
       historyItems = [];
-      localStorage.removeItem("ai_office_4_v2_history");
+      localStorage.removeItem("ai_office_4_v3_history");
       renderStatsAndHistory();
     }
 
